@@ -11,7 +11,7 @@
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh;min-height:100svh}
 .show{position:relative;overflow:hidden;background:#050506;display:flex;flex-direction:column;justify-content:space-between;padding:22px var(--g) clamp(28px,5vh,56px)}
-.show .logo{position:relative;z-index:2;align-self:flex-start;margin:0}
+.show .logo{position:relative;z-index:2;align-self:flex-start;margin:0;text-decoration:none}
 .show h1{position:relative;z-index:2;font-size:clamp(40px,min(4.6vw,9vh),84px);max-width:11ch}
 .show p{position:relative;z-index:2;margin-top:18px;max-width:34ch;color:#d3d3d9;font-size:clamp(16px,1.3vw,19px)}
 .wall{position:absolute;inset:-20% -10% -20% 30%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;transform:perspective(1400px) rotateX(18deg) rotateY(-24deg) rotateZ(8deg);opacity:.85}
@@ -39,7 +39,7 @@
 .sent .ic{width:72px;height:72px;margin:0 auto 20px;border-radius:22px;background:var(--ac);display:grid;place-items:center;color:#0b0b0c}
 .pw{position:relative}.pw input{padding-right:84px}
 .pw button{position:absolute;right:8px;bottom:8px;height:36px;padding:0 12px;border:0;border-radius:9px;background:var(--s3);font-size:13px;font-weight:700;cursor:pointer}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.show{min-height:300px}.show h1{font-size:clamp(40px,10vw,64px)}.wall{inset:-30% -30% -30% 25%}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.show{min-height:300px;gap:26px}.show h1{font-size:clamp(40px,10vw,64px)}.wall{inset:-30% -30% -30% 25%}}
 @media(prefers-reduced-motion:reduce){.col{animation:none}}
 </style>
 <script src="app/config.js"></script>
