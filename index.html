@@ -83,7 +83,7 @@ section.band{position:relative;z-index:5;padding:clamp(80px,9.5vw,160px) var(--g
 .it{position:absolute;left:50%;top:50%;height:var(--H);aspect-ratio:9/16;margin:calc(var(--H)/-2) 0 0 calc(var(--H)*-.28125);border-radius:calc(var(--H)*.045);overflow:hidden;background:var(--s2);will-change:transform;backface-visibility:hidden;box-shadow:0 0 0 1px #ffffff1f,0 40px 90px -20px #000c}
 .it.post{height:calc(var(--H)*.82);aspect-ratio:4/5;margin:calc(var(--H)*-.41) 0 0 calc(var(--H)*-.328)}
 .it>img,.it>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.it .tg{position:absolute;left:7%;top:4.6%;display:flex;align-items:center;gap:.4em;font:400 calc(var(--H)*.027)/1 "Bagel Fat One",var(--d);pointer-events:none}.it.post .tg{top:4%}.tg svg{width:2.1em;height:1em}
+.it .tg{position:absolute;left:5%;bottom:4.6%;padding:.62em .95em;border-radius:99px;background:#0b0b0cdb;color:#fff2dc;display:flex;align-items:center;gap:.4em;font:400 calc(var(--H)*.027)/1 "Bagel Fat One",var(--d);pointer-events:none}.it.post .tg{bottom:4%}.tg svg{width:2.1em;height:1em}
 .it .snd{position:absolute;right:5%;bottom:4%;width:48px;height:48px;border-radius:50%;background:#0b0b0c;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.2,1.6,.4,1);pointer-events:none}.it.now .snd{opacity:1;transform:none}.snd .off,.it.loud .snd .onn{display:none}.it.loud .snd .off{display:block}
 .it i{position:absolute;inset:0;background:radial-gradient(circle at var(--lx,50%) var(--ly,0%),#ffffff38,#fff0 45%);opacity:var(--lo,0);pointer-events:none}
 #cap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px clamp(24px,4vw,64px);align-items:center;margin-top:clamp(26px,3vw,40px)}
@@ -158,7 +158,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
 <nav id="nav">
   <a class="logo" href="#top"><i></i>YesPost</a>
   <a class="hide" href="#work">A sample week</a><a class="hide" href="#pricing">Pricing</a><a class="hide" href="#control">Who does what</a><a class="hide" href="#questions">Questions</a>
-  <a class="cta" href="#plan">Plan my posts</a>
+  <a class="hide" href="login.html?mode=login">Log in</a>
+  <a class="cta" href="login.html">Sign up</a>
 </nav>
 <main id="top">
 <div id="film"><div id="stage">
@@ -245,7 +246,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
 </div></section>
 </main>
 <footer><div class="big" id="foot" aria-hidden="true"></div>
- <div class="row"><p>YesPost makes and schedules social media posts for small businesses. You approve every one.</p><a href="#pricing">Pricing</a><a href="#work">A sample week</a><a href="#plan">Plan my posts</a></div></footer>
+ <div class="row"><p>YesPost makes and schedules social media posts for small businesses. You approve every one.</p><a href="#pricing">Pricing</a><a href="#work">A sample week</a><a href="#plan">Plan my posts</a><a href="login.html?mode=login">Log in</a></div></footer>
 
 <script>
 /* ------------------------------------------------------------------
@@ -259,7 +260,7 @@ const PLANS=[{id:'daily',name:'Daily',r:1,p:1},{id:'double',name:'Double',r:2,p:
 /* Sample posts: one pair [reel, post] per day, Monday first, then two stories and the "funnier" rewrite. */
 const BIZ={
  cafe:{label:'Café',a:'café',art:['glass','samosa','kulhad'],
-  days:[["Gravity took Monday off", "Monday, but lighter."], ["How far can we pull it?", "There’s a galaxy in every cup"], ["Samosa lift-off", "Fresh samosas at 4 PM"], ["The dunk test", "Please dunk responsibly"], ["The masala system", "Filter coffee, now with a ring"], ["Cold coffee, slowly", "Bring a friend. Or three."], ["How many chais is too many?", "One small sip"]],st:['Chai or coffee?','Open till the last samosa'],alt:'What goes up must come with chutney'},
+  days:[["Gravity took Monday off", "Monday, but lighter."], ["How far can we pull it?", "There’s a galaxy in every cup"], ["Samosa lift-off", "Fresh samosas at 4 PM"], ["The Dunk Finals", "Please dunk responsibly"], ["The masala system", "Filter coffee, now with a ring"], ["Cold coffee, the long way", "Bring a friend. Or three."], ["How many chais is too many?", "One small sip"]],st:['Chai or coffee?','Open till the last samosa'],alt:'What goes up must come with chutney'},
  salon:{label:'Salon',a:'salon',art:['scissors','comb','bottle'],
   days:[['One cut, start to finish','Short, medium or long?'],['Dry scalp? Try this','Ask this before colour'],['The five-minute bun','Comb or brush?'],['What heat does to hair','Your winter hair kit'],['Friday blow-dry','Party hair, 3 ways'],['Chair to mirror','Book a slot, skip the wait'],['Sunday oil ritual','Which colour next?']],st:['Slots open today','Before you colour'],alt:'Bad hair day? Bring it here.'},
  gym:{label:'Gym',a:'gym',art:['dumbbell','kettle','shaker'],
@@ -274,15 +275,15 @@ const BIZ={
 const ACCENT={cafe:'#ff5436',salon:'#ff6aa8',gym:'#c6f03c',clinic:'#45d8ea',coaching:'#a596ff',boutique:'#ffc23d'};
 /* The sample week for Aunty Gravity, an invented cafe. ink: colour of the name on the picture. bg: how the page around it changes colour. */
 const WEEK=[
- ['mon-post','Monday, but lighter.','Weekends end. Chai doesn’t. First glass is on the counter at 8.','#cuttingchai #mondaymood'],['mon-reel','Gravity took Monday off','Nobody told the biscuits. Come in, sit down, float a little.','#chailover #cafelife'],
- ['tue-post','There’s a galaxy in every cup','Stirred by hand, so no two are the same. Show us yours.','#latteart #coffeetime'],['tue-reel','How far can we pull it?','Filter coffee tastes better from a height. This is science. Probably.','#filtercoffee #kaapi'],
+ ['mon-post','Monday, but lighter.','Tested on one Aunty and six biscuits. First glass is on the counter at 8.','#cuttingchai #mondaymood'],['mon-reel','Gravity took Monday off','She threw a chappal at it. Come in, sit down, float a little.','#chailover #cafelife'],
+ ['tue-post','There’s a galaxy in every cup','Stirred by hand, so no two are the same. Show us yours.','#latteart #coffeetime'],['tue-reel','How far can we pull it?','384,400 km, by hand. The moon asked for one too.','#filtercoffee #kaapi'],
  ['wed-post','What goes up must come with chutney','Every day at 4. Green or red, we don’t judge.','#samosa #chaitime'],['wed-reel','Samosa lift-off','3, 2, 1. The 4 PM batch waits for nobody.','#samosalove #snacktime'],
- ['thu-post','Please dunk responsibly','Two seconds is the legal limit.','#chaibiscuit #teatime'],['thu-reel','The dunk test','We tested it so your biscuit doesn’t have to. Tag the friend who goes for four.','#chaibiscuit #dunktest'],
+ ['thu-post','Please dunk responsibly','Two seconds is the legal limit. No running near the cup.','#chaibiscuit #teatime'],['thu-reel','The Dunk Finals','Three biscuits, three judges, one very brave idea. Tag the friend who goes for four.','#chaibiscuit #dunktest'],
  ['fri-post','Filter coffee, now with a ring','Saturn is jealous. Sweet or strong, say it at the counter.','#filterkaapi #fridayfeeling'],['fri-reel','The masala system','Four planets, one sun, no shortcuts.','#masalachai #spices'],
- ['sat-post','Bring a friend. Or three.','Four chais, one table, no hurry.','#weekendplans #adda'],['sat-reel','Cold coffee, slowly','Ice, coffee, milk, patience. The last one is the secret.','#coldcoffee #saturday'],
- ['sun-post','One small sip','One giant leap for your Sunday.','#sundaychai #slowsunday'],['sun-reel','How many chais is too many?','We lost count at seven.','#chailover #sundaymood']];
+ ['sat-post','Bring a friend. Or three.','Four chais, one table, no hurry.','#weekendplans #adda'],['sat-reel','Cold coffee, the long way','One bean, eight biscuits, one flying ice cube. Watch till the sip.','#coldcoffee #saturday'],
+ ['sun-post','One small sip','One giant leap for your Sunday.','#sundaychai #slowsunday'],['sun-reel','How many chais is too many?','We stopped at 1,024. Aunty didn’t.','#chailover #sundaymood']];
 const INK={cream:'#f7e2c4',brown:'#2a120a'},GLOW={tomato:'#2b0902',teal:'#02241f',gold:'#271600',cream:'#160c07',night:'#04171a'};
-const LOOK={'mon-post':'cream','mon-reel':'tomato','tue-post':'night','tue-reel':'teal','wed-post':'tomato','wed-alt':'tomato','wed-reel':'gold','thu-post':'teal','thu-reel':'cream','fri-post':'gold','fri-reel':'night','sat-post':'cream','sat-reel':'teal','sun-post':'night','sun-reel':'tomato','wed-story':'teal','fri-story':'gold'};
+const LOOK={'mon-post':'cream','mon-reel':'tomato','tue-post':'night','tue-reel':'gold','wed-post':'tomato','wed-alt':'tomato','wed-reel':'gold','thu-post':'teal','thu-reel':'cream','fri-post':'gold','fri-reel':'night','sat-post':'cream','sat-reel':'teal','sun-post':'night','sun-reel':'tomato','wed-story':'teal','fri-story':'gold'};
 const inkOf=n=>LOOK[n]==='cream'||LOOK[n]==='gold'?INK.brown:INK.cream;
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const GOALS=['Walk-ins','Calls and messages','Orders','Followers'],LANGS=['English','Hinglish'],OFTEN=[['week','A week at a time'],['month','A month at a time']];
@@ -348,11 +349,12 @@ function face(cv,i,alt,pop){
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 /* the cafe's own pictures: each post has a back layer and a cut-out that floats in front of it in 3D */
 const IDS=PIECES.map((p,i)=>i<14?['mon','tue','wed','thu','fri','sat','sun'][p.d]+'-'+p.k:(i===14?'wed':'fri')+'-story'),PIC={ok:false};
-{const get=src=>new Promise((y,n)=>{const m=new Image();if(location.protocol!=='file:')m.crossOrigin='anonymous';m.onload=()=>y(m);m.onerror=n;m.src='assets/week/'+src});
+{const get=src=>new Promise((y,n)=>{const m=new Image();if(location.protocol!=='file:')m.crossOrigin='anonymous';m.onload=()=>y(m);m.onerror=n;m.src='assets/week/'+src+'?v=2'});
  PIC.ready=Promise.all([...IDS,'wed-alt'].map(async n=>{const reel=n.endsWith('-reel');const[base,pop]=await Promise.all([get(n+(reel?'.jpg':'.base.jpg')),reel?null:get(n+'.pop.webp')]);PIC[n]={base,pop,ink:inkOf(n)}})).then(()=>document.fonts.load('30px "Bagel Fat One"')).then(()=>{{const c=mk(1,1).getContext('2d');c.drawImage(PIC[IDS[0]].base,0,0,1,1);c.getImageData(0,0,1,1)}PIC.ok=true;if(window.__story)changed('type')}).catch(()=>{})}
 const SPECS='M4 11c0-6 11-7 15-2 1.500 2 3.500 2 5 0C28 4 39 5 39 11c0 7-13 9-15 1-1-2-4-2-5 0C17 20 4 18 4 11zM4 9L1 5M39 9l3-4';
-function brandTag(c,ink){c.save();c.strokeStyle=c.fillStyle=ink;c.lineWidth=4.2;c.lineCap=c.lineJoin='round';c.translate(42,54);c.scale(1.25,1.25);c.stroke(new Path2D(SPECS));c.restore();c.fillStyle=ink;c.textBaseline='middle';let n=state.name.trim()||'Aunty Gravity';c.font='32px "Bagel Fat One",Onest,sans-serif';while(c.measureText(n).width>470&&n.length>4)n=n.slice(0,-2)+'…';c.fillText(n,108,70)}
-function picture(cv,n,whole,tag){const c=cv.getContext('2d'),P=PIC[n],w=cv.width,h=cv.height;c.imageSmoothingQuality='high';c.drawImage(P.base,0,0,w,h);if(P.pop){c.save();c.shadowColor='rgba(0,0,0,.36)';c.shadowBlur=30;c.shadowOffsetX=6014;c.shadowOffsetY=24;c.drawImage(P.pop,-.1*w-6000,-.1*h,w*1.2,h*1.2);c.restore();if(whole)c.drawImage(P.pop,-.1*w,-.1*h,w*1.2,h*1.2)}if(tag){const k=w/640;c.save();c.scale(k,k);if(h/w<1.4)c.translate(0,-15);brandTag(c,P.ink);c.restore()}}
+/* the account name, in a pill near the bottom like on Instagram, so it never covers a headline */
+function brandTag(c){const f='32px "Bagel Fat One",Onest,sans-serif';let n=state.name.trim()||'Aunty Gravity';c.save();c.font=f;while(c.measureText(n).width>430&&n.length>4)n=n.slice(0,-2)+'…';c.fillStyle='rgba(11,11,12,.86)';c.beginPath();c.roundRect(26,30,c.measureText(n).width+106,72,36);c.fill();c.strokeStyle=c.fillStyle='#fff2dc';c.textBaseline='middle';c.fillText(n,108,68);c.lineWidth=4.2;c.lineCap=c.lineJoin='round';c.translate(45,53);c.scale(1.15,1.15);c.stroke(new Path2D(SPECS));c.restore()}
+function picture(cv,n,whole,tag){const c=cv.getContext('2d'),P=PIC[n],w=cv.width,h=cv.height;c.imageSmoothingQuality='high';c.drawImage(P.base,0,0,w,h);if(P.pop){c.save();c.shadowColor='rgba(0,0,0,.36)';c.shadowBlur=30;c.shadowOffsetX=6014;c.shadowOffsetY=24;c.drawImage(P.pop,-.1*w-6000,-.1*h,w*1.2,h*1.2);c.restore();if(whole)c.drawImage(P.pop,-.1*w,-.1*h,w*1.2,h*1.2)}if(tag){const k=w/640;c.save();c.scale(k,k);c.translate(0,h/k-(h/w<1.4?126:176));brandTag(c);c.restore()}}
 const faces=PIECES.map(p=>mk(640,p.k==='post'?800:1138));
 
 /* ------------------------------------------------------------------
@@ -377,7 +379,7 @@ function pricing(){
  $('#mixSum').textContent=amount(state.r*30,state.p*30)+' a month, plus 2 stories a week';
  const a=state.often==='week'?'You approve once a week':'You approve once a month';document.querySelectorAll('.ap').forEach(e=>e.textContent=a);$('#oftenNote').textContent=state.often==='week'?'We send 7 days of posts to look through. Same price either way.':'We send 30 days of posts to look through. Same price either way.';
  const to=cost(state.r,state.p),from=shownPrice,t0=performance.now();cancelAnimationFrame(pT);const go=n=>{const u=calm.matches?1:out((n-t0)/450);shownPrice=mix(from,to,u);$('#mixPrice').textContent=rs(shownPrice);if(u<1)pT=requestAnimationFrame(go)};go(t0)}
-$('#plans').addEventListener('click',e=>{const s=e.target.closest('[data-step]'),b=e.target.closest('[data-plan]');if(s){const k=s.dataset.step;state[k]=clamp(state[k]+ +s.dataset.d,0,PRICE.max);if(state.r+state.p<1)state[k]=1;changed('mix')}if(b){state.plan=b.dataset.plan;changed('plan');$('#plan').scrollIntoView({behavior:calm.matches?'auto':'smooth'})}});
+$('#plans').addEventListener('click',e=>{const s=e.target.closest('[data-step]'),b=e.target.closest('[data-plan]');if(s){const k=s.dataset.step;state[k]=clamp(state[k]+ +s.dataset.d,0,PRICE.max);if(state.r+state.p<1)state[k]=1;changed('mix')}if(b){state.plan=b.dataset.plan;changed('plan');const x=chosen();location.href=`checkout.html?plan=${state.plan}&r=${x.r}&p=${x.p}&often=${state.often}`}});
 $('#form').addEventListener('submit',e=>e.preventDefault());
 let nameT;$('#name').addEventListener('input',e=>{state.name=e.target.value;clearTimeout(nameT);nameT=setTimeout(()=>changed('name'),180)});
 const week=$('#week');week.innerHTML=DAYS.map((d,i)=>`<li><b>${d.slice(0,3)}</b><canvas width="174" height="219" data-i="${i*2+1}"></canvas><canvas width="123" height="219" data-i="${i*2}"></canvas><span></span></li>`).join('');
@@ -398,11 +400,11 @@ function changed(key){
 /* the sample week ring */
 {const ring=$('#ring'),cap=$('#cap'),days=$('#days'),svg=`<svg viewBox="0 0 43 20" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="${SPECS}"/></svg>`,n=WEEK.length;
  const its=WEEK.map(([id,t],i)=>{const reel=id.endsWith('reel'),e=document.createElement('figure');e.className='it '+(reel?'reel':'post');e.style.color=inkOf(id);
-  e.innerHTML=(reel?`<video poster="assets/week/${id}.jpg" preload="none" playsinline muted loop aria-label="Reel: ${t}"></video>`:`<img src="assets/week/${id==='wed-post'?'wed-alt':id}.jpg" alt="Post: ${t}" loading="lazy" draggable="false">`)+`<div class="tg">${svg}Aunty Gravity</div><i></i>`+(reel?'<div class="snd"><svg width="26" height="26" viewBox="10 12 24 22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20v6h4l6 5V15l-6 5z" fill="#fff"/><path class="onn" d="M28 20l6 6m0-6l-6 6"/><path class="off" d="M28 19c2 2 2 6 0 8m4-11c4 4 4 10 0 14"/></svg></div>':'');
+  e.innerHTML=(reel?`<video poster="assets/week/${id}.jpg?v=2" preload="none" playsinline muted loop aria-label="Reel: ${t}"></video>`:`<img src="assets/week/${id==='wed-post'?'wed-alt':id}.jpg?v=2" alt="Post: ${t}" loading="lazy" draggable="false">`)+`<div class="tg">${svg}Aunty Gravity</div><i></i>`+(reel?'<div class="snd"><svg width="26" height="26" viewBox="10 12 24 22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20v6h4l6 5V15l-6 5z" fill="#fff"/><path class="onn" d="M28 20l6 6m0-6l-6 6"/><path class="off" d="M28 19c2 2 2 6 0 8m4-11c4 4 4 10 0 14"/></svg></div>':'');
   ring.append(e);const v=e.querySelector('video');if(v){v.muted=true;v.addEventListener('error',()=>{if(v.dataset.again)return;v.dataset.again=1;v.src=v.src;v.play().catch(()=>{});setTimeout(()=>delete v.dataset.again,4000)})}return{e,v,reel,id,o:99}});
  DAYS.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d.slice(0,3);b.setAttribute('aria-label',d);b.onclick=()=>go(i*2);days.append(b)});
  let to=0,at=-2.5,cur=-1,seen=false,loud=false,down=null,vx=0;const wrap=x=>((x+n/2)%n+n)%n-n/2,idx=()=>((Math.round(to)%n)+n)%n;
- const play=()=>its.forEach((q,i)=>{if(!q.v)return;const near=seen&&Math.abs(wrap(i-to))<1.6&&!calm.matches||seen&&loud&&i===cur;q.v.muted=!(loud&&i===cur);if(near){if(!q.v.src)q.v.src=`assets/week/${q.id}.mp4`;if(q.v.paused)q.v.play().catch(e=>{if(e.name==='NotAllowedError'){loud=false;q.v.muted=true;q.e.classList.remove('loud');q.v.play().catch(()=>{})}})}else if(!q.v.paused)q.v.pause()});
+ const play=()=>its.forEach((q,i)=>{if(!q.v)return;const near=seen&&Math.abs(wrap(i-to))<1.6&&!calm.matches||seen&&loud&&i===cur;q.v.muted=!(loud&&i===cur);if(near){if(!q.v.src)q.v.src=`assets/week/${q.id}.mp4?v=2`;if(q.v.paused)q.v.play().catch(e=>{if(e.name==='NotAllowedError'){loud=false;q.v.muted=true;q.e.classList.remove('loud');q.v.play().catch(()=>{})}})}else if(!q.v.paused)q.v.pause()});
  function show(e){const i=idx();if(i===cur)return;cur=i;loud=false;const[id,t,c,h]=WEEK[i],q=its[i];its.forEach((x,k)=>{x.e.classList.toggle('now',k===i);x.e.classList.remove('loud')});cap.querySelector('.t').innerHTML=`<small>${DAYS[i>>1]}, ${q.reel?'6:30 PM reel':'11:00 AM post'}</small>${t}`;cap.querySelector('p').innerHTML=`${c} <span>${h}</span>`;[...days.children].forEach((b,k)=>b.setAttribute('aria-current',k===i>>1));play();if(seen)floodTo(GLOW[LOOK[id]],e||{x:.5,y:.55})}
  const go=(x,e)=>{to=Math.round(to)+wrap(x-Math.round(to));show(e)};$('#prev').onclick=()=>{to=Math.round(to)-1;show()};$('#next').onclick=()=>{to=Math.round(to)+1;show()};
  ring.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();to=Math.round(to)+d;show()}else if((e.key==='Enter'||e.key===' ')&&its[cur].v){e.preventDefault();sound()}});
@@ -482,18 +484,18 @@ const edge=new T.MeshStandardMaterial({color:0x8d8d96,metalness:1,roughness:.24,
 /* what goes on the sixteen different faces: a base, a floating picture and a progress bar */
 const looks=PIECES.map((p,i)=>{const f=faces[i];return{base:tex(mk(640,f.height)),art:tex(mk(320,320)),pop:{},ink:'#fff'}}),altLook={base:tex(mk(640,faces[FLIP].height)),art:tex(mk(320,320)),pop:{},ink:'#fff'};
 const picTex=n=>PIC[n].tex||(PIC[n].tex=(()=>{const t=new T.Texture(PIC[n].pop);t.encoding=T.sRGBEncoding;t.needsUpdate=true;if(!R.capabilities.isWebGL2){t.generateMipmaps=false;t.minFilter=T.LinearFilter}return t})());
-const tagTex={};const tagFor=ink=>{const k=ink+(state.name||'');return tagTex[k]||(tagTex[k]=paint(640,130,c=>brandTag(c,ink)))};
+const tagTex={};const tagFor=ink=>{const k=ink+(state.name||'');return tagTex[k]||(tagTex[k]=paint(640,130,c=>brandTag(c)))};
 const redraw=(L,i,alt)=>{L.pic=null;if(state.type==='cafe'&&PIC.ok){const n=alt?'wed-alt':IDS[i];picture(L.base.image,n,false,PIECES[i].k!=='reel');{const c=L.base.image.getContext('2d');c.save();c.globalCompositeOperation='multiply';c.fillStyle='#d2d2d2';c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}L.base.needsUpdate=true;L.ink=PIC[n].ink;L.pic={tex:PIC[n].pop?picTex(n):null,tag:PIECES[i].k==='reel'?tagFor(L.ink):null};return}L.ink=face(L.base.image,i,alt,L.pop);const c=L.art.image.getContext('2d'),q=L.pop;c.clearRect(0,0,320,320);c.save();c.translate(160,160);c.scale(1.33,1.33);q.art(c,q.H,q.L);c.restore();L.base.needsUpdate=L.art.needsUpdate=true};
 const redrawAll=()=>{looks.forEach((L,i)=>redraw(L,i));redraw(altLook,FLIP,true)};redrawAll();
 const unit=new T.PlaneGeometry(1,1),bar=new T.PlaneGeometry(1,.0147);bar.translate(.5,0,0);const tagG=new T.PlaneGeometry(1,130/640);
 /* the cafe's reels play on their cards; only the few nearest the camera run at any moment */
-const VID={};const vidOf=j=>VID[j]||(VID[j]=(()=>{const el=document.createElement('video');Object.assign(el,{muted:true,loop:true,playsInline:true,preload:'auto',src:`assets/week/${IDS[j]}.mp4`});el.setAttribute('playsinline','');const t=new T.VideoTexture(el);t.encoding=T.sRGBEncoding;t.minFilter=T.LinearFilter;return{el,t,on:false}})());
+const VID={};const vidOf=j=>VID[j]||(VID[j]=(()=>{const el=document.createElement('video');Object.assign(el,{muted:true,loop:true,playsInline:true,preload:'auto',src:`assets/week/${IDS[j]}.small.mp4?v=2`});el.setAttribute('playsinline','');const t=new T.VideoTexture(el);t.encoding=T.sRGBEncoding;t.minFilter=T.LinearFilter;return{el,t,on:false}})());
 function choose(list){const want=new Set(list);for(const j of want){const x=vidOf(j);if(!x.on){x.on=true;x.el.play().catch(()=>{x.on=false})}}for(const j in VID)if(!want.has(+j)&&VID[j].on){VID[j].on=false;VID[j].el.pause()}}
 const cards=[...Array(N)].map((_,i)=>{const j=i<16?i:(i*7+3)%16,p=PIECES[j],g=add(new T.Group()),G=geo[p.k],L=looks[j],[w,h]=size[p.k];
  const body=add(new T.Mesh(G.body,edge),g),front=add(new T.Mesh(G.face,MB({map:L.base})),g),b=add(new T.Mesh(G.face,back),g),pop=add(new T.Mesh(unit,MB({map:L.art,transparent:true,alphaTest:.25})),g),tk=add(new T.Mesh(new T.CircleGeometry(.17,28),tickM),g);
  front.position.z=.036;b.position.z=-.036;b.rotation.y=Math.PI;tk.position.set(w/2-.05,h/2-.05,.08);
  let pr=null;if(p.k==='reel'){pr=add(new T.Mesh(bar,MB({})),g);pr.position.set((96/640-.5)*w,(60/faces[j].height-.5)*h,.04)}
- let tag=null;if(p.k==='reel'){tag=add(new T.Mesh(tagG,MB({transparent:true,depthWrite:false})),g);tag.scale.set(w,w,1);tag.position.set(0,h/2-w*65/640,.041)}
+ let tag=null;if(p.k==='reel'){tag=add(new T.Mesh(tagG,MB({transparent:true,depthWrite:false})),g);tag.scale.set(w,w,1);tag.position.set(0,-h/2+w*111/640,.041)}
  return{g,front,pop,tk,pr,tag,j,p,w,h,at:-1,todo:false,L,hov:0}});
 
 /* ---- the YES key ---- */
