@@ -1,12 +1,11 @@
-/* YesPost accounts and payments.
-   Live mode: Supabase (sign-in with Google, Apple or email; database) + Razorpay (card, UPI, netbanking, wallets).
-   Demo mode (no keys in app/config.js): everything is pretend and stays in this browser. */
+/* YesPost accounts: sign-in, plan requests, posts and the owner page, all stored in Supabase.
+   Payments are agreed with each customer directly for now. */
 (() => {
 const C = window.YP_CONFIG || {};
 const LIVE = !!(C.supabaseUrl && C.supabaseAnonKey);
 
 /* Same price rule as the main page: base + reels a day x reel + posts a day x post (rupees a month).
-   The server works the amount out again by itself (supabase/functions/_shared/price.ts), so a changed page can't lower it. */
+   The server works the amount out again by itself (request_plan in supabase/schema.sql), so a changed page can't lower it. */
 const PRICE = { base: 2000, reel: 2000, post: 1000, max: 5 };
 const PLANS = [{ id: 'daily', name: 'Daily', r: 1, p: 1 }, { id: 'double', name: 'Double', r: 2, p: 2 }];
 const cost = (r, p) => PRICE.base + r * PRICE.reel + p * PRICE.post;
@@ -20,10 +19,36 @@ const clampPlan = (r, p) => {
   if (r + p < 1) { r = 1; p = 1; }
   return { r, p };
 };
+const lastDay = ends => fmtDate(new Date(ends) - 1);   // plans end at midnight, so the last day is the one before
 const fmtDate = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const here = file => new URL(file, location.href).href;
 const safeNext = n => (n && /^[a-z]+\.html(\?[\w=&%.-]*)?(#[\w-]*)?$/i.test(n)) ? n : '';
+
+/* Back from Meta's login page. Take the code out of the address before Supabase mistakes it for its own. */
+const backUrl = new URL(location.href), backState = backUrl.searchParams.get('state') || '';
+let igBack = null;
+if (/dashboard\.html$/.test(backUrl.pathname) && backState.startsWith('ig_')) {
+  igBack = { code: backUrl.searchParams.get('code') || '', state: backState };
+  history.replaceState(null, '', backUrl.pathname);
+}
+
+/* Instagram takes JPG pictures from 4:5 to 1.91:1 (stories are taller), and MP4 without an edit list. */
+async function forInstagram(file, slot) {
+  if (file.type === 'video/mp4') {
+    const b = new Uint8Array(await file.arrayBuffer()), v = new DataView(b.buffer);
+    const walk = (o, e) => { while (o + 8 <= e) { let n = v.getUint32(o), h = 8; const t = String.fromCharCode(...b.subarray(o + 4, o + 8));
+      if (n === 1) { n = Number(v.getBigUint64(o + 8)); h = 16; } if (n === 0) n = e - o; if (n < h) return;
+      if (t === 'moov' || t === 'trak') walk(o + h, Math.min(e, o + n)); if (t === 'edts') b.set([102, 114, 101, 101], o + 4); o += n; } };
+    walk(0, b.length); return new File([b], file.name, { type: 'video/mp4' });
+  }
+  const img = await createImageBitmap(file), ratio = img.width / img.height;
+  if (slot === 'post' && (ratio < 0.795 || ratio > 1.92)) throw new Error('Instagram needs posts between 4:5 (tall) and 1.91:1 (wide). This one is ' + img.width + ' × ' + img.height + '.');
+  if (file.type === 'image/jpeg' && file.size < 8e6 && img.width <= 2160) return file;
+  const k = Math.min(1, 1440 / img.width), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+  return new File([await new Promise(r => c.toBlob(r, 'image/jpeg', .93))], 'picture.jpg', { type: 'image/jpeg' });
+}
 
 let sb = null;
 if (LIVE) {
@@ -31,216 +56,151 @@ if (LIVE) {
   sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
 }
 
-/* ---------------- demo storage (this browser only) ---------------- */
-const D = {
-  get(k, f) { try { return JSON.parse(localStorage.getItem('yp_' + k)) ?? f; } catch { return f; } },
-  set(k, v) { localStorage.setItem('yp_' + k, JSON.stringify(v)); },
-  del(k) { localStorage.removeItem('yp_' + k); }
-};
-const demoWeek = () => {
-  const W = [
-    ['mon', 'Monday, but lighter.', 'Gravity took Monday off'], ['tue', 'There’s a galaxy in every cup', 'How far can we pull it?'],
-    ['wed', 'What goes up must come with chutney', 'Samosa lift-off'], ['thu', 'Please dunk responsibly', 'The Dunk Finals'],
-    ['fri', 'Filter coffee, now with a ring', 'The masala system'], ['sat', 'Bring a friend. Or three.', 'Cold coffee, the long way'],
-    ['sun', 'One small sip', 'How many chais is too many?']
-  ];
-  const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() + ((8 - start.getDay()) % 7 || 7)); // next Monday
-  const out = [];
-  W.forEach(([d, post, reel], i) => {
-    const day = new Date(start); day.setDate(start.getDate() + i);
-    const iso = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
-    out.push({ id: `${d}-post`, day: iso, slot: 'post', time: '11:00', title: post, media_url: `assets/week/${d === 'wed' ? 'wed-alt' : d + '-post'}.jpg?v=2`, status: 'waiting', note: '' });
-    out.push({ id: `${d}-reel`, day: iso, slot: 'reel', time: '18:30', title: reel, media_url: `assets/week/${d}-reel.jpg?v=2`, video_url: `assets/week/${d}-reel.mp4?v=2`, status: 'waiting', note: '' });
-  });
-  return out;
-};
+const ok = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
+const rpc = async (name, args) => ok(await sb.rpc(name, args));
+const back = next => here('login.html') + (next ? '?next=' + encodeURIComponent(next) : '');
 
-/* ---------------- Razorpay loader ---------------- */
-let rzpLoad;
-const loadRazorpay = () => rzpLoad || (rzpLoad = new Promise((ok, no) => {
-  const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js';
-  s.onload = () => ok(window.Razorpay); s.onerror = () => { rzpLoad = null; no(new Error('Could not load the payment window. Check your internet and try again.')); };
-  document.head.append(s);
-}));
-
-const fnErr = async (error, fallback) => {
-  try { const j = await error.context.json(); return new Error(j.error || fallback); } catch { return new Error(fallback); }
+/* Kinds of business, for the billing page and the dashboard. "Other" opens a box to explain it. */
+const KINDS = {
+  'Food and drink': ['Café', 'Restaurant', 'Cloud kitchen', 'Bakery', 'Sweet shop', 'Ice cream and desserts', 'Food truck', 'Catering'],
+  'Beauty and fitness': ['Salon', 'Barber shop', 'Spa', 'Makeup artist', 'Tattoo studio', 'Gym', 'Yoga studio', 'Dance studio'],
+  'Shops': ['Clothing store', 'Boutique', 'Jewellery', 'Footwear', 'Grocery store', 'Mobiles and electronics', 'Furniture and home decor', 'Gifts and flowers', 'Books and stationery', 'Pet shop', 'Online store'],
+  'Health': ['Dental clinic', 'Doctor or clinic', 'Physiotherapy', 'Pharmacy', 'Optician'],
+  'Learning': ['Coaching centre', 'School', 'Playschool', 'Music or art classes', 'Study abroad consultant'],
+  'Home and vehicles': ['Real estate', 'Interior designer', 'Builder or architect', 'Cleaning and repairs', 'Car or bike showroom', 'Garage'],
+  'Travel and events': ['Hotel or homestay', 'Travel agency', 'Event planner', 'Wedding services', 'Photographer'],
+  'Professional services': ['Accountant or tax', 'Lawyer', 'Insurance or finance', 'IT or marketing agency', 'Manufacturer or wholesaler', 'NGO'],
 };
+/* Fills the list, shows the box for "Other", and returns a function that sets both */
+function kinds(select, box, field) {
+  select.innerHTML = '<option value="">Choose one</option>' + Object.entries(KINDS).map(([g, l]) => `<optgroup label="${g}">${l.map(x => `<option>${x}</option>`).join('')}</optgroup>`).join('') + '<option value="Other">Other: explain it yourself</option>';
+  const show = () => { field.hidden = !(box.required = select.value === 'Other'); };
+  select.addEventListener('change', () => { show(); if (!field.hidden) box.focus(); });
+  return (kind, about) => {
+    if (kind && ![...select.options].some(o => o.value === kind)) select.add(new Option(kind, kind), 1);
+    select.value = kind || ''; box.value = about || ''; show();
+  };
+}
 
 /* ---------------- public API ---------------- */
 const YP = {
-  live: LIVE, PRICE, PLANS, cost, rs, planName, perDay, plural, clampPlan, fmtDate, esc, here, safeNext,
+  live: LIVE, kinds, trial: !!C.trial?.open || new URLSearchParams(location.search).has('try-trial'), has: { google: !!C.google, apple: !!C.apple, emails: !!C.emails }, PRICE, PLANS, cost, rs, planName, perDay, plural, clampPlan, fmtDate, lastDay, esc, here, safeNext,
 
   async user() {
-    if (LIVE) {
-      const { data } = await sb.auth.getSession();
-      const u = data.session?.user; if (!u) return null;
-      const m = u.user_metadata || {};
-      return { id: u.id, email: u.email || '', name: m.full_name || m.name || (u.email || '').split('@')[0] || 'there', provider: u.app_metadata?.provider || 'email' };
-    }
-    return D.get('user', null);
+    if (!LIVE) return null;
+    const { data } = await sb.auth.getSession();
+    const u = data.session?.user; if (!u) return null;
+    const m = u.user_metadata || {};
+    return { id: u.id, email: u.email || '', name: m.full_name || m.name || (u.email || '').split('@')[0] || 'there' };
   },
 
-  /* Google or Apple. In live mode the browser leaves for the provider and comes back to login.html. */
+  /* Google or Apple: the browser leaves for the provider and comes back to login.html */
   async oauth(provider, next) {
-    if (LIVE) {
-      const back = here('login.html') + (next ? '?next=' + encodeURIComponent(next) : '');
-      const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: back } });
-      if (error) throw new Error(error.message);
-      return 'redirect';
-    }
-    D.set('user', { id: 'demo', email: '', name: 'Demo customer', provider });
-    return 'done';
+    const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: back(next) } });
+    if (error) throw new Error(error.message);
   },
 
   async signUp(name, email, password, next) {
-    if (LIVE) {
-      const back = here('login.html') + (next ? '?next=' + encodeURIComponent(next) : '');
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: name }, emailRedirectTo: back } });
-      if (error) throw new Error(error.message);
-      return data.session ? 'done' : 'check-email';
-    }
-    D.set('user', { id: 'demo', email, name: name || email.split('@')[0], provider: 'email' });
-    return 'done';
+    const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: name }, emailRedirectTo: back(next) } });
+    if (error) throw new Error(/already registered/i.test(error.message) ? 'That email already has an account. Log in instead.' : error.message);
+    return data.session ? 'done' : 'check-email';
   },
 
   async logIn(email, password) {
-    if (LIVE) {
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) throw new Error(error.message === 'Invalid login credentials' ? 'That email and password don’t match.' : error.message);
-      return 'done';
-    }
-    const u = D.get('user', null);
-    D.set('user', { id: 'demo', email, name: u?.name || email.split('@')[0], provider: 'email' });
-    return 'done';
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) throw new Error(/invalid login credentials/i.test(error.message) ? 'That email and password don’t match.' : error.message);
   },
 
-  async resetPassword(email) {
-    if (LIVE) {
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: here('login.html?mode=new-password') });
-      if (error) throw new Error(error.message);
-    }
-  },
+  async resetPassword(email) { ok(await sb.auth.resetPasswordForEmail(email, { redirectTo: here('login.html?mode=new-password') })); },
+  async setPassword(password) { ok(await sb.auth.updateUser({ password })); },
+  async logOut() { if (LIVE) await sb.auth.signOut(); },
 
-  async setPassword(password) {
-    if (LIVE) { const { error } = await sb.auth.updateUser({ password }); if (error) throw new Error(error.message); }
-  },
-
-  onAuth(cb) { if (LIVE) sb.auth.onAuthStateChange((ev, s) => cb(ev, s)); },
-
-  async logOut() {
-    if (LIVE) await sb.auth.signOut(); else D.del('user');
-  },
-
-  /* The customer's plan: {r, p, often, amount, status, ends} or null */
+  /* The customer's plan: {r, p, often, status, ends, next} or null. A changed plan takes over on its start date. */
   async subscription() {
-    if (LIVE) {
-      const { data, error } = await sb.from('subscriptions').select('*').maybeSingle();
-      if (error) throw new Error(error.message);
-      if (!data) return null;
-      const ends = data.current_period_end;
-      return { r: data.reels_per_day, p: data.posts_per_day, often: data.approve_every, amount: data.amount_paise / 100, status: ends && new Date(ends) > new Date() ? data.status : 'expired', ends };
-    }
-    const s = D.get('sub', null);
-    if (s && new Date(s.ends) < new Date()) s.status = 'expired';
-    return s;
+    const d = ok(await sb.from('subscriptions').select('*').maybeSingle());
+    if (!d) return null;
+    const nx = d.next_from ? { r: d.next_reels, p: d.next_posts, often: d.next_often, from: d.next_from } : null, begun = nx && new Date(nx.from) <= new Date();
+    const now = begun ? nx : { r: d.reels_per_day, p: d.posts_per_day, often: d.approve_every };
+    return { r: now.r, p: now.p, often: now.often, next: begun ? null : nx, ends: d.current_period_end, status: new Date(d.current_period_end) > new Date() ? d.status : 'expired', trial: !!d.trial, bought: d.bought_at };
   },
+
+  /* A plan the customer asked for that isn't switched on yet: {r, p, often, amount, at} or null */
+  async request() {
+    const d = ok(await sb.from('plan_requests').select('*').maybeSingle());
+    return d && { r: d.reels_per_day, p: d.posts_per_day, often: d.approve_every, amount: d.amount_paise / 100, at: d.created_at, trial: !!d.trial };
+  },
+  async requestPlan({ r, p, often }) { ({ r, p } = clampPlan(r, p)); await rpc('request_plan', { p_reels: r, p_posts: p, p_often: often === 'month' ? 'month' : 'week' }); },
+
+  /* The free 2 days, once per business. canTrial() is '' when it's available, or the reason it isn't. */
+  canTrial: () => rpc('trial_check'),
+  requestTrial: () => rpc('request_trial'),
 
   async payments() {
-    if (LIVE) {
-      const { data, error } = await sb.from('payments').select('*').eq('status', 'paid').order('paid_at', { ascending: false });
-      if (error) throw new Error(error.message);
-      return data.map(x => ({ at: x.paid_at, amount: x.amount_paise / 100, r: x.reels_per_day, p: x.posts_per_day, method: x.method || '', ref: x.razorpay_payment_id }));
-    }
-    return D.get('payments', []);
+    return ok(await sb.from('payments').select('*').eq('status', 'paid').order('paid_at', { ascending: false }))
+      .map(x => ({ at: x.paid_at, amount: x.amount_paise / 100, r: x.reels_per_day, p: x.posts_per_day, method: x.method || '', ref: x.razorpay_payment_id }));
   },
 
-  async profile() {
-    if (LIVE) {
-      const { data, error } = await sb.from('customers').select('*').maybeSingle();
-      if (error) throw new Error(error.message);
-      return data || {};
-    }
-    return D.get('profile', {});
-  },
-
+  async profile() { return ok(await sb.from('customers').select('*').maybeSingle()) || {}; },
   async saveProfile(p) {
-    const row = {
-      business_name: (p.business_name || '').slice(0, 60), business_type: p.business_type || '', instagram: (p.instagram || '').replace(/^@/, '').slice(0, 40),
-      language: p.language || 'English', goal: p.goal || '', notes: (p.notes || '').slice(0, 1000)
-    };
-    if (LIVE) {
-      const u = await YP.user();
-      const { error } = await sb.from('customers').upsert({ id: u.id, ...row });
-      if (error) throw new Error(error.message);
-      return;
-    }
-    D.set('profile', row);
+    const u = await YP.user(), s = (k, n) => String(p[k] || '').trim().slice(0, n);
+    ok(await sb.from('customers').upsert({ id: u.id, business_name: s('business_name', 60), business_type: s('business_type', 40), about: p.business_type === 'Other' ? s('about', 600) : '', instagram: s('instagram', 41).replace(/^@/, '').slice(0, 40),
+      language: s('language', 20) || 'English', goal: s('goal', 40), phone: s('phone', 20), notes: s('notes', 1000) }));
   },
 
   /* Posts waiting for a yes, approved, or posted */
-  async posts() {
-    if (LIVE) {
-      const { data, error } = await sb.from('posts').select('*').gte('day', new Date(Date.now() - 864e5 * 7).toISOString().slice(0, 10)).order('day').order('time');
-      if (error) throw new Error(error.message);
-      return data;
-    }
-    let p = D.get('posts', null);
-    if (!p) { p = demoWeek(); D.set('posts', p); }
-    return p;
+  async posts() { return ok(await sb.from('posts').select('*').gte('day', new Date(Date.now() - 864e5 * 7).toISOString().slice(0, 10)).order('day').order('time')); },
+  async review(ids, status, note = '') { ok(await sb.from('posts').update({ status, note: note.slice(0, 500) }).in('id', ids).eq('status', 'waiting')); },
+
+  /* The customer's own Instagram. They log in on Meta's page; this site never sees their password or the access key. */
+  ig: {
+    open: !!C.instagram?.open || new URLSearchParams(location.search).has('try-instagram'),   // the second part is for testing before launch
+    status: () => rpc('ig_status'),
+    async connect() {
+      const state = await rpc('ig_connect_start');
+      location.href = 'https://www.facebook.com/v27.0/dialog/oauth?' + new URLSearchParams({ client_id: C.instagram.app, config_id: C.instagram.config, redirect_uri: here('dashboard.html'),
+        response_type: 'code', override_default_response_type: 'true', prompt: 'login', state });
+    },
+    /* Finishes a connection if the customer has just come back. Returns null, {handle} or {error}. */
+    async finish() {
+      if (!igBack) return null; const b = igBack; igBack = null;
+      if (!b.code) return { error: 'You closed Instagram’s page before finishing. Nothing was connected.' };
+      const { data, error } = await sb.functions.invoke('instagram-connect', { body: b });
+      return error ? { error: 'We couldn’t reach Instagram. Please try again.' } : data;
+    },
+    disconnect: () => rpc('ig_disconnect'),
+    retry: post => rpc('ig_retry', { p_post: post })
   },
 
-  async review(ids, status, note = '') {
-    if (!['approved', 'change'].includes(status)) throw new Error('bad status');
-    if (LIVE) {
-      const { error } = await sb.from('posts').update({ status, note: note.slice(0, 500) }).in('id', ids).eq('status', 'waiting');
-      if (error) throw new Error(error.message);
-      return;
-    }
-    const p = D.get('posts', []);
-    p.forEach(x => { if (ids.includes(x.id) && x.status === 'waiting') { x.status = status; x.note = note; } });
-    D.set('posts', p);
+  /* Automatic replies to comments and DMs. The AI only uses the facts the customer writes here. */
+  inbox: {
+    open: !!C.inbox?.open || new URLSearchParams(location.search).has('try-inbox'),
+    get: () => rpc('inbox_get'),
+    save: (dms, comments, facts) => rpc('inbox_save', { p_dms: dms, p_comments: comments, p_facts: facts }),
+    say: (id, text) => rpc('inbox_say', { p_thread: id, p_body: text }),
+    auto: (id, on) => rpc('inbox_auto', { p_thread: id, p_on: on })
   },
 
-  /* Pay for one month of a plan. Resolves when the payment is confirmed, rejects with Error('closed') if the visitor shuts the window.
-     demoSheet is a function the page gives us that shows the pretend payment window. */
-  async pay({ r, p, often }, { demoSheet, onBusy } = {}) {
-    ({ r, p } = clampPlan(r, p)); often = often === 'month' ? 'month' : 'week';
-    const amount = cost(r, p);
-    if (!LIVE) {
-      const method = await demoSheet(amount);           // throws Error('closed') if cancelled
-      const old = D.get('sub', null);
-      const from = old && new Date(old.ends) > new Date() ? new Date(old.ends) : new Date();
-      const ends = new Date(from); ends.setMonth(ends.getMonth() + 1);
-      D.set('sub', { r, p, often, amount, status: 'active', ends: ends.toISOString() });
-      const pays = D.get('payments', []); pays.unshift({ at: new Date().toISOString(), amount, r, p, method, ref: 'demo_' + Math.random().toString(36).slice(2, 10) }); D.set('payments', pays);
-      return;
+  /* Owner page. The database refuses all of these for anyone who isn't the owner. */
+  owner: {
+    is: () => rpc('is_owner'),
+    customers: () => rpc('owner_customers_list'),
+    accept: (user, method, ref) => rpc('owner_accept', { p_user: user, p_method: method, p_ref: ref }),
+    decline: user => rpc('owner_decline', { p_user: user }),
+    startTrial: (user, upi) => rpc('owner_start_trial', { p_user: user, p_pay: upi }),
+    posts: user => rpc('owner_posts', { p_user: user }),
+    savePost: x => rpc('owner_save_post', { p_id: x.id || null, p_user: x.user, p_day: x.day, p_time: x.time, p_slot: x.slot, p_title: x.title, p_caption: x.caption, p_media: x.media, p_video: x.video || null }),
+    markPosted: id => rpc('owner_mark_posted', { p_id: id }),
+    deletePost: id => rpc('owner_delete_post', { p_id: id }),
+    instagram: () => rpc('owner_instagram'),
+    async upload(user, file, slot) {
+      const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'video/mp4': 'mp4' }[file.type];
+      if (!ext) throw new Error('Use a JPG, PNG, WebP or MP4 file.');
+      if (file.size > 50 * 1048576) throw new Error('That file is over 50 MB.');
+      file = await forInstagram(file, slot);
+      const path = `${user}/${crypto.randomUUID()}.${file.type === 'video/mp4' ? 'mp4' : 'jpg'}`;
+      ok(await sb.storage.from('posts').upload(path, file, { contentType: file.type, cacheControl: '31536000' }));
+      return sb.storage.from('posts').getPublicUrl(path).data.publicUrl;
     }
-    if (!C.razorpayKeyId) throw new Error('Payments aren’t switched on yet. Please try again later.');
-    onBusy?.(true);
-    const u = await YP.user();
-    const [Rzp, made] = await Promise.all([loadRazorpay(), sb.functions.invoke('create-order', { body: { r, p, often } })]);
-    if (made.error) { onBusy?.(false); throw await fnErr(made.error, 'Couldn’t start the payment. Please try again.'); }
-    const o = made.data;
-    return new Promise((ok, no) => {
-      const rz = new Rzp({
-        key: C.razorpayKeyId, order_id: o.order_id, amount: o.amount, currency: 'INR',
-        name: 'YesPost', description: `${planName(r, p)}: ${perDay(r, p)} a day, 1 month`,
-        prefill: { name: u?.name || '', email: u?.email || '' },
-        notes: { plan: `${r} reels + ${p} posts a day` },
-        theme: { color: '#ff5436', backdrop_color: '#000000' },
-        modal: { ondismiss: () => { onBusy?.(false); no(new Error('closed')); }, confirm_close: true },
-        handler: async resp => {
-          const v = await sb.functions.invoke('verify-payment', { body: resp });
-          onBusy?.(false);
-          if (v.error) no(await fnErr(v.error, 'We got your payment but couldn’t confirm it yet. Refresh in a minute: it will show up.'));
-          else ok();
-        }
-      });
-      rz.on('payment.failed', e => { /* Razorpay shows its own message and lets them retry */ console.warn(e.error?.description); });
-      onBusy?.(false);
-      rz.open();
-    });
   },
 
   /* ---------- small page helpers ---------- */
@@ -248,40 +208,6 @@ const YP = {
     let t = document.getElementById('toast');
     if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
     t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 3200);
-  },
-
-  demoRibbon() {
-    if (LIVE) return;
-    const d = document.createElement('div'); d.className = 'demo';
-    d.innerHTML = '<span><b>Demo mode.</b> Sign-in and payment are pretend: no money is taken and nothing leaves this browser.</span>';
-    document.body.prepend(d);
-  },
-
-  /* Pretend payment window used only in demo mode. Never asks for card numbers. */
-  demoSheet(amount) {
-    return new Promise((ok, no) => {
-      let dlg = document.getElementById('demoPay');
-      if (!dlg) {
-        dlg = document.createElement('dialog'); dlg.id = 'demoPay'; dlg.setAttribute('aria-labelledby', 'dpT');
-        dlg.innerHTML = `<form method="dialog" class="sheet">
-          <p class="eyebrow">Demo payment</p><h2 id="dpT"></h2>
-          <p style="color:var(--dim);margin-top:8px;font-size:15px">When payments are live, a secure Razorpay window opens here instead, with all of these ways to pay.</p>
-          <fieldset class="methods" style="border:0;padding:0;margin-top:20px"><legend class="sr">Pay with</legend>
-            ${[['UPI', 'Any UPI app or ID'], ['Card', 'Debit or credit'], ['Netbanking', 'All major banks'], ['Wallet', 'Paytm and others']].map((m, i) => `<label><input type="radio" name="m" value="${m[0]}" ${i ? '' : 'checked'}><span>${m[0]}<small>${m[1]}</small></span></label>`).join('')}
-          </fieldset>
-          <div style="display:flex;gap:10px;margin-top:22px"><button class="btn wide" value="pay" id="dpGo"></button><button class="btn line" value="cancel" formnovalidate>Cancel</button></div>
-          <p class="secure">${YP.lock}<span>Demo only. No money moves and no card details are asked for.</span></p></form>`;
-        document.body.append(dlg);
-      }
-      dlg.querySelector('#dpT').textContent = 'Pay ' + rs(amount);
-      dlg.querySelector('#dpGo').textContent = 'Complete demo payment';
-      dlg.returnValue = '';
-      dlg.onclose = () => {
-        if (dlg.returnValue === 'pay') ok(dlg.querySelector('input[name=m]:checked').value + ' (demo)');
-        else no(new Error('closed'));
-      };
-      dlg.showModal();
-    });
   },
 
   lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
