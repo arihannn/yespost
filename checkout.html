@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Checkout · YesPost</title>
-<meta name="description" content="Choose your YesPost plan and pay by UPI, card, netbanking or wallet.">
+<title>Choose your plan · YesPost</title>
+<meta name="description" content="Choose your YesPost plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@100..900&display=swap">
 <link rel="stylesheet" href="app/app.css">
@@ -15,9 +15,10 @@ main{padding:10px var(--g) 80px;max-width:1240px;margin:0 auto}
 .head p{color:var(--dim);margin-top:12px;font-size:clamp(16px,1.3vw,19px)}
 .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,2.6vw,40px);align-items:start}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;padding:0;margin:0}
+.opts:has(.opt:nth-of-type(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
 .opts legend{font-size:14px;font-weight:600;color:var(--dim);margin-bottom:10px;padding:0}
 .opt{position:relative}
-.opt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:var(--hand)}
 .opt>span{display:flex;flex-direction:column;height:100%;padding:18px;border-radius:18px;box-shadow:inset 0 0 0 2px #36363e;transition:background .3s,box-shadow .2s,transform .2s}
 .opt:hover>span{box-shadow:inset 0 0 0 2px #fff}
 .opt input:checked+span{background:var(--ac);color:#0b0b0c;box-shadow:none;transform:translateY(-3px)}
@@ -36,8 +37,6 @@ main{padding:10px var(--g) 80px;max-width:1240px;margin:0 auto}
 .total .big{font:800 clamp(40px,4vw,56px)/1 "Onest";letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .total span{color:var(--dim);font-size:15px}
 .pay{margin-top:22px;min-height:60px;font-size:18px}
-.ways{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.ways span{padding:6px 10px;border-radius:9px;background:var(--s3);font-size:13px;font-weight:700}
 .note{margin-top:16px;padding:12px 14px;border-radius:12px;background:#0b2b1e;color:#b9f5dc;font-size:14px}
 .done{max-width:620px;margin:8vh auto 0;text-align:center}
 .done .yes{width:120px;height:96px;margin:0 auto 30px;border-radius:28px;background:var(--ac);display:grid;place-items:center;color:#0b0b0c;font:900 34px/1 var(--d);box-shadow:0 14px 0 -3px color-mix(in srgb,var(--ac) 50%,#000);animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
@@ -46,7 +45,9 @@ main{padding:10px var(--g) 80px;max-width:1240px;margin:0 auto}
 .done p{color:var(--dim);margin-top:14px;font-size:18px}
 .done .btn{margin-top:30px}
 @media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
-@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.opt>span{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}.opt .pr{margin:0 0 0 auto;font-size:24px}.opt small{width:100%;margin:0}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.opts,.opts:has(.opt:nth-of-type(4)){grid-template-columns:minmax(0,1fr)}.opt>span{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}.opt .pr{margin:0 0 0 auto;font-size:24px}.opt small{width:100%;margin:0}.two{grid-template-columns:minmax(0,1fr)}}
+.okay{display:flex;gap:10px;align-items:start;margin-top:16px;font-size:15px;line-height:1.45;cursor:var(--hand)}.okay input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ac,#ee6446)}.okay[hidden]{display:none}
+.agree{margin-top:12px;font-size:13.5px;color:var(--dim)}
 </style>
 <script src="app/config.js"></script>
 <script>if(YP_CONFIG.supabaseUrl)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
@@ -56,7 +57,7 @@ main{padding:10px var(--g) 80px;max-width:1240px;margin:0 auto}
 <header class="bar" id="bar"></header>
 <main id="main" hidden>
  <div id="buy">
-  <div class="head"><p class="eyebrow">Checkout</p><h1>One month of posts.</h1><p>Pick the plan, say how often you want to approve, then pay. Change plans any month.</p></div>
+  <div class="head"><p class="eyebrow">Your plan</p><h1>Ask for your month.</h1><p>Pick a plan and tell us about your business. You don’t pay on this site. We contact you to set up payment.</p></div>
   <div class="grid">
    <form id="f" class="card" novalidate>
     <fieldset class="opts" id="opts"><legend>Plan</legend></fieldset>
@@ -68,45 +69,49 @@ main{padding:10px var(--g) 80px;max-width:1240px;margin:0 auto}
      <label><input type="radio" name="often" value="week"><span>A week at a time</span></label>
      <label><input type="radio" name="often" value="month"><span>A month at a time</span></label>
     </fieldset>
-    <div class="sec"><p class="eyebrow">Your business (you can change this later)</p>
+    <div class="sec"><p class="eyebrow">Your business</p>
      <div class="two">
       <label class="fld">Business name<input id="bn" maxlength="60" autocomplete="organization" placeholder="Name on the board outside"></label>
-      <label class="fld">Kind of business<select id="bt"><option value="">Choose one</option><option>Café</option><option>Restaurant</option><option>Salon</option><option>Gym</option><option>Clothing store</option><option>Coaching centre</option><option>Other</option></select></label>
+      <label class="fld">Kind of business<select id="bt"></select></label>
      </div>
-     <label class="fld">Instagram handle<input id="ig" maxlength="40" placeholder="@yourbusiness" autocapitalize="off" spellcheck="false"></label>
+     <label class="fld" id="aboutF" hidden>Explain your business<textarea id="about" maxlength="600" placeholder="What you sell or do, who your customers are, and what makes you different. For example: we make handmade candles for weddings and send them all over India."></textarea></label>
+     <div class="two"><label class="fld">Phone or WhatsApp<input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="98765 43210"></label>
+     <label class="fld">Instagram handle<input id="ig" maxlength="40" placeholder="@yourbusiness" autocapitalize="off" spellcheck="false"></label></div>
     </div>
    </form>
    <aside class="card sum" aria-labelledby="sumH">
     <h2 id="sumH">Summary</h2>
     <dl id="dl"></dl>
-    <div class="total"><div><span>Total for 1 month</span><div class="big" id="tot" aria-live="polite"></div></div><span>Billed monthly</span></div>
+    <div class="total"><div><span id="totL">Total for 1 month</span><div class="big" id="tot" aria-live="polite"></div></div><span>Nothing to pay now</span></div>
     <p class="note" id="ext" hidden></p>
+    <label class="okay" id="okL"><input type="checkbox" id="ok"><span>I understand that plans aren’t refunded once I’ve paid.</span></label>
     <button class="btn wide pay" id="pay" type="button"></button>
-    <div class="ways" aria-label="Ways to pay"><span>UPI</span><span>Debit card</span><span>Credit card</span><span>Netbanking</span><span>Wallets</span></div>
-    <p class="secure" id="sec"></p>
+    <p class="agree">By sending this, you agree to our <a href="terms.html">terms</a> and <a href="refunds.html">refund policy</a>.</p>
     <p class="err" id="err" role="alert"></p>
    </aside>
   </div>
  </div>
  <section class="done" id="done" hidden tabindex="-1">
   <div class="yes" aria-hidden="true">YES</div>
-  <h1>You’re in.</h1>
+  <h1>Got it.</h1>
   <p id="doneP"></p>
-  <a class="btn" href="dashboard.html">Open my dashboard</a>
+  <p id="nextP" hidden><b>One thing left:</b> connect your Instagram, so your approved posts can go out by themselves. You only do it once.</p>
+  <a class="btn" id="nextGo" href="dashboard.html">Open my dashboard</a>
  </section>
 </main>
 <script>
 const $=q=>document.querySelector(q),qs=new URLSearchParams(location.search);
-YP.demoRibbon();
 const st={...YP.clampPlan(qs.get('r')??1,qs.get('p')??1),often:qs.get('often')==='month'?'month':'week'};
 st.plan=(YP.PLANS.find(x=>x.r===st.r&&x.p===st.p)||{id:'custom'}).id;
 if(qs.get('plan')==='custom')st.plan='custom';
-let cur=null;
+const FREE='trial';let canTry=false,tryNote='';
+let cur=null,asked=null,prof={};
+const kind=YP.kinds($('#bt'),$('#about'),$('#aboutF'));
 
 $('#opts').insertAdjacentHTML('beforeend',[...YP.PLANS,{id:'custom',name:'Your mix'}].map(x=>`<label class="opt"><input type="radio" name="plan" value="${x.id}"><span><b>${x.name}</b><span class="pr" id="pr-${x.id}"></span><small id="sm-${x.id}"></small></span></label>`).join(''));
 
 function draw(){
- const x=YP.PLANS.find(p=>p.id===st.plan);if(x){st.r=x.r;st.p=x.p}
+ const tr=st.plan===FREE,x=YP.PLANS.find(p=>p.id===(tr?YP.PLANS[0].id:st.plan));if(x){st.r=x.r;st.p=x.p}
  const amt=YP.cost(st.r,st.p);
  document.querySelectorAll('[name=plan]').forEach(i=>i.checked=i.value===st.plan);
  document.querySelectorAll('[name=often]').forEach(i=>i.checked=i.value===st.often);
@@ -114,35 +119,43 @@ function draw(){
  $('#pr-custom').textContent=st.plan==='custom'?YP.rs(amt):YP.rs(YP.cost(0,1))+'+';$('#sm-custom').textContent=st.plan==='custom'?YP.perDay(st.r,st.p)+' a day':'Up to 5 of each a day';
  $('#mixbox').hidden=st.plan!=='custom';$('#nr').textContent=st.r;$('#np').textContent=st.p;
  document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k,d=+b.dataset.d;b.disabled=d>0?st[k]>=YP.PRICE.max:st[k]<=0||st.r+st.p<=1});
- $('#dl').innerHTML=`<dt>Plan</dt><dd>${YP.planName(st.r,st.p)}</dd><dt>Every day</dt><dd>${YP.perDay(st.r,st.p)}</dd><dt>In a month</dt><dd>${YP.plural(st.r*30,'reel')}, ${YP.plural(st.p*30,'post')}</dd><dt>Also</dt><dd>2 stories a week</dd><dt>You approve</dt><dd>Once a ${st.often}</dd><dt>Billing</dt><dd>Monthly, no lock-in</dd>`;
- $('#tot').textContent=YP.rs(amt);$('#pay').innerHTML=`${YP.lock}<span>Pay ${YP.rs(amt)}</span>`;
- if(cur&&cur.status==='active'){$('#ext').hidden=false;$('#ext').textContent=`Your plan is paid until ${YP.fmtDate(cur.ends)}. Paying now adds one more month, and the plan you choose here applies from today.`}
- history.replaceState(null,'',`?plan=${st.plan}&r=${st.r}&p=${st.p}&often=${st.often}`)}
+ $('#dl').innerHTML=`<dt>Plan</dt><dd>${YP.planName(st.r,st.p)}</dd><dt>Every day</dt><dd>${YP.perDay(st.r,st.p)}</dd><dt>In a month</dt><dd>${YP.plural(st.r*30,'reel')}, ${YP.plural(st.p*30,'post')}</dd><dt>Also</dt><dd>2 stories a week</dd><dt>You approve</dt><dd>Once a ${st.often}</dd><dt>Length</dt><dd>30 days, no lock-in</dd>`;
+ if(tr)$('#dl').innerHTML=`<dt>Plan</dt><dd>Free trial</dd><dt>Every day</dt><dd>${YP.perDay(1,1)}</dd><dt>Length</dt><dd>2 full days, starting the day after it’s switched on</dd><dt>Payment method</dt><dd>Needed to start. We may check it with a ₹1 payment. Nothing is charged when the trial ends.</dd><dt>After that</dt><dd>It stops by itself</dd>`;
+ $('#often').hidden=$('#okL').hidden=tr;$('#totL').textContent=tr?'Total for 2 days':'Total for 1 month';
+ $('#tot').textContent=tr?'Free':YP.rs(amt);$('#pay').innerHTML=`<span>${tr?'Ask for my free trial':'Request this plan'}</span>`;
+ const n=tryNote?tryNote:asked&&asked.trial?(tr?'You already asked for the free trial. Sending this again changes nothing.':'You asked for the free trial. Sending this replaces it.'):tr&&asked?'You already asked for a plan. Sending this replaces it.':asked?`You already asked for ${YP.planName(asked.r,asked.p)} (${YP.perDay(asked.r,asked.p)} a day). Sending this replaces it.`:cur&&cur.status==='active'?`${cur.trial?'Your free trial runs':'You’re paid'} until ${YP.lastDay(cur.ends)}. This plan starts after that.`:'';$('#ext').hidden=!n;$('#ext').textContent=n;
+ history.replaceState(null,'',`?plan=${st.plan}&r=${st.r}&p=${st.p}&often=${st.often}${qs.has('try-trial')?'&try-trial':''}${qs.has('try-instagram')?'&try-instagram':''}`)}
 
-$('#f').addEventListener('change',e=>{if(e.target.name==='plan'){st.plan=e.target.value;if(st.plan==='custom'&&YP.PLANS.some(p=>p.r===st.r&&p.p===st.p)){st.r=3;st.p=1}}if(e.target.name==='often')st.often=e.target.value;draw()});
+$('#f').addEventListener('change',e=>{tryNote='';if(e.target.name==='plan'){st.plan=e.target.value;if(st.plan==='custom'&&YP.PLANS.some(p=>p.r===st.r&&p.p===st.p)){st.r=3;st.p=1}}if(e.target.name==='often')st.often=e.target.value;draw()});
 $('#mixbox').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;st[k]=Math.max(0,Math.min(YP.PRICE.max,st[k]+ +b.dataset.d));if(st.r+st.p<1)st[k]=1;draw()});
 
-$('#sec').innerHTML=YP.lock+(YP.live?'<span>Payment happens in Razorpay’s secure window. We never see your card or UPI details.</span>':'<span>Demo mode: this opens a pretend payment window. No money is taken.</span>');
-
 $('#pay').addEventListener('click',async()=>{
- const b=$('#pay'),err=$('#err');err.textContent='';
- const busy=on=>{b.disabled=on;if(on)b.innerHTML='<span class="spin" aria-hidden="true"></span><span>Opening payment</span>';else draw()};
+ const b=$('#pay'),err=$('#err'),bn=$('#bn').value.trim(),ph=$('#ph').value.trim();err.textContent='';
+ if(!bn){err.textContent='Please add your business name.';$('#bn').focus();return}
+ if(!$('#bt').value){err.textContent='Please choose your kind of business. If it isn’t in the list, choose Other.';$('#bt').focus();return}
+ if($('#bt').value==='Other'&&$('#about').value.trim().length<15){err.textContent='Please explain your business in a sentence or two, so we know what to post.';$('#about').focus();return}
+ if(ph.replace(/\D/g,'').length<10){err.textContent='Please add a phone number with at least 10 digits, so we can reach you.';$('#ph').focus();return}
+ if(st.plan===FREE&&!$('#ig').value.trim()){err.textContent='Please add your Instagram handle. The trial is once per business, so we need it.';$('#ig').focus();return}
+ if(st.plan!==FREE&&!$('#ok').checked){err.textContent='Please tick the box to say you understand that plans aren’t refunded.';$('#ok').focus();return}
+ b.disabled=true;b.innerHTML='<span class="spin" aria-hidden="true"></span><span>Sending</span>';
  try{
-  const prof=await YP.profile().catch(()=>({}));
-  await YP.saveProfile({...prof,business_name:$('#bn').value.trim()||prof.business_name,business_type:$('#bt').value||prof.business_type,instagram:$('#ig').value.trim()||prof.instagram}).catch(()=>{});
-  await YP.pay(st,{demoSheet:YP.demoSheet,onBusy:busy});
-  const s=await YP.subscription();
+  await YP.saveProfile({...prof,business_name:bn,business_type:$('#bt').value,about:$('#about').value,instagram:$('#ig').value.trim(),phone:ph});
+  await(st.plan===FREE?YP.requestTrial():YP.requestPlan(st));
   $('#buy').hidden=true;$('#done').hidden=false;
-  $('#doneP').textContent=`${YP.planName(st.r,st.p)} is active until ${YP.fmtDate(s.ends)}. Your first week of posts will wait for your yes on the dashboard.`;
-  $('#done').focus();scrollTo(0,0);
- }catch(x){busy(false);if(x.message!=='closed')err.textContent=x.message}});
+  $('#doneP').textContent=st.plan===FREE?`You asked for the free trial. We’ll contact you on ${ph} to add your payment method, then your 2 days start.`:`You asked for ${YP.planName(st.r,st.p)} at ${YP.rs(YP.cost(st.r,st.p))} a month. We’ll contact you on ${ph} to set up payment, then switch your plan on. Your first posts are on your dashboard within 1 hour of that.`;
+  if(YP.ig.open){$('#nextP').hidden=false;$('#nextGo').textContent='Connect my Instagram';$('#nextGo').href='dashboard.html'+(qs.has('try-instagram')?'?try-instagram':'')+'#igCard'}
+  $('#done').focus();scrollTo(0,0)
+ }catch(x){err.textContent='Couldn’t send that: '+x.message}
+ b.disabled=false;draw()});
 
 (async()=>{
  const u=await YP.bar($('#bar'));
  if(!u){location.replace('login.html?next='+encodeURIComponent('checkout.html'+location.search));return}
- try{cur=await YP.subscription()}catch{}
- const prof=await YP.profile().catch(()=>({}));
- $('#bn').value=prof.business_name||'';$('#bt').value=prof.business_type||'';$('#ig').value=prof.instagram?'@'+prof.instagram:'';
+ try{[cur,asked,prof]=await Promise.all([YP.subscription(),YP.request(),YP.profile()])}catch(x){$('#err').textContent='Couldn’t load your details: '+x.message}
+ $('#bn').value=prof.business_name||'';kind(prof.business_type,prof.about);$('#ph').value=prof.phone||'';$('#ig').value=prof.instagram?'@'+prof.instagram:'';
+ if(YP.trial){let why='';try{why=await YP.canTrial()||''}catch(x){why=x.message}canTry=!why||why.startsWith('Add your');
+  if(canTry)$('#opts legend').insertAdjacentHTML('afterend',`<label class="opt"><input type="radio" name="plan" value="${FREE}"><span><b>Free trial</b><span class="pr">₹0</span><small>${YP.perDay(1,1)} a day, for 2 days</small></span></label>`);
+  if(qs.get('plan')===FREE)canTry?st.plan=FREE:tryNote=why}
  draw();$('#main').hidden=false})();
 </script>
 </body>

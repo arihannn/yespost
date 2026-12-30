@@ -16,7 +16,7 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(16px,2vw,28px);align-items:start}
 .side{display:grid;gap:clamp(16px,2vw,28px)}
 /* the YES key */
-.key{position:relative;display:flex;align-items:center;gap:18px;width:100%;padding:22px 26px;border:0;border-radius:22px;background:var(--ac);color:#0b0b0c;text-align:left;cursor:pointer;box-shadow:0 10px 0 -2px color-mix(in srgb,var(--ac) 50%,#000),0 20px 40px -10px #ff543666;transition:transform .12s,box-shadow .12s}
+.key{position:relative;display:flex;align-items:center;gap:18px;width:100%;padding:22px 26px;border:0;border-radius:22px;background:var(--ac);color:#0b0b0c;text-align:left;cursor:var(--hand);box-shadow:0 10px 0 -2px color-mix(in srgb,var(--ac) 50%,#000),0 20px 40px -10px #ff543666;transition:transform .12s,box-shadow .12s}
 .key:hover{transform:translateY(-2px)}
 .key:active{transform:translateY(8px);box-shadow:0 2px 0 -2px color-mix(in srgb,var(--ac) 50%,#000)}
 .key b{flex:none;font:900 clamp(34px,3.4vw,50px)/1 var(--d);letter-spacing:-.04em}
@@ -24,6 +24,7 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
 .key:disabled{background:var(--s3);color:var(--dim);box-shadow:none;cursor:default;transform:none}
 .wk{margin-top:24px;display:grid;gap:12px}
 .dayrow{display:grid;grid-template-columns:132px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.dayrow .it:nth-child(even){grid-column:2}.dayrow .it:nth-child(2n+3){grid-column:3}
 .dname{padding-top:6px}.dname b{display:block;font:800 20px/1 var(--d);font-stretch:108%}.dname small{color:var(--dim);font-size:14px}
 .it{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px;border-radius:18px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s,background .3s}
 .it.approved{background:#08150f;box-shadow:inset 0 0 0 1px #164d33}
@@ -55,14 +56,40 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
 .bill td{padding:11px 0;border-top:1px solid var(--line);vertical-align:top}
 .bill td:last-child,.bill th:last-child{text-align:right}
 .bill small{display:block;color:#7d7d86;font-size:12.5px}
+#none+.ig{margin-top:clamp(16px,2vw,28px)}.ig h2{font-size:26px;overflow-wrap:anywhere}.ig p{color:var(--dim);margin-top:8px;font-size:15px}.ig ol{list-style:decimal;margin:14px 0 0;padding-left:22px;color:var(--dim);font-size:15px;display:grid;gap:6px}.ig .btns{display:grid;gap:8px;margin-top:20px}
+.meta .nt a{color:inherit;font-weight:700}
 .below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(16px,2vw,28px)}
 .below .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+/* inbox */
+.inbox{margin-top:clamp(16px,2vw,28px)}
+.inbox .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(20px,3vw,44px);margin-top:18px;align-items:start}
+.inbox .sub{color:var(--dim);margin-top:8px;font-size:15px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700;cursor:var(--hand)}
+.sw small{display:block;color:var(--dim);font-weight:500;font-size:13.5px}
+.sw input{appearance:none;flex:none;width:52px;height:30px;border-radius:30px;background:var(--s3);position:relative;cursor:var(--hand);transition:background .2s}
+.sw input::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked{background:var(--ac)}.sw input:checked::after{transform:translateX(22px)}
+.th-list{display:grid;gap:10px}
+.conv{border-radius:18px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
+.conv.needs{box-shadow:inset 0 0 0 1px #ff543688}
+.conv summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 16px;cursor:var(--hand);border-radius:18px}
+.conv summary::-webkit-details-marker{display:none}
+.conv summary b{overflow-wrap:anywhere}.conv summary small{color:var(--dim);font-size:13px}
+.conv summary p{grid-column:1/-1;color:var(--dim);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv summary .wy{color:#ffad9c;white-space:normal}
+.conv .bd{padding:0 16px 16px}
+.msgs{display:grid;gap:8px;max-height:340px;overflow:auto;padding:4px 0 12px}
+.msg{max-width:84%;justify-self:start;padding:10px 13px;border-radius:15px 15px 15px 4px;background:var(--s3);font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
+.msg.me{justify-self:end;border-radius:15px 15px 4px 15px;background:#2a1712}
+.msg small{display:block;color:var(--dim);font-size:12.5px;margin-top:4px}
+.conv form{display:flex;gap:8px;align-items:end}.conv textarea{flex:1;min-width:0;min-height:48px;height:48px;margin:0;padding:12px 14px;border:0;border-radius:12px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);color:#fff;font-size:16px;resize:vertical}.conv textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--ac)}.conv form .btn{min-height:48px}
+.conv .ho{margin-top:10px}
 .view{max-width:min(440px,calc(100vw - 24px))}
-.view .sheet{padding:14px}.view video,.view img{width:100%;border-radius:16px;max-height:78vh;object-fit:contain;background:#000}
+.view .sheet{padding:14px}.view video,.view img{width:100%;border-radius:16px;max-height:62vh;object-fit:contain;background:#000}
 .view .cap{padding:12px 6px 4px;font-weight:700}
-.view .x{position:absolute;top:-6px;right:-6px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#000;font-weight:900;cursor:pointer}
-@media(max-width:1040px){.layout,.below{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.dayrow{grid-template-columns:minmax(0,1fr)}.dname{display:flex;gap:10px;align-items:baseline}.it{grid-template-columns:80px minmax(0,1fr)}.th{width:80px}.below .two{grid-template-columns:minmax(0,1fr)}}
+.view .x{position:absolute;top:-6px;right:-6px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#000;font-weight:900;cursor:var(--hand)}
+@media(max-width:1040px){.layout,.below,.inbox .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.dayrow{grid-template-columns:minmax(0,1fr)}.dayrow .it:nth-child(n){grid-column:1}.dname{display:flex;gap:10px;align-items:baseline}.it{grid-template-columns:80px minmax(0,1fr)}.th{width:80px}.below .two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script src="app/config.js"></script>
 <script>if(YP_CONFIG.supabaseUrl)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
@@ -75,7 +102,7 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
 
  <section class="card empty" id="none" hidden>
   <h2 id="noneH">You don’t have a plan yet</h2>
-  <p id="noneP">Choose how many reels and posts you want a day. Your dashboard opens as soon as you’ve paid.</p>
+  <p id="noneP">Choose how many reels and posts you want a day. Your dashboard opens once your plan is on.</p>
   <div class="btns"><a class="btn" id="noneGo" href="checkout.html">Choose a plan</a><a class="btn line" href="index.html#work">See a sample week</a></div>
  </section>
 
@@ -87,6 +114,7 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
     <div class="wk" id="wk"></div>
    </section>
    <div class="side">
+    <section class="card ig" id="igCard" aria-labelledby="iH" aria-live="polite"><p class="eyebrow">Your Instagram</p><div id="ig"><h2 id="iH">Checking…</h2></div></section>
     <section class="card plan" aria-labelledby="pH">
      <p class="eyebrow" id="pH">Your plan</p>
      <div class="nm" id="pName"></div><p class="pd" id="pDay"></p>
@@ -97,6 +125,20 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
     </section>
    </div>
   </div>
+  <section class="card inbox" id="inbox" aria-labelledby="xH">
+   <h2 id="xH">Inbox</h2><p class="sub" id="xP">Automatic replies to your comments and DMs open soon.</p>
+   <div class="in" id="xIn" hidden>
+    <div><p class="err" id="xErr" role="alert" hidden></p><div class="th-list" id="xList"></div></div>
+    <form id="xSet">
+     <label class="sw"><span>Reply to DMs<small>Answers questions, collects orders for you</small></span><input type="checkbox" role="switch" name="dms"></label>
+     <label class="sw"><span>Reply to comments<small>Short public reply, details by DM</small></span><input type="checkbox" role="switch" name="comments"></label>
+     <label class="fld">Facts it can use<textarea name="facts" maxlength="4000" style="min-height:230px" aria-describedby="xHelp" placeholder="Address:&#10;Open:&#10;Prices:&#10;Delivery:&#10;How to order or book:&#10;Questions people ask:"></textarea></label>
+     <p class="sub" id="xHelp">It only says what’s written here, and passes everything else to you. Don’t write anything private.</p>
+     <button class="btn wide" type="submit" style="margin-top:16px">Save</button>
+     <p class="sub" id="xUse"></p>
+    </form>
+   </div>
+  </section>
   <div class="below">
    <section class="card" aria-labelledby="bH">
     <h2 id="bH">Your business</h2>
@@ -104,11 +146,13 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
     <form id="prof">
      <div class="two">
       <label class="fld">Business name<input name="business_name" maxlength="60" autocomplete="organization"></label>
-      <label class="fld">Kind of business<select name="business_type"><option value="">Choose one</option><option>Café</option><option>Restaurant</option><option>Salon</option><option>Gym</option><option>Clothing store</option><option>Coaching centre</option><option>Other</option></select></label>
+      <label class="fld">Kind of business<select name="business_type"></select></label>
       <label class="fld">Instagram handle<input name="instagram" maxlength="40" placeholder="@yourbusiness" autocapitalize="off" spellcheck="false"></label>
       <label class="fld">Captions in<select name="language"><option>English</option><option>Hinglish</option><option>Hindi</option></select></label>
      </div>
-     <label class="fld">I want more<select name="goal"><option value="">Choose one</option><option>Walk-ins</option><option>Calls and messages</option><option>Orders</option><option>Followers</option></select></label>
+     <label class="fld" id="aboutF" hidden>Explain your business<textarea name="about" maxlength="600" placeholder="What you sell or do, who your customers are, and what makes you different. For example: we make handmade candles for weddings and send them all over India."></textarea></label>
+     <div class="two"><label class="fld">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
+     <label class="fld">I want more<select name="goal"><option value="">Choose one</option><option>Walk-ins</option><option>Calls and messages</option><option>Orders</option><option>Followers</option></select></label></div>
      <label class="fld">Notes for us<textarea name="notes" maxlength="1000" placeholder="Offers this month, prices, festival plans, things never to post…"></textarea></label>
      <button class="btn" type="submit" style="margin-top:18px">Save</button>
     </form>
@@ -116,7 +160,7 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
    <section class="card" aria-labelledby="payH">
     <h2 id="payH">Payments</h2>
     <table class="bill"><thead><tr><th scope="col">Date</th><th scope="col">Plan</th><th scope="col">Amount</th></tr></thead><tbody id="bills"></tbody></table>
-    <p class="secure">${lock}<span>Each payment’s ID is under its amount. Quote it if you contact us about a payment.</span></p>
+    <p class="secure">${lock}<span>If a payment has a reference number, it’s under the amount. Quote it if you contact us.</span></p>
    </section>
   </div>
  </div>
@@ -127,73 +171,129 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
  <label class="fld">Tell us in a line or two<textarea id="chgN" maxlength="500" required placeholder="e.g. Say ‘₹20 off’ instead of ‘10% off’. Use a photo of the front door."></textarea></label>
  <div style="display:flex;gap:10px;margin-top:18px"><button class="btn wide" value="ok">Send to remake</button><button class="btn line" value="cancel" formnovalidate>Cancel</button></div>
 </form></dialog>
-<dialog id="view" class="view" aria-label="Preview"><div class="sheet" style="position:relative"><button class="x" type="button" id="vx" aria-label="Close">✕</button><div id="vbox"></div><p class="cap" id="vcap"></p></div></dialog>
+<dialog id="view" class="view" aria-label="Preview"><div class="sheet" style="position:relative"><button class="x" type="button" id="vx" aria-label="Close">✕</button><div id="vbox"></div><p class="cap" id="vcap"></p><p id="vtxt" style="padding:0 6px 6px;color:var(--dim);font-size:15px;white-space:pre-line;max-height:26vh;overflow:auto"></p></div></dialog>
 
 <script>
 const $=q=>document.querySelector(q),E=YP.esc;
-YP.demoRibbon();
 document.querySelector('.bill+.secure').innerHTML=document.querySelector('.bill+.secure').innerHTML.replace('${lock}',YP.lock);
 const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const t12=t=>{const[h,m]=t.split(':').map(Number);return `${(h%12)||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
-let posts=[],sub=null;
+let posts=[],sub=null,asked=null,ig=null;
+
+function drawIg(msg){
+ const box=(h,b)=>{$('#ig').innerHTML=`<h2 id="iH" style="margin-top:10px">${h}</h2>${msg?`<p class="err" role="alert">${E(msg)}</p>`:''}${b}`};
+ if(ig&&!ig.paused)box('@'+E(ig.handle),'<p><span class="tag ok">Connected</span></p><p>Whatever you approve goes out by itself at the time shown.</p><div class="btns"><button class="btn line" type="button" data-ig="off">Disconnect</button></div>');
+ else if(ig)box('@'+E(ig.handle)+' needs connecting again','<p>Instagram signed us out, so nothing is going out. Your approved posts are safe and will continue once you connect again.</p><div class="btns"><button class="btn" type="button" data-ig="on">Connect again</button></div>');
+ else if(YP.ig.open)box('Connect it once','<p>Then everything you approve goes out by itself.</p><ol><li>Your account must be Business or Creator. It’s free to switch in Instagram’s settings.</li><li>Log in on Instagram’s own page. We never see your password.</li><li>Tick the account we should post to, and approve.</li></ol><div class="btns"><button class="btn" type="button" data-ig="on">Connect Instagram</button></div>');
+ else box('Connecting opens soon','<p>You’ll connect your Instagram here with one login. We never ask for your password.</p>')}
+$('#ig').addEventListener('click',async e=>{const b=e.target.closest('[data-ig]');if(!b)return;
+ if(b.dataset.ig==='off'&&!confirm('Disconnect Instagram? Nothing more goes out until you connect again. Posts already on Instagram stay there.'))return;
+ b.disabled=true;
+ try{if(b.dataset.ig==='on'){b.textContent='Opening Instagram';await YP.ig.connect()}else{await YP.ig.disconnect();ig=null;drawIg();if(!$('#have').hidden)drawWeek();YP.toast('Disconnected')}}
+ catch(x){drawIg(x.message)}});
 
 function drawPlan(){
- const ends=new Date(sub.ends),left=Math.max(0,Math.ceil((ends-Date.now())/864e5)),start=new Date(ends);start.setMonth(start.getMonth()-1);
+ const ends=new Date(sub.ends),left=Math.max(0,Math.floor((ends-Date.now())/864e5)),start=new Date(+ends-864e5*(sub.trial?3:31));
  const frac=Math.min(1,Math.max(0,(ends-Date.now())/(ends-start)));
- $('#pName').textContent=YP.planName(sub.r,sub.p);$('#pDay').textContent=`${YP.perDay(sub.r,sub.p)} a day · ${YP.rs(YP.cost(sub.r,sub.p))} a month · approve once a ${sub.often}`;
+ $('#pName').textContent=sub.trial?'Free trial':YP.planName(sub.r,sub.p);$('#pDay').textContent=`${YP.perDay(sub.r,sub.p)} a day · ${sub.trial?'stops by itself, nothing is charged':`${YP.rs(YP.cost(sub.r,sub.p))} a month · approve once a ${sub.often}`}`+(sub.next?`. From ${YP.fmtDate(sub.next.from)}: ${YP.perDay(sub.next.r,sub.next.p)} a day`:'');
  requestAnimationFrame(()=>$('#pBar').style.width=(frac*100).toFixed(1)+'%');
- $('#pLeft').textContent=YP.plural(left,'day')+' left';$('#pEnd').textContent='Paid until '+YP.fmtDate(sub.ends);
+ $('#pLeft').textContent=left?YP.plural(left,'day')+' left':'Last day';$('#pEnd').textContent=(sub.trial?'Free until ':'Paid until ')+YP.lastDay(sub.ends);
  const q=`?r=${sub.r}&p=${sub.p}&often=${sub.often}`;$('#renew').href='checkout.html'+q;$('#change').href='checkout.html'+q;
- $('#renew').textContent=left<=7?'Pay for next month':'Pay ahead for next month';
- $('#status').textContent=left<=5?`Your plan ends in ${YP.plural(left,'day')}. Pay for next month to keep posting.`:'Everything is on track.'}
+ $('#renew').textContent=asked?'Request sent':sub.trial?'Choose a plan':'Ask for next month';
+ $('#status').textContent=sub.trial?`Your free trial runs until ${YP.lastDay(sub.ends)}. Choose a plan to keep posting.`:left<=5?`Your plan’s last day is ${YP.lastDay(sub.ends)}. Renew to keep posting.`:'Everything is on track.'}
+
+/* The first week is promised within an hour of the plan being switched on. If that hour has passed, say so. */
+function firstDue(){const by=sub.bought&&+new Date(sub.bought)+36e5,at=by&&new Date(by).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+ return by&&by>Date.now()?`The first posts will be here by ${at}. They go out from tomorrow, so say yes as soon as you like them.`:by?'This is taking longer than the hour we promised. We’re still on it, and it will show up here.':'It shows up here when it’s ready to look at.'}
 
 function drawWeek(){
  const w=posts.filter(p=>p.status==='waiting');
  $('#sW').textContent=w.length;$('#sA').textContent=posts.filter(p=>p.status==='approved').length;$('#sP').textContent=posts.filter(p=>p.status==='posted').length;
- $('#all').disabled=!w.length;$('#allT').textContent=w.length?`Approve all ${YP.plural(w.length,'item')} waiting. They go out at the times shown.`:'Nothing is waiting. We’ll let you know when the next batch is ready.';
- if(!posts.length){$('#wk').innerHTML=`<div class="empty" style="padding:30px 10px"><h2 style="font-size:26px">We’re making your first week</h2><p>It shows up here when it’s ready to look at. Fill in “Your business” below so we get it right.</p></div>`;$('#range').textContent='';return}
+ $('#all').disabled=!w.length;$('#allT').textContent=w.length?`Approve all ${YP.plural(w.length,'item')} waiting. They go out at the times shown.`:'Nothing is waiting. Check back here for your next batch.';
+ if(!posts.length){$('#wk').innerHTML=`<div class="empty" style="padding:30px 10px"><h2 style="font-size:26px">We’re making your first ${sub.trial?'2 days':'week'}</h2><p>${firstDue()}</p></div>`;$('#range').textContent='';return}
  const days=[...new Set(posts.map(p=>p.day))].sort();
  const f=d=>new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
  $('#range').textContent=`${f(days[0])} to ${f(days[days.length-1])}`;
  $('#wk').innerHTML=days.map(d=>{const dt=new Date(d+'T00:00');return `<div class="dayrow"><div class="dname"><b>${DN[dt.getDay()]}</b><small>${f(d)}</small></div>${posts.filter(p=>p.day===d).map(p=>{
-  const tag=p.status==='approved'?'<span class="tag ok">Approved</span>':p.status==='change'?'<span class="tag ch">Being remade</span>':p.status==='posted'?'<span class="tag ok">Posted</span>':'<span class="tag wait">Waiting</span>';
+  const tag=p.problem?'<span class="tag ch">Didn’t go out</span>':p.status==='approved'?`<span class="tag ok">${ig&&!ig.paused?'Goes out by itself':'Approved'}</span>`:p.status==='change'?'<span class="tag ch">Being remade</span>':p.status==='posted'?'<span class="tag ok">Posted</span>':'<span class="tag wait">Waiting</span>';
   return `<article class="it ${E(p.status)}" data-id="${E(p.id)}"><button class="th" type="button" data-view="${E(p.id)}" aria-label="Open ${E(p.slot)}: ${E(p.title)}"><img src="${E(p.media_url)}" alt="" loading="lazy">${p.slot==='reel'?'<span class="pl" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>':''}</button>
-  <div class="meta"><span class="k">${E(p.slot)} · ${t12(p.time)}</span><h3>${E(p.title)}</h3>${tag}${p.status==='change'&&p.note?`<span class="nt">“${E(p.note)}”</span>`:''}
+  <div class="meta"><span class="k">${E(p.slot)} · ${t12(p.time)}</span><h3>${E(p.title)}</h3>${tag}${p.status==='change'&&p.note?`<span class="nt">“${E(p.note)}”</span>`:''}${p.problem?`<span class="nt">${E(p.problem)}</span><div class="acts"><button class="btn line sm" type="button" data-again="${E(p.id)}">Try again now</button></div>`:''}${p.status==='posted'&&/^https:\/\/www\.instagram\.com\//.test(p.link||'')?`<span class="nt"><a href="${E(p.link)}" target="_blank" rel="noopener">See it on Instagram</a></span>`:''}
   ${p.status==='waiting'?`<div class="acts"><button class="btn sm" type="button" data-yes="${E(p.id)}">Yes</button><button class="btn line sm" type="button" data-chg="${E(p.id)}">Change</button></div>`:''}</div></article>`}).join('')}</div>`}).join('')}
 
 async function review(ids,status,note){
  try{await YP.review(ids,status,note);posts.forEach(p=>{if(ids.includes(p.id)&&p.status==='waiting'){p.status=status;p.note=note||''}});drawWeek();
-  YP.toast(status==='approved'?(ids.length>1?`Yes to ${YP.plural(ids.length,'item')}. They’re scheduled.`:'Approved. It’s scheduled.'):'Sent. We’ll remake it and show you again.')}
+  if(status==='approved'){posts=await YP.posts();drawWeek()}
+  YP.toast(status==='approved'?(!ig?'Approved. Connect Instagram so it can go out.':ids.length>1?`Yes to ${YP.plural(ids.length,'item')}. They go out by themselves.`:'Approved. It goes out by itself.'):'Sent. We’ll remake it and show you again.')}
  catch(x){YP.toast('Couldn’t save that: '+x.message)}}
 
 $('#all').onclick=()=>{const ids=posts.filter(p=>p.status==='waiting').map(p=>p.id);if(ids.length)review(ids,'approved')};
 let chgId=null;
 $('#wk').addEventListener('click',e=>{
- const y=e.target.closest('[data-yes]'),c=e.target.closest('[data-chg]'),v=e.target.closest('[data-view]');
+ const y=e.target.closest('[data-yes]'),r=e.target.closest('[data-again]'),c=e.target.closest('[data-chg]'),v=e.target.closest('[data-view]');
  if(y)review([y.dataset.yes],'approved');
+ if(r){r.disabled=true;YP.ig.retry(r.dataset.again).then(async()=>{posts=await YP.posts();drawWeek();YP.toast('Trying again. It goes out within five minutes.')}).catch(x=>{r.disabled=false;YP.toast(x.message)})}
  if(c){chgId=c.dataset.chg;const p=posts.find(x=>x.id===chgId);$('#chgK').textContent=`${p.slot}: ${p.title}`;$('#chgN').value='';$('#chg').showModal()}
- if(v){const p=posts.find(x=>x.id===v.dataset.view);$('#vbox').innerHTML=p.video_url?`<video src="${E(p.video_url)}" poster="${E(p.media_url)}" controls autoplay playsinline loop></video>`:`<img src="${E(p.media_url)}" alt="">`;$('#vcap').textContent=p.title;$('#view').showModal()}});
+ if(v){const p=posts.find(x=>x.id===v.dataset.view);$('#vbox').innerHTML=p.video_url?`<video src="${E(p.video_url)}" poster="${E(p.media_url)}" controls autoplay playsinline loop></video>`:`<img src="${E(p.media_url)}" alt="">`;$('#vcap').textContent=p.title;$('#vtxt').textContent=p.caption||'';$('#view').showModal()}});
 $('#chg').addEventListener('close',()=>{const n=$('#chgN').value.trim();if($('#chg').returnValue==='ok'&&n&&chgId)review([chgId],'change',n);chgId=null});
 $('#vx').onclick=()=>$('#view').close();
 $('#view').addEventListener('close',()=>{$('#vbox').innerHTML=''});
 $('#view').addEventListener('click',e=>{if(e.target===$('#view'))$('#view').close()});
 
+const kind=YP.kinds($('#prof').business_type,$('#prof').about,$('#aboutF'));
 $('#prof').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
- try{await YP.saveProfile(d);$('#biz').textContent=d.business_name||'';YP.toast('Saved')}catch(x){YP.toast('Couldn’t save: '+x.message)}});
+ try{await YP.saveProfile(d);$('#biz').textContent=d.business_name;YP.toast('Saved')}catch(x){YP.toast('Couldn’t save: '+x.message)}});
+
+/* Your Instagram: shown as soon as a plan is asked for, and moved next to the plan once it is on */
+async function loadIg(){
+ const back=await YP.ig.finish().catch(()=>({error:'We couldn’t reach Instagram. Please try again.'}));
+ try{ig=await YP.ig.status();drawIg(back?.error)}catch(x){drawIg(YP.ig.open?'We couldn’t check your Instagram. Refresh the page.':'')}
+ if(back?.handle){YP.toast(`@${back.handle} is connected`);$('#prof').instagram.value='@'+back.handle}}
+
+/* Inbox: what the AI answered, and what needs the owner */
+let box=null,boxAt='';const drafts={},openT=new Set();
+const ago=t=>{const m=Math.max(0,(Date.now()-new Date(t))/6e4);return m<1?'now':m<60?Math.floor(m)+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' d'};
+function drawInbox(){
+ const L=box.threads,need=L.filter(t=>t.needs).length;
+ $('#xP').textContent=need?`${YP.plural(need,'conversation')} ${need===1?'needs':'need'} you.`:box.dms||box.comments?(L.length?'All answered. Nothing needs you.':'It’s on. New comments and DMs show up here.'):'Let YesPost answer comments and DMs for you. Write your facts, then switch it on.';
+ $('#xErr').hidden=!box.problem;$('#xErr').textContent=box.problem||'';
+ $('#xUse').textContent=box.used?`${box.used.toLocaleString('en-IN')} of ${box.cap.toLocaleString('en-IN')} automatic replies used this month.`:`Up to ${box.cap.toLocaleString('en-IN')} automatic replies a month, included in your plan.`;
+ $('#xList').innerHTML=L.length?L.map(t=>{const l=t.messages.at(-1)||{body:''};return `<details class="conv${t.needs?' needs':''}" data-t="${E(t.id)}"${openT.has(t.id)?' open':''}><summary><b>${t.username?'@'+E(t.username):'Instagram message'}</b><small>${t.kind==='dm'?'DM':'Comment'} · ${ago(t.at)}</small>${t.needs?`<p class="wy">Needs you${t.why?': '+E(t.why):''}</p>`:t.hidden?'<p>Hidden as spam. You can show it again in Instagram.</p>':`<p>${l.who==='them'?'':l.who==='ai'?'YesPost: ':'You: '}${E(l.body)}</p>`}</summary><div class="bd"><div class="msgs">${t.messages.map(m=>`<div class="msg${m.who==='them'?'':' me'}">${E(m.body)}${m.who==='them'?'':`<small>${m.who==='ai'?'YesPost':'You'}${m.private?' · sent as a DM':''}${m.state==='failed'?' · may not have gone out':m.state==='sent'?'':' · sending'}</small>`}</div>`).join('')}</div>
+  ${t.open?`<form><textarea maxlength="1000" required aria-label="Your reply" placeholder="Write a reply">${E(drafts[t.id]||'')}</textarea><button class="btn sm" type="submit">Send</button></form>`:'<p class="sub">It’s been over 24 hours since they wrote, so Instagram only lets you answer in its own app.</p>'}
+  <button class="btn line sm ho" type="button" data-auto="${t.auto?0:1}">${t.auto?'I’ll handle this one':'Let YesPost reply again'}</button></div></details>`}).join(''):'<p class="sub">No conversations yet.</p>'}
+async function loadInbox(first){
+ if(!YP.inbox.open)return;
+ try{const b=await YP.inbox.get(),s=JSON.stringify(b);box=b;
+  if(first){const f=$('#xSet');f.dms.checked=b.dms;f.comments.checked=b.comments;f.facts.value=b.facts;$('#xIn').hidden=false}
+  if(first||(s!==boxAt&&!$('#xList').contains(document.activeElement))){boxAt=s;drawInbox()}}
+ catch(x){if(first)$('#xP').textContent='We couldn’t load your inbox. Refresh the page.'}}
+$('#xList').addEventListener('toggle',e=>{const d=e.target.closest('details');if(!d)return;if(d.open){openT.add(d.dataset.t);const m=d.querySelector('.msgs');m.scrollTop=m.scrollHeight}else openT.delete(d.dataset.t)},true);
+$('#xList').addEventListener('input',e=>{drafts[e.target.closest('details').dataset.t]=e.target.value});
+$('#xList').addEventListener('submit',async e=>{e.preventDefault();const id=e.target.closest('details').dataset.t,b=e.target.querySelector('button');b.disabled=true;
+ try{await YP.inbox.say(id,e.target.querySelector('textarea').value);delete drafts[id];document.activeElement?.blur();YP.toast('Sent. You have this conversation now.');await loadInbox()}catch(x){b.disabled=false;YP.toast(x.message)}});
+$('#xList').addEventListener('click',async e=>{const b=e.target.closest('[data-auto]');if(!b)return;b.disabled=true;const on=b.dataset.auto==='1';
+ try{await YP.inbox.auto(b.closest('details').dataset.t,on);b.blur();YP.toast(on?'YesPost answers their next message.':'It’s yours. YesPost won’t reply here.');await loadInbox()}catch(x){b.disabled=false;YP.toast(x.message)}});
+$('#xSet').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
+ try{await YP.inbox.save(f.dms.checked,f.comments.checked,f.facts.value);YP.toast(f.dms.checked||f.comments.checked?'Saved. Automatic replies are on.':'Saved. Automatic replies are off.');await loadInbox()}catch(x){YP.toast(x.message)}b.disabled=false});
+setInterval(()=>{if(box&&!document.hidden)loadInbox()},30000);
 
 (async()=>{
  const u=await YP.bar($('#bar'));
  if(!u){location.replace('login.html?mode=login&next=dashboard.html');return}
  $('#hello').textContent=`Hi, ${u.name.split(' ')[0]}.`;
- const [s,prof,pays]=await Promise.all([YP.subscription().catch(()=>null),YP.profile().catch(()=>({})),YP.payments().catch(()=>[])]);
+ let s,prof,pays;
+ try{[s,prof,pays,asked]=await Promise.all([YP.subscription(),YP.profile(),YP.payments(),YP.request()])}
+ catch(x){$('#main').hidden=false;$('#status').textContent='We couldn’t load your account. Check your internet and refresh the page.';return}
  sub=s;$('#biz').textContent=prof.business_name||'';
- const f=$('#prof');for(const k of['business_name','business_type','instagram','language','goal','notes'])if(f[k])f[k].value=k==='instagram'&&prof[k]?'@'+prof[k]:(prof[k]||f[k].value);
+ const f=$('#prof');kind(prof.business_type,prof.about);for(const k of['business_name','instagram','language','goal','phone','notes'])if(f[k])f[k].value=k==='instagram'&&prof[k]?'@'+prof[k]:(prof[k]||f[k].value);
  $('#main').hidden=false;
  if(!sub||sub.status!=='active'){
   $('#none').hidden=false;
-  if(sub){$('#noneH').textContent='Your plan has ended';$('#noneP').textContent=`It ran until ${YP.fmtDate(sub.ends)}. Pay for a month to start posting again.`;$('#noneGo').textContent='Pay for a month';$('#noneGo').href=`checkout.html?r=${sub.r}&p=${sub.p}&often=${sub.often}`}
-  $('#status').textContent='';return}
- $('#have').hidden=false;drawPlan();
+  if(asked&&asked.trial){$('#noneH').textContent='We’ve got your trial request';$('#noneP').textContent='We’ll contact you to add your payment method. Then your 2 free days start, with 1 reel and 1 post each day.';$('#noneGo').textContent='Choose a plan instead'}
+  else if(asked){$('#noneH').textContent='We’ve got your request';$('#noneP').textContent=`You asked for ${YP.planName(asked.r,asked.p)}: ${YP.perDay(asked.r,asked.p)} a day at ${YP.rs(asked.amount)} a month. We’ll contact you to set up payment, then your plan starts.`;$('#noneGo').textContent='Change my request';$('#noneGo').href=`checkout.html?r=${asked.r}&p=${asked.p}&often=${asked.often}`}
+  else if(sub&&sub.trial){$('#noneH').textContent='Your free trial has ended';$('#noneP').textContent=`It ran until ${YP.lastDay(sub.ends)}, and nothing was charged. Choose a plan to keep posting.`}
+  else if(sub){$('#noneH').textContent='Your plan has ended';$('#noneP').textContent=`It ran until ${YP.lastDay(sub.ends)}. Ask for another month to start posting again.`;$('#noneGo').textContent='Ask for another month';$('#noneGo').href=`checkout.html?r=${sub.r}&p=${sub.p}&often=${sub.often}`}
+  $('#status').textContent='';if(asked){$('#none').after($('#igCard'));await loadIg()}return}
+ $('#have').hidden=false;drawPlan();await loadIg();loadInbox(true);
  $('#bills').innerHTML=pays.length?pays.map(x=>`<tr><td>${YP.fmtDate(x.at)}<small>${E(x.method)}</small></td><td>${YP.planName(x.r,x.p)}<small>${YP.perDay(x.r,x.p)} a day</small></td><td>${YP.rs(x.amount)}<small>${E(x.ref||'')}</small></td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--dim)">No payments yet.</td></tr>';
  try{posts=await YP.posts()}catch(x){posts=[];YP.toast('Couldn’t load posts: '+x.message)}
  drawWeek()})();

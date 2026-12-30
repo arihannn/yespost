@@ -23,7 +23,7 @@
 .form{display:flex;align-items:center;justify-content:center;padding:clamp(24px,5vw,72px) var(--g)}
 .box{width:100%;max-width:430px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:16px;background:var(--s2);margin-bottom:24px}
-.tabs button{min-height:46px;border:0;border-radius:12px;background:none;font-weight:700;font-size:16px;color:var(--dim);cursor:pointer;transition:background .25s,color .25s}
+.tabs button{min-height:46px;border:0;border-radius:12px;background:none;font-weight:700;font-size:16px;color:var(--dim);cursor:var(--hand);transition:background .25s,color .25s}
 .tabs button[aria-selected=true]{background:#fff;color:#000}
 .box h2{font-size:clamp(30px,2.7vw,42px)}
 .box .lead{color:var(--dim);margin-top:10px;font-size:16px}
@@ -38,7 +38,7 @@
 .sent{text-align:center}
 .sent .ic{width:72px;height:72px;margin:0 auto 20px;border-radius:22px;background:var(--ac);display:grid;place-items:center;color:#0b0b0c}
 .pw{position:relative}.pw input{padding-right:84px}
-.pw button{position:absolute;right:8px;bottom:8px;height:36px;padding:0 12px;border:0;border-radius:9px;background:var(--s3);font-size:13px;font-weight:700;cursor:pointer}
+.pw button{position:absolute;right:8px;bottom:8px;height:36px;padding:0 12px;border:0;border-radius:9px;background:var(--s3);font-size:13px;font-weight:700;cursor:var(--hand)}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.show{min-height:300px;gap:26px}.show h1{font-size:clamp(40px,10vw,64px)}.wall{inset:-30% -30% -30% 25%}}
 @media(prefers-reduced-motion:reduce){.col{animation:none}}
 </style>
@@ -51,7 +51,7 @@
  <aside class="show">
   <a class="logo" href="index.html"><i></i>YesPost</a>
   <div class="wall" aria-hidden="true" id="wall"></div><div class="fade" aria-hidden="true"></div>
-  <div><h1>Your page, posting itself.</h1><p>Sign in to see what’s planned, say yes to the week, and manage your plan and payments.</p></div>
+  <div><h1>Your page, posting itself.</h1><p>Sign in to see what’s planned, say yes to the week, and manage your plan.</p></div>
  </aside>
  <main class="form">
   <div class="box">
@@ -70,11 +70,12 @@
      <label class="fld" id="nameF">Your name<input id="name" name="name" autocomplete="name" maxlength="60" placeholder="Priya Sharma"></label>
      <label class="fld" id="emailF">Email<input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@business.in" required></label>
      <label class="fld pw" id="passF"><span id="passL">Password</span><input id="pass" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required><button type="button" id="peek" aria-pressed="false">Show</button></label>
-     <div class="row2" id="forgotRow"><span></span><button class="link" type="button" id="forgot">Forgot password?</button></div>
+     <div class="row2" id="forgotRow"><span></span><button class="link" type="button" id="forgot">Forgot password?</button><a class="link" id="forgotAsk" href="contact.html" hidden>Forgot password? Contact us</a></div>
      <p class="err" id="err" role="alert"></p>
      <button class="btn wide" id="go" type="submit"></button>
     </form>
-    <p class="small" id="fine">Making an account is free. You pay only when you choose a plan, and we never post anything you haven’t approved.</p>
+    <p class="small" id="fine">Making an account is free. You pay only once we’ve agreed your plan with you, and we never post anything you haven’t approved.</p>
+    <p class="small">By making an account, you agree to our <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</p>
    </section>
    <section id="sent" class="sent" hidden>
     <div class="ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></div>
@@ -88,14 +89,13 @@
 const $=q=>document.querySelector(q),qs=new URLSearchParams(location.search);
 const next=YP.safeNext(qs.get('next'));
 let mode=qs.get('mode')==='new-password'?'new-password':qs.get('mode')==='login'?'login':'signup';
-YP.demoRibbon();
 
 /* drifting wall of sample posts */
 {const ids=['mon-post','tue-post','wed-alt','thu-post','fri-post','sat-post','sun-post','tue-reel','fri-reel'];
  $('#wall').innerHTML=[0,1,2].map(c=>{const a=[...ids.slice(c*3),...ids.slice(0,c*3)];const imgs=a.concat(a).map(i=>`<img src="assets/week/${i}.jpg?v=2" alt="" loading="lazy">`).join('');return `<div class="col">${imgs}</div>`}).join('')}
 
 const TXT={
- signup:{h:'Make your account',lead:'Takes a minute. Then pick a plan and pay.',go:'Create account'},
+ signup:{h:'Make your account',lead:'Takes a minute. Then pick your plan.',go:'Create account'},
  login:{h:'Welcome back',lead:'Log in to approve your posts and manage your plan.',go:'Log in'},
  forgot:{h:'Reset your password',lead:'We’ll email you a link to set a new one.',go:'Email me a link'},
  'new-password':{h:'Set a new password',lead:'Choose a new password for your account.',go:'Save password'}};
@@ -104,7 +104,7 @@ function show(m){mode=m;const t=TXT[m];$('#h').textContent=t.h;$('#lead').textCo
  const tabbed=m==='signup'||m==='login';$('#tabs').hidden=!tabbed;
  $('#t-signup').setAttribute('aria-selected',m==='signup');$('#t-login').setAttribute('aria-selected',m==='login');
  $('#panel').setAttribute('aria-labelledby',m==='login'?'t-login':'t-signup');
- $('#sso').hidden=$('#orLine').hidden=!tabbed;$('#nameF').hidden=m!=='signup';$('#emailF').hidden=m==='new-password';
+ $('#sso').hidden=$('#orLine').hidden=!tabbed||!(YP.has.google||YP.has.apple);$('#nameF').hidden=m!=='signup';$('#emailF').hidden=m==='new-password';
  $('#passF').hidden=m==='forgot';$('#forgotRow').hidden=m!=='login';$('#fine').hidden=m!=='signup';
  $('#passL').textContent=m==='new-password'?'New password':'Password';
  $('#pass').autocomplete=m==='login'?'current-password':'new-password';$('#pass').placeholder=m==='login'?'Your password':'At least 8 characters';
@@ -113,11 +113,12 @@ function show(m){mode=m;const t=TXT[m];$('#h').textContent=t.h;$('#lead').textCo
 /* where to go once signed in */
 async function onward(){
  if(next){location.replace(next);return}
- let s=null;try{s=await YP.subscription()}catch{}
- location.replace(s&&s.status==='active'?'dashboard.html':'index.html#pricing')}
+ let s=null,own=false;try{[s,own]=await Promise.all([YP.subscription(),YP.owner.is()]);s=s||await YP.request()}catch{}
+ location.replace(own?'owner.html':s?'dashboard.html':'index.html#pricing')}
 
 $('#t-signup').onclick=()=>show('signup');$('#t-login').onclick=()=>show('login');
 $('#tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const to=mode==='signup'?'login':'signup';show(to);$('#t-'+to).focus()}});
+document.querySelectorAll('[data-p]').forEach(b=>b.hidden=!YP.has[b.dataset.p]);$('#forgot').hidden=!YP.has.emails;$('#forgotAsk').hidden=YP.has.emails;
 $('#forgot').onclick=()=>show('forgot');$('#backBtn').onclick=()=>show('login');
 $('#peek').onclick=e=>{const on=$('#pass').type==='password';$('#pass').type=on?'text':'password';e.target.textContent=on?'Hide':'Show';e.target.setAttribute('aria-pressed',on)};
 
@@ -125,7 +126,7 @@ function busy(b,el=$('#go')){el.disabled=b;if(b){el.dataset.t=el.innerHTML;el.in
 function sent(h,p){$('#panel').hidden=true;$('#sent').hidden=false;$('#sentH').textContent=h;$('#sentP').textContent=p;$('#backBtn').focus()}
 
 $('#sso').addEventListener('click',async e=>{const b=e.target.closest('[data-p]');if(!b)return;busy(true,b);
- try{const r=await YP.oauth(b.dataset.p,next);if(r==='done')await onward()}catch(x){busy(false,b);$('#err').textContent=x.message}});
+ try{await YP.oauth(b.dataset.p,next)}catch(x){busy(false,b);$('#err').textContent=x.message}});
 
 $('#f').addEventListener('submit',async e=>{e.preventDefault();const err=$('#err');err.textContent='';
  const name=$('#name').value.trim(),email=$('#email').value.trim(),pass=$('#pass').value;
@@ -141,7 +142,8 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();const err=$('#err
  }catch(x){busy(false);err.textContent=x.message}});
 
 show(mode);
-(async()=>{if(mode==='new-password')return;const u=await YP.user();if(u)onward()})();
+(async()=>{if(!YP.live){$('#tabs').hidden=true;$('#panel').hidden=true;$('#sent').hidden=false;$('#sentH').textContent='Sign-up isn’t open yet';$('#sentP').textContent='We’re getting accounts ready. Please check back soon.';$('#backBtn').hidden=true;return}
+ if(mode==='new-password')return;const u=await YP.user();if(u)onward()})();
 </script>
 </body>
 </html>
