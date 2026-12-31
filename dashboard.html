@@ -36,7 +36,7 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
 .meta{display:flex;flex-direction:column;gap:6px;min-width:0}
 .meta .k{font-size:13px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
 .meta h3{font-size:17px;overflow-wrap:anywhere}
-.meta .tag{align-self:flex-start}
+.meta .tag{align-self:flex-start;white-space:normal;padding-block:4px;border-radius:14px;line-height:1.25}.meta .tag::before{flex:none}
 .meta .nt{font-size:13.5px;color:#ffad9c}
 .acts{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
 .acts .btn{min-height:38px;padding:0 12px;font-size:14px;border-radius:10px}
@@ -88,6 +88,39 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
 .view .sheet{padding:14px}.view video,.view img{width:100%;border-radius:16px;max-height:62vh;object-fit:contain;background:#000}
 .view .cap{padding:12px 6px 4px;font-weight:700}
 .view .x{position:absolute;top:-6px;right:-6px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#000;font-weight:900;cursor:var(--hand)}
+/* ideas */
+.ideas{margin-top:clamp(16px,2vw,28px)}
+.ideas .sub{color:var(--dim);margin-top:8px;font-size:15px;max-width:68ch}
+.ideas .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:22px;align-items:start}
+.ideas h3{font-size:20px}.ideas h3~h3{margin-top:30px}
+.start{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.start button{min-height:40px;padding:0 14px;border:0;border-radius:11px;background:none;box-shadow:inset 0 0 0 1.5px #45454e;font-weight:600;font-size:14px;transition:box-shadow .2s}.start button:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.addl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.addl .btn{min-height:52px}
+.lk{display:grid;gap:8px;margin-top:12px}
+.lk>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:12px 14px;border-radius:15px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
+.lk a{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk input,.pics input[type=text]{width:100%;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);font-size:16px}.lk input{grid-column:1/-1}
+.lk input:focus,.pics input[type=text]:focus{outline:0;box-shadow:inset 0 0 0 2px var(--ac)}.lk input::placeholder,.pics input::placeholder{color:#7d7d86}
+.rm{width:40px;height:40px;border:0;border-radius:11px;background:var(--s3);font-weight:800;color:var(--dim)}.rm:hover{color:#fff}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-top:14px}
+.pics .pic{position:relative;display:grid;gap:8px;align-content:start;padding:8px;border-radius:17px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
+.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px;background:var(--s3)}
+.pics .rm{position:absolute;top:14px;right:14px;background:#000b;color:#fff}
+.pics label{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600;min-height:40px;padding:0 4px}.pics label input{accent-color:var(--ac);width:20px;height:20px;flex:none}
+.drop{display:grid;place-items:center;align-content:center;gap:6px;min-height:168px;width:100%;border:2px dashed #45454e;border-radius:17px;background:none;font-weight:700;text-align:center;padding:12px;transition:border-color .2s}.drop:hover,.drop.on{border-color:var(--ac)}.drop b{font:800 34px/1 var(--d);color:var(--ac)}.drop small{color:var(--dim);font-weight:500;font-size:13.5px}
+.ideas .foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+/* chat */
+#talk{position:fixed;right:max(18px,2vw);bottom:20px;z-index:40;box-shadow:0 7px 0 -2px color-mix(in srgb,var(--ac) 50%,#000),0 16px 40px #000}
+#chat{position:fixed;right:max(12px,2vw);bottom:14px;z-index:50;width:min(410px,calc(100vw - 24px));height:min(620px,calc(100dvh - 28px));display:flex;flex-direction:column;background:var(--s1);border-radius:24px;box-shadow:inset 0 0 0 1px #45454e,0 30px 80px #000}
+#chat header{flex:none;display:flex;justify-content:space-between;align-items:center;padding:18px 16px 14px 20px;border-bottom:1px solid var(--line)}#chat header h2{font-size:21px}#chat header small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
+#cLog{flex:1;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:16px;overscroll-behavior:contain}
+#cLog .msg{align-self:flex-start}#cLog .msg.me{align-self:flex-end;border-radius:15px 15px 4px 15px}
+#cLog .did{align-self:flex-start;max-width:92%;font-size:14px;font-weight:600;color:var(--ok);padding:0 4px;overflow-wrap:anywhere}#cLog .did.no{color:#ffad9c}
+#cLog .ask{align-self:stretch;display:grid;gap:10px;padding:13px;border-radius:15px;box-shadow:inset 0 0 0 1.5px var(--ac);font-size:15px}
+#chat .start{padding:0 16px 12px;margin:0}
+#cForm{display:flex;gap:8px;align-items:end;padding:12px 14px 14px;border-top:1px solid var(--line)}#cForm textarea{flex:1;height:50px;max-height:140px;min-height:50px;padding:13px 15px;border:0;border-radius:13px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);font-size:16px;resize:none}#cForm textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--ac)}#cForm textarea::placeholder{color:#7d7d86}#cForm .btn{min-height:50px;padding:0 18px}
+.dots i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--dim);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dt{50%{opacity:.25;transform:translateY(-3px)}}
+@media(max-width:1040px){.ideas .cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1040px){.layout,.below,.inbox .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.dayrow{grid-template-columns:minmax(0,1fr)}.dayrow .it:nth-child(n){grid-column:1}.dname{display:flex;gap:10px;align-items:baseline}.it{grid-template-columns:80px minmax(0,1fr)}.th{width:80px}.below .two{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -125,6 +158,26 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
     </section>
    </div>
   </div>
+  <section class="card ideas" id="ideas" aria-labelledby="dH">
+   <h2 id="dH">Your ideas</h2><p class="sub">All of this is optional. Leave it empty and we come up with everything. Add something and we use it from your next batch. To change a post that’s already here, press Change on it.</p>
+   <p class="err" id="dErr" role="alert" hidden></p>
+   <div class="cols" id="dIn" hidden>
+    <form id="dForm">
+     <h3>Tell us everything</h3>
+     <div class="start" id="dStart" role="group" aria-label="Help me start"><button type="button" data-s="Make a reel about ">A reel I want</button><button type="button" data-s="An offer coming up: ">An offer</button><button type="button" data-s="Something funny that happens here: ">Something funny</button><button type="button" data-s="How we started: ">Our story</button><button type="button" data-s="For the festival of ">A festival</button><button type="button" data-s="What makes us different: ">Why us</button></div>
+     <label class="fld">Ideas for reels and posts<textarea id="dStory" maxlength="4000" style="min-height:270px" placeholder="Write it the way you’d say it. As long or as short as you like.&#10;&#10;For example: a reel where our oldest chai cup complains about the new mugs. On 26 January, show the tricolour sandwich."></textarea></label>
+     <label class="fld">Please never do this<textarea id="dAvoid" maxlength="1000" placeholder="For example: no jokes about price, no pink, don’t mention other shops."></textarea></label>
+     <div class="foot"><button class="btn" type="submit">Save my ideas</button><span class="sub" id="dAt" style="margin:0" role="status"></span></div>
+    </form>
+    <div>
+     <h3>Reels you like</h3><p class="sub">Paste a link and say what you like about it. We go by your words, because Instagram doesn’t let us open every reel. We take the feeling, never a copy.</p>
+     <form id="dLink" class="addl"><label class="fld">Link<input id="dUrl" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="500" placeholder="instagram.com/reel/…"></label><button class="btn line" type="submit">Add</button></form>
+     <div class="lk" id="dLinks"></div>
+     <h3>Pictures</h3><p class="sub">Your shop, your products, or a screenshot of a style you like. They stay private unless you tick “Show it in my posts”. Only tick your own pictures, where everyone in them is happy to be shown.</p>
+     <div class="pics" id="dPics"></div><input type="file" id="dFile" accept="image/*" multiple hidden>
+    </div>
+   </div>
+  </section>
   <section class="card inbox" id="inbox" aria-labelledby="xH">
    <h2 id="xH">Inbox</h2><p class="sub" id="xP">Automatic replies to your comments and DMs open soon.</p>
    <div class="in" id="xIn" hidden>
@@ -166,6 +219,13 @@ main{padding:6px var(--g) 90px;max-width:1320px;margin:0 auto}
  </div>
 </main>
 
+<button class="btn" id="talk" type="button" hidden aria-expanded="false" aria-controls="chat">Ask YesPost</button>
+<section id="chat" hidden role="dialog" aria-labelledby="cH">
+ <header><div><h2 id="cH">YesPost</h2><small>Your AI assistant. Tell it what you want.</small></div><button class="rm" type="button" id="cX" aria-label="Close chat">✕</button></header>
+ <div id="cLog" role="log" aria-live="polite"></div>
+ <div class="start" id="cStart"><button type="button">What’s waiting for me?</button><button type="button">Make the next reel funnier</button><button type="button">I have an offer to add</button></div>
+ <form id="cForm"><textarea id="cT" maxlength="1000" rows="1" aria-label="Your message" placeholder="Tell me what you want"></textarea><button class="btn" type="submit">Send</button></form>
+</section>
 <dialog id="chg" aria-labelledby="chgH"><form method="dialog" class="sheet">
  <p class="eyebrow" id="chgK"></p><h2 id="chgH">What should change?</h2>
  <label class="fld">Tell us in a line or two<textarea id="chgN" maxlength="500" required placeholder="e.g. Say ‘₹20 off’ instead of ‘10% off’. Use a photo of the front door."></textarea></label>
@@ -220,11 +280,11 @@ function drawWeek(){
   <div class="meta"><span class="k">${E(p.slot)} · ${t12(p.time)}</span><h3>${E(p.title)}</h3>${tag}${p.status==='change'&&p.note?`<span class="nt">“${E(p.note)}”</span>`:''}${p.problem?`<span class="nt">${E(p.problem)}</span><div class="acts"><button class="btn line sm" type="button" data-again="${E(p.id)}">Try again now</button></div>`:''}${p.status==='posted'&&/^https:\/\/www\.instagram\.com\//.test(p.link||'')?`<span class="nt"><a href="${E(p.link)}" target="_blank" rel="noopener">See it on Instagram</a></span>`:''}
   ${p.status==='waiting'?`<div class="acts"><button class="btn sm" type="button" data-yes="${E(p.id)}">Yes</button><button class="btn line sm" type="button" data-chg="${E(p.id)}">Change</button></div>`:''}</div></article>`}).join('')}</div>`}).join('')}
 
-async function review(ids,status,note){
+async function review(ids,status,note,rethrow){
  try{await YP.review(ids,status,note);posts.forEach(p=>{if(ids.includes(p.id)&&p.status==='waiting'){p.status=status;p.note=note||''}});drawWeek();
   if(status==='approved'){posts=await YP.posts();drawWeek()}
   YP.toast(status==='approved'?(!ig?'Approved. Connect Instagram so it can go out.':ids.length>1?`Yes to ${YP.plural(ids.length,'item')}. They go out by themselves.`:'Approved. It goes out by itself.'):'Sent. We’ll remake it and show you again.')}
- catch(x){YP.toast('Couldn’t save that: '+x.message)}}
+ catch(x){if(rethrow)throw x;YP.toast('Couldn’t save that: '+x.message)}}
 
 $('#all').onclick=()=>{const ids=posts.filter(p=>p.status==='waiting').map(p=>p.id);if(ids.length)review(ids,'approved')};
 let chgId=null;
@@ -248,6 +308,60 @@ async function loadIg(){
  const back=await YP.ig.finish().catch(()=>({error:'We couldn’t reach Instagram. Please try again.'}));
  try{ig=await YP.ig.status();drawIg(back?.error)}catch(x){drawIg(YP.ig.open?'We couldn’t check your Instagram. Refresh the page.':'')}
  if(back?.handle){YP.toast(`@${back.handle} is connected`);$('#prof').instagram.value='@'+back.handle}}
+
+/* Your ideas: optional things the customer wants used. Links and pictures save by themselves, the words with the button. */
+let idea=null,shots={},dirty=false;
+const dErr=m=>{$('#dErr').hidden=!m;$('#dErr').textContent=m||''},site=u=>{try{const x=new URL(u);return x.hostname.replace(/^www\./,'')+x.pathname.replace(/\/$/,'')}catch{return u}};
+function drawLinks(){$('#dLinks').innerHTML=idea.links.map((l,i)=>`<div><a href="${E(l.url)}" target="_blank" rel="noopener noreferrer">${E(site(l.url))}</a><button class="rm" type="button" data-rl="${i}" aria-label="Remove this link">✕</button><input type="text" maxlength="300" data-ln="${i}" value="${E(l.note)}" aria-label="What do you like about it?" placeholder="What do you like about it? The joke, the music, the pace…"></div>`).join('')}
+function drawPics(){$('#dPics').innerHTML=idea.photos.map((p,i)=>`<div class="pic"><img src="${E(shots[p.name]||'')}" alt="Picture ${i+1}${p.note?': '+E(p.note):''}"><button class="rm" type="button" data-rp="${i}" aria-label="Remove picture ${i+1}">✕</button><input type="text" maxlength="300" data-pn="${i}" value="${E(p.note)}" aria-label="About picture ${i+1}" placeholder="What is it?"><label><input type="checkbox" data-pu="${i}"${p.use?' checked':''}>Show it in my posts</label></div>`).join('')+(idea.photos.length<12?'<button class="drop" type="button" id="dAdd"><b aria-hidden="true">+</b>Add pictures<small>or drop them here</small></button>':'')}
+async function saveIdea(part,msg){dErr();try{await YP.ideas.save(part);if(msg)YP.toast(msg);return true}catch(x){dErr(x.message);return false}}
+async function loadIdeas(){
+ try{idea=await YP.ideas.get();$('#dStory').value=idea.story;$('#dAvoid').value=idea.avoid;if(idea.at)$('#dAt').textContent='Saved '+YP.fmtDate(idea.at);drawLinks();drawPics();$('#dIn').hidden=false;
+  if(idea.photos.length){shots=await YP.ideas.view(idea.photos.map(p=>p.name));drawPics()}}
+ catch(x){dErr('We couldn’t load your ideas. Refresh the page.')}}
+$('#dForm').addEventListener('input',()=>{dirty=true;$('#dAt').textContent='Not saved yet'});
+$('#dForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('[type=submit]');b.disabled=true;dirty=false;if(await saveIdea({story:$('#dStory').value,avoid:$('#dAvoid').value},'Saved. We’ll use it from your next batch.')){if(!dirty)$('#dAt').textContent='Saved just now'}else dirty=true;b.disabled=false});
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+$('#dStart').addEventListener('click',e=>{const b=e.target.closest('[data-s]'),t=$('#dStory');if(!b)return;t.value=(t.value.trimEnd()?t.value.trimEnd()+'\n':'')+b.dataset.s;t.focus();t.setSelectionRange(t.value.length,t.value.length);t.scrollTop=t.scrollHeight;t.dispatchEvent(new Event('input',{bubbles:true}))});
+$('#dLink').addEventListener('submit',async e=>{e.preventDefault();let u=$('#dUrl').value.trim();u=(u.match(/https?:\/\/\S+/i)||[u])[0].replace(/^http:/i,'https:');if(u&&!/^https:/i.test(u))u='https://'+u;
+ try{const x=new URL(u);if(!/\.[a-z]{2,}$/i.test(x.hostname))throw 0;if(/(^|\.)instagram\.com$/.test(x.hostname))x.search='';u=x.href}catch{return dErr('That doesn’t look like a link. In Instagram, press Share, then Copy link.')}
+ if(idea.links.some(l=>l.url===u))return dErr('You’ve already added that one.');if(idea.links.length>=10)return dErr('You can keep up to 10 links. Remove one first.');
+ const L=[...idea.links,{url:u,note:''}];if(await saveIdea({links:L})){idea.links=L;$('#dUrl').value='';drawLinks();$(`[data-ln="${L.length-1}"]`).focus()}});
+$('#dLinks').addEventListener('change',async e=>{const i=e.target.dataset.ln;if(i===undefined)return;idea.links[i].note=e.target.value.trim();await saveIdea({links:idea.links},'Saved')});
+$('#dLinks').addEventListener('click',async e=>{const b=e.target.closest('[data-rl]');if(!b)return;const L=idea.links.filter((_,i)=>i!==+b.dataset.rl);if(await saveIdea({links:L},'Removed')){idea.links=L;drawLinks()}});
+async function addPics(files){
+ files=[...files].slice(0,12-idea.photos.length);if(!files.length)return;const b=$('#dAdd');if(b){b.disabled=true;b.innerHTML='<span class="spin" aria-hidden="true"></span>Adding'}let bad='',n=0;
+ for(const f of files){try{const name=await YP.ideas.upload(f),P=[...idea.photos,{name,note:'',use:false}];await YP.ideas.save({photos:P});idea.photos=P;shots[name]=URL.createObjectURL(f);n++}catch(x){bad=x.message}}
+ drawPics();dErr(bad);if(n)YP.toast(`${YP.plural(n,'picture')} added. Tell us what ${n>1?'they are':'it is'}.`)}
+$('#dFile').addEventListener('change',async e=>{const f=[...e.target.files];e.target.value='';await addPics(f)});
+$('#dPics').addEventListener('click',async e=>{if(e.target.closest('#dAdd'))return $('#dFile').click();const b=e.target.closest('[data-rp]');if(!b)return;const p=idea.photos[b.dataset.rp],P=idea.photos.filter(x=>x!==p);if(await saveIdea({photos:P},'Removed')){idea.photos=P;drawPics();YP.ideas.remove(p.name).catch(()=>{})}});
+$('#dPics').addEventListener('change',async e=>{const d=e.target.dataset,p=idea.photos[d.pn??d.pu];if(!p)return;if(d.pn!==undefined)p.note=e.target.value.trim();else p.use=e.target.checked;await saveIdea({photos:idea.photos},'Saved')});
+for(const t of['dragover','dragleave','drop'])$('#dPics').addEventListener(t,e=>{e.preventDefault();$('#dAdd')?.classList.toggle('on',t==='dragover');if(t==='drop')addPics(e.dataTransfer.files)});
+
+/* The chat assistant. It suggests, and this page does it with the customer's own login. Approving always needs their press. */
+const talk=[];let busy=false;
+const line=(cls,text)=>{const d=document.createElement('div');d.className=cls;d.textContent=text;$('#cLog').append(d);$('#cLog').scrollTop=1e9;return d};
+const nameOf=p=>`${DN[new Date(p.day+'T00:00').getDay()]}’s ${p.slot}, “${p.title}”`;
+function openChat(on){$('#chat').hidden=!on;$('#talk').hidden=on;$('#talk').setAttribute('aria-expanded',on);if(on){if(!talk.length&&!$('#cLog').children.length)line('msg','Hi! Tell me what you’d like: change a post, add an idea for a reel, or ask me anything about your week.');$('#cT').focus()}else $('#talk').focus()}
+async function act(a){
+ if(a.do==='change'){const p=posts.find(x=>x.id===a.post);if(!p||p.status!=='waiting')throw new Error('That post can’t be changed any more.');await review([p.id],'change',a.text,true);line('did',`✓ Sent back to be remade: ${nameOf(p)}`)}
+ else if(a.do==='idea'||a.do==='avoid'){await YP.ideas.add(a.do==='idea'?'story':'avoid',a.text);const t=$(a.do==='idea'?'#dStory':'#dAvoid');t.value=(t.value+'\n'+a.text).trimStart();line('did',`✓ ${a.do==='idea'?'Added to your ideas':'We’ll never do this'}: ${a.text}`)}
+ else if(a.do==='picture'){const d=line('ask','Add your picture here. You can say what it is under “Your ideas”.'),b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent='Add a picture';b.onclick=()=>{$('#dFile').click();if(innerWidth<900)openChat(false);$('#dPics').scrollIntoView({block:'center'})};d.append(b);$('#cLog').scrollTop=1e9}}
+function offer(ids){const L=ids.map(i=>posts.find(p=>p.id===i&&p.status==='waiting')).filter(Boolean);if(!L.length)return;
+ const d=line('ask',L.length>3?`Approve ${L.length} items? They go out at the times shown.`:`Approve ${L.map(nameOf).join(' and ')}?`),b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=L.length>1?`Yes to all ${L.length}`:'Yes';
+ b.onclick=async()=>{b.disabled=true;try{await review(L.map(p=>p.id),'approved','',true);d.remove();line('did',`✓ Approved: ${L.length>3?L.length+' items':L.map(nameOf).join(' and ')}`)}catch(x){b.disabled=false;line('did no',x.message)}};d.append(b);$('#cLog').scrollTop=1e9}
+async function send(text){
+ text=text.trim();if(!text||busy)return;busy=true;$('#cStart').hidden=true;$('#cT').value='';$('#cT').style.height='';$('#cForm .btn').disabled=true;line('msg me',text);talk.push({from:'customer',text});
+ const w=line('msg dots','');w.innerHTML='<i></i><i></i><i></i><span class="sr">Writing</span>';
+ try{const r=await YP.chat.say(talk.slice(-14));w.remove();line('msg',r.reply);talk.push({from:'yespost',text:r.reply});
+  for(const a of r.actions.filter(a=>a.do!=='approve'))try{await act(a)}catch(x){line('did no','That didn’t work: '+x.message);talk.push({from:'yespost',text:'(That action failed: '+x.message+')'})}
+  offer(r.actions.filter(a=>a.do==='approve').map(a=>a.post))}
+ catch(x){w.remove();talk.pop();line('did no',x.message);$('#cT').value=text}
+ busy=false;$('#cForm .btn').disabled=false;$('#cT').focus()}
+$('#talk').onclick=()=>openChat(true);$('#cX').onclick=()=>openChat(false);
+$('#chat').addEventListener('keydown',e=>{if(e.key==='Escape')openChat(false);if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.id==='cT'){e.preventDefault();send(e.target.value)}});
+$('#cForm').addEventListener('submit',e=>{e.preventDefault();send($('#cT').value)});$('#cT').addEventListener('input',e=>{e.target.style.height='';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'});
+$('#cStart').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.textContent)});
 
 /* Inbox: what the AI answered, and what needs the owner */
 let box=null,boxAt='';const drafts={},openT=new Set();
@@ -292,8 +406,8 @@ setInterval(()=>{if(box&&!document.hidden)loadInbox()},30000);
   else if(asked){$('#noneH').textContent='We’ve got your request';$('#noneP').textContent=`You asked for ${YP.planName(asked.r,asked.p)}: ${YP.perDay(asked.r,asked.p)} a day at ${YP.rs(asked.amount)} a month. We’ll contact you to set up payment, then your plan starts.`;$('#noneGo').textContent='Change my request';$('#noneGo').href=`checkout.html?r=${asked.r}&p=${asked.p}&often=${asked.often}`}
   else if(sub&&sub.trial){$('#noneH').textContent='Your free trial has ended';$('#noneP').textContent=`It ran until ${YP.lastDay(sub.ends)}, and nothing was charged. Choose a plan to keep posting.`}
   else if(sub){$('#noneH').textContent='Your plan has ended';$('#noneP').textContent=`It ran until ${YP.lastDay(sub.ends)}. Ask for another month to start posting again.`;$('#noneGo').textContent='Ask for another month';$('#noneGo').href=`checkout.html?r=${sub.r}&p=${sub.p}&often=${sub.often}`}
-  $('#status').textContent='';if(asked){$('#none').after($('#igCard'));await loadIg()}return}
- $('#have').hidden=false;drawPlan();await loadIg();loadInbox(true);
+  $('#status').textContent='';if(asked){$('#none').after($('#igCard'));$('#igCard').after($('#ideas'));loadIdeas();await loadIg()}return}
+ $('#have').hidden=false;drawPlan();loadIdeas();$('#talk').hidden=!YP.chat.open;await loadIg();loadInbox(true);
  $('#bills').innerHTML=pays.length?pays.map(x=>`<tr><td>${YP.fmtDate(x.at)}<small>${E(x.method)}</small></td><td>${YP.planName(x.r,x.p)}<small>${YP.perDay(x.r,x.p)} a day</small></td><td>${YP.rs(x.amount)}<small>${E(x.ref||'')}</small></td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--dim)">No payments yet.</td></tr>';
  try{posts=await YP.posts()}catch(x){posts=[];YP.toast('Couldn’t load posts: '+x.message)}
  drawWeek()})();
