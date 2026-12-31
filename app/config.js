@@ -10,6 +10,8 @@ window.YP_CONFIG = {
   instagram: { open: false, app: '2210148096269861', config: '2445477602657672' },
   // Automatic replies to comments and DMs. Turn open on after SETUP.md 1e is done, then run: node tools/policies.mjs
   inbox: { open: false },
+  // The chat assistant on the dashboard. Turn open on after SETUP.md 1f is done, then run: node tools/policies.mjs
+  chat: { open: false },
   // The free 2-day trial. Turn open on once customers can add a payment method, then run: node tools/policies.mjs
   trial: { open: false },
   emails: true              // true once Supabase has its own email sender (custom SMTP), for password resets

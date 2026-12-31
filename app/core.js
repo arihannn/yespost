@@ -180,6 +180,34 @@ const YP = {
     auto: (id, on) => rpc('inbox_auto', { p_thread: id, p_on: on })
   },
 
+  /* Ideas, links and pictures the customer shares. All optional. Pictures are private. */
+  ideas: {
+    get: () => rpc('ideas_get'),
+    save: p => rpc('ideas_save', { p }),
+    add: (kind, text) => rpc('ideas_add', { p_kind: kind, p_text: text }),
+    async upload(file) {
+      let img; try { img = await createImageBitmap(file); } catch { throw new Error('That file isn’t a picture we can open. Use a JPG or PNG, or a screenshot.'); }
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);   // redrawn, so a photo's hidden location is dropped
+      const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .88)), name = crypto.randomUUID() + '.jpg';
+      const { error } = await sb.storage.from('ideas').upload(`${(await YP.user()).id}/${name}`, b, { contentType: 'image/jpeg' });
+      if (error) throw new Error(/row-level|policy/i.test(error.message) ? 'There’s no room for more pictures. Remove one first.' : 'The picture didn’t upload. Please try again.');
+      return name;
+    },
+    async view(names) {
+      if (!names.length) return {};
+      const me = (await YP.user()).id, d = ok(await sb.storage.from('ideas').createSignedUrls(names.map(n => `${me}/${n}`), 3600));
+      return Object.fromEntries(d.map((x, i) => [names[i], x.signedUrl || '']));
+    },
+    async remove(name) { ok(await sb.storage.from('ideas').remove([`${(await YP.user()).id}/${name}`])); }
+  },
+
+  /* The chat assistant. It only suggests; the page does the work with the customer's own login. */
+  chat: {
+    open: !!C.chat?.open || new URLSearchParams(location.search).has('try-chat'),
+    async say(chat) { const { data, error } = await sb.functions.invoke('assistant', { body: { chat } }); if (error || data?.error) throw new Error(data?.error || 'I couldn’t answer just now. Please try again in a minute.'); return data; }
+  },
+
   /* Owner page. The database refuses all of these for anyone who isn't the owner. */
   owner: {
     is: () => rpc('is_owner'),
