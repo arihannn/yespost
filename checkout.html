@@ -129,12 +129,17 @@ function draw(){
 $('#f').addEventListener('change',e=>{tryNote='';if(e.target.name==='plan'){st.plan=e.target.value;if(st.plan==='custom'&&YP.PLANS.some(p=>p.r===st.r&&p.p===st.p)){st.r=3;st.p=1}}if(e.target.name==='often')st.often=e.target.value;draw()});
 $('#mixbox').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;st[k]=Math.max(0,Math.min(YP.PRICE.max,st[k]+ +b.dataset.d));if(st.r+st.p<1)st[k]=1;draw()});
 
+// A message goes away as soon as the customer changes something
+for(const t of ['input','change'])document.addEventListener(t,()=>{$('#err').textContent=''});
+// Indian numbers have 10 digits, with or without 0 or 91 in front. Any other country starts with +
+const phoneOk=v=>{if(!/^\+?[\d\s().-]+$/.test(v))return false;const d=v.replace(/\D/g,'');return v[0]==='+'&&!d.startsWith('91')?d.length>=8&&d.length<=15:/^(0|91)?[1-9]\d{9}$/.test(d)};
+
 $('#pay').addEventListener('click',async()=>{
  const b=$('#pay'),err=$('#err'),bn=$('#bn').value.trim(),ph=$('#ph').value.trim();err.textContent='';
  if(!bn){err.textContent='Please add your business name.';$('#bn').focus();return}
  if(!$('#bt').value){err.textContent='Please choose your kind of business. If it isn’t in the list, choose Other.';$('#bt').focus();return}
  if($('#bt').value==='Other'&&$('#about').value.trim().length<15){err.textContent='Please explain your business in a sentence or two, so we know what to post.';$('#about').focus();return}
- if(ph.replace(/\D/g,'').length<10){err.textContent='Please add a phone number with at least 10 digits, so we can reach you.';$('#ph').focus();return}
+ if(!phoneOk(ph)){err.textContent='Please check your phone number. It should have 10 digits, like 98765 43210. Outside India, start with + and your country code.';$('#ph').focus();return}
  if(st.plan===FREE&&!$('#ig').value.trim()){err.textContent='Please add your Instagram handle. The trial is once per business, so we need it.';$('#ig').focus();return}
  if(st.plan!==FREE&&!$('#ok').checked){err.textContent='Please tick the box to say you understand that plans aren’t refunded.';$('#ok').focus();return}
  b.disabled=true;b.innerHTML='<span class="spin" aria-hidden="true"></span><span>Sending</span>';
