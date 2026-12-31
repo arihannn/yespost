@@ -12,5 +12,5 @@ window.YP_CONFIG = {
   inbox: { open: false },
   // The free 2-day trial. Turn open on once customers can add a payment method, then run: node tools/policies.mjs
   trial: { open: false },
-  emails: false             // true once Supabase has its own email sender (custom SMTP), for password resets
+  emails: true              // true once Supabase has its own email sender (custom SMTP), for password resets
 };
