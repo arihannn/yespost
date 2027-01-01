@@ -49,11 +49,11 @@ nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:cente
 nav .logo{margin-right:auto;gap:9px;font:800 23px/1 var(--d);font-stretch:118%;letter-spacing:-.04em}
 .logo i{width:34px;height:27px;border-radius:9px;background:var(--ac);box-shadow:0 5px 0 -1px color-mix(in srgb,var(--ac) 55%,#000);transition:background .5s,transform .15s;margin-top:-4px}
 .logo:hover i{transform:translateY(3px)}
-nav .hide{transition:opacity .3s}nav.story .hide{opacity:0;pointer-events:none}
-nav .skip .sm{display:none}nav .logo i{flex:none}nav .skip{white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;gap:8px}nav.story .skip{opacity:1;visibility:visible}
+nav .links{display:flex;gap:28px}section[id]{scroll-margin-top:0}
+nav .logo i{flex:none}
 nav .cta{white-space:nowrap;padding:0 18px;border-radius:12px;background:#fff;color:#000}
 
-#film{position:relative;height:calc(21.7*100vh);height:calc(21.7*100svh)}
+#film{position:relative;height:975vh;height:975svh}
 #gl{position:fixed;z-index:0;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none;opacity:0;transition:opacity .9s}#gl.on{opacity:1}
 main,footer{position:relative;z-index:1}
 /* a still of the first scene, shown at once and taken away when the moving one has really been drawn */
@@ -159,11 +159,11 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
 
 @media(max-width:1180px){#hero .row{grid-template-columns:1fr auto}#hero p{grid-column:1/-1;max-width:70ch}}
 @media(max-width:760px){#ring{--H:min(62vh,116vw)}.days button{font-size:15px;padding:0}.days{gap:4px}}
-@media(max-width:940px){#cap{grid-template-columns:minmax(0,1fr) auto}#cap>p{grid-column:1/-1;min-height:4.4em}#cap .arrows{grid-row:1;grid-column:2}nav .hide{display:none}.two,.faq,.planner,.plans,.who{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:940px){#cap{grid-template-columns:minmax(0,1fr) auto}#cap>p{grid-column:1/-1;min-height:4.4em}#cap .arrows{grid-row:1;grid-column:2}nav .links{gap:18px}.two,.faq,.planner,.plans,.who{grid-template-columns:minmax(0,1fr)}}
 @media(max-aspect-ratio:6/5){
- nav .hide{display:none}
  #hero h1{white-space:normal;font-size:clamp(36px,min(11.4vw,6.6vh),92px)}.sc h2{font-size:clamp(34px,min(9.8vw,5.8vh),76px)}
- nav{gap:18px}nav .skip .sm{display:inline}nav .skip .lg{display:none}nav .skip{opacity:1;visibility:visible}nav.solid .skip{display:none}#hero .safe{font-size:13.5px;gap:3px 14px;margin-top:12px}.safe svg{width:14px;height:14px}
+ nav{flex-wrap:wrap;gap:0 18px;padding:10px var(--g) 0;background:linear-gradient(#000c 60%,#0000)}nav .links{order:3;width:100%;justify-content:space-between;gap:8px;font-size:min(15px,3.6vw);overflow-x:auto;scrollbar-width:none}nav .links a{white-space:nowrap}section[id]{scroll-margin-top:46px}#hero .safe{font-size:13.5px;gap:3px 14px;margin-top:12px}.safe svg{width:14px;height:14px}
+ #check,#press,#posted{top:max(13.5vh,112px)}
  #hero .row{display:block;margin-top:12px}#hero p{max-width:46ch}#hero .go{margin-top:14px}#hero .go .btn{flex:1;min-height:52px;padding:0 14px}
  #hero .chips{max-width:none;margin:14px calc(var(--g)*-1) 0;flex-wrap:nowrap;overflow-x:auto;padding:3px var(--g);scrollbar-width:none}#hero .chips legend{display:none}
  #make,.side{top:auto;bottom:max(6vh,32px);max-width:none}.side h2{font-size:clamp(32px,min(9vw,5.2vh),68px)}.sc p.src{margin-top:.6em}#walk{display:block}#walk .day{position:absolute;opacity:0}#walk dl{justify-content:start}#check{grid-template-columns:1fr;gap:10px}#check p{margin:0}
@@ -172,6 +172,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
 @media(min-aspect-ratio:6/5) and (max-height:600px){
  #hero h1{font-size:min(6.2vw,15vh)}#hero p,#hero .safe{display:none}#hero .row{grid-template-columns:1fr auto;margin-top:10px}#hero .chips{max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px}#hero .chips legend{display:none}#hero .go .btn{min-height:46px;padding:0 16px;font-size:16px}#hero .go .line{display:none}
  .sc p{font-size:15px;margin-top:.5em}#check,#press,#posted{top:62px}#press p,#posted p{display:none}#walk{bottom:10px}#walk dl{font-size:15px}}
+@media(max-width:760px){.plans{gap:12px}.plan:not(.mix) .fan{display:none}.plan:not(.mix) li:nth-child(2){display:none}.plan{position:relative}.plan:not(.mix) .price{margin-top:8px;font-size:36px}.plan:not(.mix) ul{margin:10px 0 14px}.plan li{padding:9px 0}.week li:nth-child(n+4){display:none}}
 @media(max-width:480px){.week li{grid-template-columns:42px 50px 38px minmax(0,1fr);gap:10px;padding:10px 12px}.week canvas{height:63px}.week span{font-size:15px}.sc p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.js .rv{opacity:1;transform:none}}
 .flat #film,.flat #stage{height:auto;position:static}
@@ -181,15 +182,14 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
 .flat nav{background:linear-gradient(#000 72%,#0000)}
 #chat.away{opacity:0!important;visibility:hidden}
 @media(max-width:760px){#chat{padding:0;width:52px;justify-content:center}#chat span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#pricing{overflow-x:clip}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas><div id="eye" aria-hidden="true"><i><span>Yes</span></i></div>
 <nav id="nav">
   <a class="logo" href="#top"><i></i>YesPost</a>
-  <a class="hide" href="#work">A sample week</a><a class="hide" href="#pricing">Pricing</a><a class="hide" href="#control">Who does what</a><a class="hide" href="#questions">Questions</a>
-  <a class="hide" href="login.html?mode=login">Log in</a>
-  <a class="skip" href="#work"><span class="lg">Skip to the samples</span><span class="sm">Samples</span></a>
+  <div class="links"><a href="#pricing">Pricing</a><a href="#work">Samples</a><a href="#control">How it works</a><a href="#questions">Questions</a><a href="login.html?mode=login">Log in</a></div>
   <a class="cta" href="login.html">Sign up</a>
 </nav>
 <main id="top">
@@ -206,20 +206,26 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
    <ul class="safe"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Nothing goes out without your yes</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>We never ask for your password</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>No auto-renewal</li></ul>
   </div>
   <div class="sc" id="quiet"><h2>Then your page goes quiet.</h2><p>You’re busy running the business. Nobody has time to post.</p></div>
-  <div class="sc" id="make"><h2>We switch it back on.</h2><p>Reels, posts and stories, designed and written around what you sell.</p></div>
-  <div class="sc side" id="aim"><h2>We aim for viral.</h2><p>Nobody can promise it. So we build every reel for the three things Instagram’s own head says matter most: watch time, likes and sends.</p><p class="src">Source: <a href="https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-for-2025/738034/" target="_blank" rel="noopener">Adam Mosseri, January 2025</a></p></div>
-  <div class="sc side" id="reelsfirst"><h2>Reels first.</h2><p>Across more than 4 million posts, reels reached on average 2.25 times as many people as single photos. So we lead with a reel a day.</p><p class="src">Source: <a href="https://buffer.com/resources/instagram-reach-engagement-analysis/" target="_blank" rel="noopener">Buffer, 2022 to 2024</a></p></div>
+  <div class="sc" id="make"><h2>We switch it back on.</h2><p>Reels, posts and stories made around what you sell, and built to be watched, liked and sent.</p></div>
   <div class="lab" id="labP" aria-hidden="true"><b>1×</b>Single photos</div><div class="lab" id="labR" aria-hidden="true"><b>2.25×</b>Reels</div>
-  <div class="sc side" id="daily"><h2>Then we show up daily.</h2><p>Accounts that posted 10 or more times a week got about 24% more reach per post than those posting once or twice. One reel and one post a day makes 14.</p><p class="src">Source: <a href="https://buffer.com/resources/how-often-to-post-on-instagram/" target="_blank" rel="noopener">Buffer, 2.1 million posts</a></p></div>
   <div class="sc" id="walk"><div class="day" id="day">Monday</div><dl><dt>11:00 AM post</dt><dd id="w1"></dd><dt>6:30 PM reel</dt><dd id="w2"></dd></dl></div>
   <div class="sc" id="check"><h2>Change anything.</h2><p>Look through a week or a whole month at once. Edit a line, swap an idea or skip one.</p></div>
   <div id="ask" aria-hidden="true"></div>
-  <div class="sc" id="press"><h2>Happy? Say yes.</h2><p>Press the key, or keep scrolling.</p></div>
+  <div class="sc" id="press"><h2>Happy? Say yes.</h2><p>Press the key, or ask for a change.</p></div>
   <button id="say" type="button" aria-label="Say yes"></button>
   <div class="sc" id="posted"><h2>That’s your month, posted.</h2><p>Everything goes out at the times you chose, even with your laptop shut.</p></div>
 </div></div>
 
 <div class="mq" id="mq" aria-hidden="true"><div></div><div></div></div>
+
+<section class="band" id="pricing"><div class="in">
+  <h2 class="rv">Pick how much you post</h2>
+  <p class="sub rv">One monthly price. Choose a plan, or set your own number of reels and posts a day.</p>
+  <div class="often rv"><fieldset class="chips" id="often1"><legend>I want to approve</legend></fieldset><p id="oftenNote"></p></div>
+  <div class="plans" id="plans"></div>
+  <p class="note rv" id="tryLine" hidden>New here? Try it free for 2 days, with 1 reel and 1 post each day. Once per business, no payment details needed. <a href="checkout.html?plan=trial">Start a free trial</a></p>
+  <p class="note rv">Your first posts are on your dashboard within 1 hour of your plan starting. A month is 30 days. Plans aren’t refunded once paid. Money you spend on Instagram ads is separate.</p>
+</div></section>
 
 <section class="band" id="work">
  <div class="in"><h2 class="rv">See what you’d get</h2>
@@ -230,15 +236,6 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
   <div class="arrows"><button type="button" id="prev" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   <div class="days" id="days"></div></div>
 </section>
-
-<section class="band" id="pricing"><div class="in">
-  <h2 class="rv">Pick how much you post</h2>
-  <p class="sub rv">One monthly price. Choose a plan, or set your own number of reels and posts a day.</p>
-  <div class="often rv"><fieldset class="chips" id="often1"><legend>I want to approve</legend></fieldset><p id="oftenNote"></p></div>
-  <div class="plans" id="plans"></div>
-  <p class="note rv" id="tryLine" hidden>New here? Try it free for 2 days, with 1 reel and 1 post each day. Once per business, no payment details needed. <a href="checkout.html?plan=trial">Start a free trial</a></p>
-  <p class="note rv">Your first posts are on your dashboard within 1 hour of your plan starting. A month is 30 days. Plans aren’t refunded once paid. Money you spend on Instagram ads is separate.</p>
-</div></section>
 
 <section class="band" id="control"><div class="in">
   <h2 class="rv">We do the work. You stay the boss.</h2>
@@ -275,12 +272,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
    <details><summary>Weekly or monthly approval: which is better?</summary><p>Weekly suits you if offers and prices change often. Monthly suits you if you’d rather do it once and forget about it. You can switch between them.</p></details>
    <details><summary>Can I change how many reels and posts I get?</summary><p>Yes. Set a new number and it applies from your next month.</p></details>
    <details><summary>What if I forget to approve?</summary><p>Then nothing new is scheduled. Posts you already approved still go out on time.</p></details>
-   <details><summary>Can you promise my reel will go viral?</summary><p>No, and be careful with anyone who does. We can improve the odds: a hook in the first second, a small story of 15 to 20 seconds, a reason to send it to a friend, and a new one every day.</p></details>
+   <details><summary>Can you promise my reel will go viral?</summary><p>No, and be careful with anyone who does. We aim for it, with the three things Instagram’s own head says matter most: watch time, likes and sends (<a href="https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-for-2025/738034/" target="_blank" rel="noopener">Adam Mosseri, January 2025</a>). That means a hook in the first second, a small story of 15 to 20 seconds, a reason to send it to a friend, and a new one every day.</p></details>
+   <details><summary>Why a reel and a post every day?</summary><p>Across more than 4 million posts, reels reached on average 2.25 times as many people as single photos (<a href="https://buffer.com/resources/instagram-reach-engagement-analysis/" target="_blank" rel="noopener">Buffer, 2022 to 2024</a>). And accounts that posted 10 or more times a week got about 24% more reach per post than those posting once or twice (<a href="https://buffer.com/resources/how-often-to-post-on-instagram/" target="_blank" rel="noopener">Buffer, 2.1 million posts</a>).</p></details>
    <details><summary>Which platforms do you cover?</summary><p>We start with Instagram: reels, posts, slides and stories.</p></details>
   </div>
 </div></section>
 
-<section class="band" id="plan"><div class="in">
+<section class="band" id="plan" hidden><div class="in">
   <h2 class="rv">See your first posts</h2>
   <p class="sub rv">Pick your business and put your name on it. The posts here, and the ones in the story above, change to match. They are samples until we talk.</p>
   <div class="planner">
@@ -299,7 +297,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
 </div></section>
 </main>
 <footer><div class="big" id="foot" aria-hidden="true"></div>
- <div class="row"><p>YesPost makes and schedules social media posts for small businesses. You approve every one.</p><a href="#pricing">Pricing</a><a href="#work">A sample week</a><a href="#plan">Plan my posts</a><a href="#who">Who runs it</a><a href="login.html?mode=login">Log in</a><a data-wa hidden target="_blank" rel="noopener">WhatsApp</a></div>
+ <div class="row"><p>YesPost makes and schedules social media posts for small businesses. You approve every one.</p><a href="#pricing">Pricing</a><a href="#work">A sample week</a><a href="#who">Who runs it</a><a href="login.html?mode=login">Log in</a><a data-wa hidden target="_blank" rel="noopener">WhatsApp</a></div>
  <div class="row legal"><a href="about.html">About us</a><a href="contact.html">Contact us</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></div></footer>
 
 <a id="chat" data-wa hidden target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 20.500l1.300-4.300A8.500 8.500 0 1 1 8 19.300z"/><path d="M8.500 12h7M8.500 9h4.500"/></svg><span>WhatsApp</span></a>
@@ -319,6 +317,7 @@ if(CONTACT.whatsapp){const b=document.getElementById('chat'),f=document.getEleme
 if(REVIEWS.length){const b=document.getElementById('said2');b.hidden=false;for(const r of REVIEWS){const f=document.createElement('figure'),q=document.createElement('blockquote'),c=document.createElement('figcaption'),s=document.createElement('small');q.textContent=r.text;c.textContent=r.name;s.textContent=[r.business,r.note].filter(Boolean).join('. ');c.append(s);if(r.link){const a=document.createElement('a');a.href=r.link;a.target='_blank';a.rel='noopener';a.textContent='See their page';c.append(a)}f.append(q,c);b.append(f)}}
 /* Monthly price in rupees = base + (reels a day x reel) + (posts a day x post). Change these three numbers and every plan updates. */
 const PRICE={base:2000,reel:2000,post:1000,max:5};
+if(window.YP_CONFIG?.sample?.open)document.getElementById('go2').textContent='Plans from ₹'+(PRICE.base+PRICE.post).toLocaleString('en-IN');
 const PLANS=[{id:'daily',name:'Daily',r:1,p:1},{id:'double',name:'Double',r:2,p:2}];   // the third plan is the adjustable one
 
 /* Sample posts: one pair [reel, post] per day, Monday first, then two stories and the "funnier" rewrite. */
@@ -539,7 +538,9 @@ window.claude?.hot?.ready?.(d=>{if(d&&BIZ[d.type]){Object.assign(state,d);$('#na
 /* ------------------------------------------------------------------
    The 3D story. s = how many screens have been scrolled.
 ------------------------------------------------------------------ */
-const CUT=3.9,HOLD=4.4,END=16.3,DIVE=10,FAR=-44,GAP=5.2,WZ=-6*GAP,N=28;                 // FAR: where the second half is set. N: cards in the month
+const CUT=3.9,HOLD=0,END=16.3,DIVE=10,FAR=-44,GAP=5.2,WZ=-6*GAP,N=28;                 // FAR: where the second half is set. N: cards in the month
+// One screen of scrolling is one step of film time. At OUT the picture goes dark and comes back at IN: the scenes between them (the week, changing a post) are left out.
+const OUT=3.95,IN=11.5,LAST=END-(IN-OUT),filmAt=x=>x<OUT?x:x+IN-OUT,pageAt=v=>v<OUT?v:Math.max(OUT,v-IN+OUT);
 const film=$('#film'),stage=$('#stage'),gl=$('#gl'),nav=$('#nav');
 document.querySelectorAll('.sc h2').forEach(h=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true">${w}</span>`).join(' ')});
 const fontsReady=Promise.race([Promise.all([document.fonts.load(font(800,40)),document.fonts.load(font(900,40,'extra-expanded')),document.fonts.load('700 31px Onest'),document.fonts.load('900 40px Anybody')]),new Promise(r=>setTimeout(r,3500))]);
@@ -719,8 +720,8 @@ const WIDE=[[0,0,1.5,10.6,0,0,0,0,.19],[.35,0,1.5,10.6,0,0,0,0,.19],[1.3,0,.1,10
 const NAR=[[0,0,1.3,8.2,0,0,0,0,.2],[.35,0,1.3,8.2,0,0,0,0,.2],[1.3,0,0,8.4,0,0,0,0,0],[2.1,0,0,7.8,0,0,0,0,0],[3.05,-1.6,.6,7.1,0,0,0,0,.1],[4,1.4,-.4,6.8,0,0,0,0,.1],[5,0,.5,4.9,0,.35,-6,0,.0],[8.75,0,.5,WZ+4.9,0,.35,WZ-6,0,0],[9.05,0,.5,WZ+4.4,0,.35,WZ-6,0,0],[10,-.7,0,FAR+7.6,0,0,FAR,0,-.07],[11.3,.7,0,FAR+7.4,0,0,FAR,0,-.07],[12.25,0,10,FAR+5.4,0,-1.35,FAR,0,-.06],[13,0,9,FAR+4.4,0,-1.35,FAR,0,-.06],[14.35,-.9,0,FAR+7.8,0,0,FAR,0,-.05],[15.15,.6,0,FAR+7.4,0,0,FAR,0,-.05],[16.2,0,0,FAR+7.4,0,0,FAR,0,0]];
 /* the camera frames each scene inside the space its words leave free. share: height it fills at its normal distance. low: how far its middle sits under the look-at point */
 function framed(H){const K=[...(L.nar?NAR:WIDE),...(L.nar?[[0,0,1.5,6.7,0,.42,0,0,.1],[0,0,.2,7.2,0,0,-1,0,.1]]:[[0,-.5,1.75,10.3,0,.3,0,.23,0],[0,.6,.3,8.6,0,0,-1,.22,0]])].map(k=>[...k]);
- const fitTo=(rows,id,share,low,below,max=1.04)=>{const e=$(id),a=below?70:e.offsetTop+e.offsetHeight+18,b=below?e.offsetTop-12:H-18,f=clamp((b-a)/(share*H),.4,max);for(const i of rows){const k=K[i];for(const n of[0,1,2])k[1+n]=k[4+n]+(k[1+n]-k[4+n])/f;k[8]=.5-(a+b)/2/H+low*f}};
- if(L.nar){fitTo([0,1],'#hero',.54,.04,true);fitTo([4,5],'#make',.82,.01,true);fitTo([16],'#reelsfirst',.72,.0,true);fitTo([17],'#daily',.8,.0,true);fitTo([9,10],'#check',.68,.02,false);fitTo([11,12],'#press',.52,.016,false);fitTo([13,14],'#posted',.86,.0,false)}
+ const fitTo=(rows,id,share,low,below,max=1.04)=>{const e=$(id),a=below?(L.nar?100:70):e.offsetTop+e.offsetHeight+18,b=below?e.offsetTop-12:H-18,f=clamp((b-a)/(share*H),.4,max);for(const i of rows){const k=K[i];for(const n of[0,1,2])k[1+n]=k[4+n]+(k[1+n]-k[4+n])/f;k[8]=.5-(a+b)/2/H+low*f}};
+ if(L.nar){fitTo([0,1],'#hero',.54,.04,true);fitTo([4,5],'#make',.82,.01,true);fitTo([16],'#make',.72,.0,true);fitTo([17],'#make',.8,.0,true);fitTo([9,10],'#check',.68,.02,false);fitTo([11,12],'#press',.52,.016,false);fitTo([13,14],'#posted',.86,.0,false)}
  else{fitTo([0,1],'#hero',.73,.045,true,1.1);fitTo([9,10],'#check',.62,.01,false,.93/L.pull);fitTo([13,14],'#posted',.71,.0,false,1.1/L.pull)}L.hc=K.splice(16,2);if(!L.nar&&H<600){L.hc[0][3]*=1.2;L.hc[0][7]=.17}return K}
 function layout(){const w=gl.clientWidth,H=gl.clientHeight;L.W=w;L.H=H;L.S=stage.clientHeight;L.a=w/H;L.nar=matchMedia('(max-aspect-ratio:6/5)').matches;L.k=L.nar?clamp(L.a/.46,.9,1.12):1;L.pull=L.nar?1:clamp(1.62/L.a,1,1.5);
  const dpr=Math.min(devicePixelRatio||1,slow?1:L.nar?1.6:1.75);R.setPixelRatio(dpr);R.setSize(w,H,false);const X=Math.round(w*dpr),Y=Math.round(H*dpr);L.dpr=dpr;endU.rs.value.set(X,Y);endU.as.value=L.a;endU.cs.value=Math.round((L.nar?6:7.5)*dpr);cloud.U.sz.value=Y*(L.nar?.024:.021);cloud.m.geometry.setDrawRange(0,slow?PN*.4|0:PN);sizeLiquid();main.setSize(X,Y);mir.setSize(X>>1,Y>>1);b1.setSize(X>>2,Y>>2);b2.setSize(X>>2,Y>>2);c1.setSize(X>>4,Y>>4);c2.setSize(X>>4,Y>>4);floorU.r.value.set(X,Y);
@@ -751,25 +752,25 @@ const track=(v,...K)=>keyed(K,v,1);
 /* hearts, sends and plays that rise off the reels */
 const ICON=[c=>{c.beginPath();c.moveTo(64,106);c.bezierCurveTo(8,66,14,20,42,20);c.bezierCurveTo(54,20,62,28,64,36);c.bezierCurveTo(66,28,74,20,86,20);c.bezierCurveTo(114,20,120,66,64,106);c.fill()},c=>{c.beginPath();c.moveTo(112,18);c.lineTo(76,110);c.lineTo(56,72);c.lineTo(16,52);c.closePath();c.fill();c.globalCompositeOperation='destination-out';c.lineWidth=7;c.beginPath();c.moveTo(56,72);c.lineTo(96,34);c.stroke()},c=>{c.beginPath();c.moveTo(36,20);c.lineTo(106,64);c.lineTo(36,108);c.closePath();c.fill()}].map(f=>{const e=document.createElement('canvas');e.width=e.height=128;const c=e.getContext('2d');c.fillStyle='#fff';f(c);return new T.CanvasTexture(e)});
 const rise=Array.from({length:30},(_,i)=>{const h=x=>{const q=Math.sin((i+1)*x)*43758.5;return q-Math.floor(q)},m=add(new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:ICON[i%3],transparent:true,depthWrite:false})));if(i%3===0)tint(m.material);m.visible=false;return{m,a:h(12.9),b:h(78.2),c:h(37.7),d:h(4.1)}});
-let rw=0,held=0;const setAt=x=>{rw=x;held=clamp(x-CUT,0,HOLD);s=x<CUT?x:Math.max(CUT,x-HOLD)};   // rw: how far down the page. held: how far into the research part. s: the film's own time
+let rw=0,held=0;const setAt=x=>{rw=x;held=clamp(x-CUT,0,HOLD);s=filmAt(x)};   // rw: how far down the page. held: how far into the research part. s: the film's own time
 const PH=(a,b)=>ease((held-a)/(b-a));
-const TEXT=[['#hero',-2,-1,.22,.62],['#quiet',1.05,1.4,2.05,2.4],['#make',2.7,3.05,3.62,3.88],['#walk',4.75,5,8.8,9.05],['#check',9.75,10.1,11.2,11.5],['#press',11.95,12.3,12.85,13],['#posted',14.05,14.45,15.1,15.45],['#aim',.05,.45,1.25,1.5,1],['#reelsfirst',1.55,1.95,2.75,3,1],['#daily',3.05,3.45,4.1,4.38,1]].map(a=>[$(a[0]),...a.slice(1,5),[...$(a[0]).querySelectorAll('.w')],a[5]]);
+const TEXT=[['#hero',-2,-1,.22,.62],['#quiet',1.05,1.4,2.05,2.4],['#make',2.7,3.05,3.62,3.88],['#walk',4.75,5,8.8,9.05],['#check',9.75,10.1,11.2,11.5],['#press',11.95,12.3,12.85,13],['#posted',14.05,14.45,15.1,15.45]].map(a=>[$(a[0]),...a.slice(1,5),[...$(a[0]).querySelectorAll('.w')],a[5]]);
 const labP=$('#labP'),labR=$('#labR');
 const shout=$('#shout'),ask=$('#ask'),sayB=$('#say'),capAt=V(0,0,0),LINE='Make this one funnier';
 
 /* change of business: one spin per card, and the light in the whole world changes colour */
 let clock=0;respin=k=>{if(k==='name'||calm.matches||!visible){redrawAll();cards.forEach(c=>{c.at=-1;c.todo=false})}else{cards.forEach((c,i)=>{c.at=clock+(i%16)*.035;c.todo=true})}};
 
-let filmOn=true,tickN=0,goal=0,s=0,last=0,visible=true,mx=0,my=0,px=0,py=0,vel=0,puffAt=-9,tapAt=-9,born=-1,sum=0,cnt=0,hoverI=-1,mouseIn=false;
+let dark=1,filmOn=true,tickN=0,goal=0,s=0,last=0,visible=true,mx=0,my=0,px=0,py=0,vel=0,puffAt=-9,tapAt=-9,born=-1,sum=0,cnt=0,hoverI=-1,mouseIn=false;
 const project=v=>{tmp.copy(v).project(cam);return[(tmp.x*.5+.5)*L.W,(-tmp.y*.5+.5)*L.H]};
 function frameLoop(now){requestAnimationFrame(frameLoop);const raw=now-last||16,dt=Math.min(60,raw);last=now;
- const r=film.getBoundingClientRect();goal=clamp(-r.top/L.S,0,END+HOLD);visible=r.bottom>0;nav.classList.toggle('solid',!visible);nav.classList.toggle('story',visible&&s>.5);if(!calm.matches)clock+=0;
- liquid(raw>200?16:raw,now,visible);if(!visible){if(!calm.matches)clock+=dt/1000;if(filmOn){filmOn=false;choose([])}ground(1,dt);if(!drawn){drawn=4;gl.classList.add('on');$('#still').classList.add('off')}return}filmOn=true;
+ const r=film.getBoundingClientRect();goal=clamp(-r.top/L.S,0,LAST);visible=r.bottom>0;nav.classList.toggle('solid',!visible);if(!calm.matches)clock+=0;
+ liquid(raw>200?16:raw,now,visible);if(!visible){if(!calm.matches)clock+=dt/1000;if(filmOn){filmOn=false;dark=1;gl.style.opacity='';choose([])}ground(1,dt);if(!drawn){drawn=4;gl.classList.add('on');$('#still').classList.add('off')}return}filmOn=true;
  const still=calm.matches,s0=rw;let n=still?goal:rw+(goal-rw)*(1-Math.exp(-dt/135));if(Math.abs(goal-n)<.0004)n=goal;setAt(n);vel=still?0:mix(vel,(rw-s0)/dt*1000,1-Math.exp(-dt/110));if(Math.abs(vel)<.001)vel=0;
- if(!still)clock+=dt/1000;if(!slow&&raw<200){sum+=raw;if(++cnt===90){if(sum/90>25){slow=true;layout()}sum=cnt=0}}draw(s,clock);if(drawn<4&&++drawn===4){gl.classList.add('on');$('#still').classList.add('off')}}
+ if(!still)clock+=dt/1000;if(!slow&&raw<200){sum+=raw;if(++cnt===90){if(sum/90>25){slow=true;layout()}sum=cnt=0}}draw(s,clock);{const k=Math.min(1,Math.abs(rw-OUT)/.3);if(k!==dark){dark=k;gl.style.transition=k<1?'none':'';gl.style.opacity=k<1?k*k*(3-2*k):''}}if(drawn<4&&++drawn===4){gl.classList.add('on');$('#still').classList.add('off')}}
 
 function draw(s,t){
- let v=s;if(calm.matches){const rest=[0,1.7,3.7,5,5.6,6.25,6.875,7.5,8.12,8.75,10.2,11.1,12.6,15.2],at=[-1,.8,2.6,4.5,5.3,5.95,6.55,7.2,7.8,8.45,9.4,10.8,11.7,13.3];let i=0;while(i<at.length-1&&s>=at[i+1])i++;v=rest[i]}
+ let v=s;if(calm.matches){const rest=[0,1.7,3.7,5,5.6,6.25,6.875,7.5,8.12,8.75,10.2,11.1,12.6,15.2],at=[-1,.8,2.6,4.5,5.3,5.95,6.55,7.2,7.8,8.45,9.4,10.8,11.4,13.3];let i=0;while(i<at.length-1&&s>=at[i+1])i++;v=rest[i]}
  chartK=calm.matches?+(held>1.5&&held<3):PH(1.3,1.8)*(1-PH(2.75,3.05));
  const sp=clamp(Math.abs(vel)/4),far=v>9.5,oz=far?FAR:0;
  acS.lerp(tmpC.set(ACCENT[state.type]),calm.matches?1:.07);ac.copy(acS).convertSRGBToLinear();for(const[m,k]of tinted){(m.color||m).copy(ac).multiplyScalar(k);if(m.emissive)m.emissive.copy(ac)}
@@ -813,7 +814,7 @@ function draw(s,t){
  });
  if(!calm.matches&&(++tickN%8)===0){near.sort((a,b)=>a[0]-b[0]);const M=L.nar||slow?2:v>14.6?3:4;choose([...new Set(near.map(n=>n[1]))].slice(0,v>15.6?1:M))}
 
- {const w=calm.matches?+(held>0&&held<3):PH(.05,.6)*(1-PH(2.6,3)),st=PH(1.3,1.9),n=L.nar;rise.forEach(({m,a,b,c,d},i)=>{m.visible=w>.01&&!(n&&i>19);if(!m.visible)return;const q=(a+t*(.07+.07*b))%1,an=c*TAU+t*.2,R=(n?.85:1.7)*(.75+.5*d),x=mix(Math.sin(an)*R,(n?.62:1.06)+(i%2?1:-1)*(n?.5+c*.18:.78+c*.5),st),z=mix(Math.cos(an)*R,(d-.5)*1.4,st);
+ {const w=calm.matches?+(held>0&&held<HOLD):PH(.05,.5)*(1-PH(.8,1.15)),st=PH(1.3,1.9),n=L.nar;rise.forEach(({m,a,b,c,d},i)=>{m.visible=w>.01&&!(n&&i>19);if(!m.visible)return;const q=(a+t*(.07+.07*b))%1,an=c*TAU+t*.2,R=(n?.85:1.7)*(.75+.5*d),x=mix(Math.sin(an)*R,(n?.62:1.06)+(i%2?1:-1)*(n?.5+c*.18:.78+c*.5),st),z=mix(Math.cos(an)*R,(d-.5)*1.4,st);
   m.position.set(x+Math.sin(t*1.3+i)*.1,mix(-2.4+q*5,STK(n)+q*(n?2:3.3),st),z+.4);m.quaternion.copy(cam.quaternion);tq.setFromAxisAngle(tmp.set(0,0,1),Math.sin(t*1.1+i*2)*.22);m.quaternion.multiply(tq);m.scale.setScalar((n?.17:.27)*(.6+.8*b)*Math.sin(Math.PI*clamp(q*1.15))*w+.0001)});}
 
  /* key */
@@ -853,7 +854,7 @@ function draw(s,t){
 const guard=new T.Vector4();let gateAt=-9;const tmpC=new T.Color(),tmp2=V(0,0,0);
 
 /* pressing the key: a toy in the hero, the trigger in the press scene */
-function glide(to,ms){const y0=scrollY,y1=film.offsetTop+(to>CUT?to+HOLD:to)*L.S,t0=performance.now();if(calm.matches){scrollTo(0,y1);return}let stop=false;const halt=()=>stop=true;for(const e of['wheel','touchstart','keydown'])addEventListener(e,halt,{once:true,passive:true});(function go(n){if(stop)return;const p=clamp((n-t0)/ms);scrollTo(0,mix(y0,y1,p));if(p<1)requestAnimationFrame(go)})(t0)}
+function glide(to,ms){const y0=scrollY,y1=film.offsetTop+pageAt(to)*L.S,t0=performance.now();if(calm.matches){scrollTo(0,y1);return}let stop=false;const halt=()=>stop=true;for(const e of['wheel','touchstart','keydown'])addEventListener(e,halt,{once:true,passive:true});(function go(n){if(stop)return;const p=clamp((n-t0)/ms);scrollTo(0,mix(y0,y1,p));if(p<1)requestAnimationFrame(go)})(t0)}
 sayB.addEventListener('click',()=>{tapAt=clock;{const r=sayB.getBoundingClientRect();burst((r.left+r.width/2)/L.W,1-(r.top+r.height/2)/L.H,14,3.2,.75)}if(s>11.6)glide(14.6,3400);else{puffAt=clock;cards.forEach((c,i)=>{if(i<16){c.at=clock+i*.03;c.todo=false}})}});
 const ray=new T.Raycaster(),mv={x:0,y:0};
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm.matches)return;mouseIn=true;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;if(s<.4&&stage.contains(e.target)&&!e.target.closest('a,button,label,input')){const r=gl.getBoundingClientRect();mv.x=(e.clientX-r.left)/r.width*2-1;mv.y=1-(e.clientY-r.top)/r.height*2;ray.setFromCamera(mv,cam);const h=ray.intersectObjects(cards.slice(0,16).map(c=>c.front))[0];hoverI=h?cards.findIndex(c=>c.front===h.object):-1}else hoverI=-1},{passive:true});
@@ -862,12 +863,12 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim(e.clientX,e.cl
 addEventListener('touchmove',e=>{const q=e.touches[0];if(q)aim(q.clientX,q.clientY,performance.now()/1000)},{passive:true});
 addEventListener('pointerdown',e=>{aim(e.clientX,e.clientY,performance.now()/1000);burst(ptr.x,ptr.y,8,1.6,.4)},{passive:true});
 new ResizeObserver(()=>{layout();if(visible)draw(s,clock)}).observe(gl);
-layout();clock=4;born=0;setAt(goal=clamp(-film.getBoundingClientRect().top/L.S,0,END+HOLD));requestAnimationFrame(frameLoop);
+layout();clock=4;born=0;setAt(goal=clamp(-film.getBoundingClientRect().top/L.S,0,LAST));requestAnimationFrame(frameLoop);
 window.__story={ptr,VID,aim,go(v){setAt(goal=v);vel=0;if(clock<4){clock=4;born=0}draw(v,clock)},get s(){return s},info:()=>R.info.render,get slow(){return slow}};
 }
 }
-// The WhatsApp button steps aside while the sample arrows are on screen
-new IntersectionObserver(e=>document.getElementById('chat').classList.toggle('away',e[0].isIntersecting)).observe(document.getElementById('next'));
+// The WhatsApp button steps aside while the plans or the sample arrows are on screen
+{const on=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>on[e.isIntersecting?'add':'delete'](e.target));document.getElementById('chat').classList.toggle('away',on.size>0)});['plans','next'].forEach(i=>io.observe(document.getElementById(i)))}
 </script>
 </body>
 </html>
