@@ -54,8 +54,7 @@ function drawList(){
 
 function drawOne(){
  const c=all.find(x=>x.id===id);if(!c)return;
- $('#one').innerHTML=`${c.ask_trial?`<section class="card ask"><p class="eyebrow">Asked ${YP.fmtDate(c.asked_at)}</p><h2>Free 2-day trial</h2><p class="dim" style="margin-top:8px">1 reel and 1 post a day. Ask them to send ₹1 by UPI, so you know the ID is really theirs. Then enter that UPI ID here. It is refused if the same UPI ID, phone, email or Instagram has had a trial before.</p>
-  <div class="g2"><label class="fld">Their UPI ID<input id="upi" maxlength="80" placeholder="name@bank" autocapitalize="off" spellcheck="false"></label></div>
+ $('#one').innerHTML=`${c.ask_trial?`<section class="card ask"><p class="eyebrow">Asked ${YP.fmtDate(c.asked_at)}</p><h2>Free 2-day trial</h2><p class="dim" style="margin-top:8px">1 reel and 1 post a day. It stops by itself after 2 days. It is refused if the same phone, email or Instagram has had a trial before.</p>
   <div class="row"><button class="btn" type="button" id="try">Start the trial</button><button class="btn line" type="button" id="no">Remove request</button></div></section>`:c.ask_r!=null?`<section class="card ask"><p class="eyebrow">Asked ${YP.fmtDate(c.asked_at)}</p><h2>${E(plan(c.ask_r,c.ask_p))}</h2><p class="dim" style="margin-top:8px">${YP.rs(c.ask_rupees)} for 30 days, approving once a ${E(c.ask_often)}. Switch it on only after the money is in your account.</p>
   <div class="g2"><label class="fld">How they paid<select id="how"><option>UPI</option><option>Bank transfer</option><option>Cash</option><option>Card</option></select></label><label class="fld">Payment reference (optional)<input id="ref" maxlength="60"></label></div>
   <div class="row"><button class="btn" type="button" id="yes">Payment received, switch on</button><button class="btn line" type="button" id="no">Remove request</button></div></section>`:''}
@@ -72,7 +71,7 @@ function drawOne(){
  const f=$('#pf');f.day.value=today();f.slot.onchange=()=>{$('#vf').hidden=f.slot.value!=='reel';if(!editing)f.time.value=f.slot.value==='reel'?'18:30':'11:00'};f.slot.onchange();
  f.onsubmit=savePost;$('#stop').onclick=()=>edit(null);
  if($('#yes')){$('#yes').onclick=async e=>{if(await act(e.target,()=>O.accept(id,$('#how').value,$('#ref').value),'Plan is on'))load()}}
- if($('#try'))$('#try').onclick=async e=>{if(await act(e.target,()=>O.startTrial(id,$('#upi').value),'Trial is on'))load()};
+ if($('#try'))$('#try').onclick=async e=>{if(await act(e.target,()=>O.startTrial(id),'Trial is on'))load()};
  if($('#no')){$('#no').onclick=async e=>{if(confirm('Remove this request? The customer can ask again.')&&await act(e.target,()=>O.decline(id),'Request removed'))load()}}
  drawPosts()}
 

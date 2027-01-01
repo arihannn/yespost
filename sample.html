@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One post, free · YesPost</title>
+<meta name="description" content="Get one finished Instagram post for your business before you pay anything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@100..900&display=swap">
+<link rel="stylesheet" href="app/app.css">
+<style>
+main{padding:10px var(--g) 90px;max-width:1080px;margin:0 auto}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:start;margin-top:clamp(14px,4vh,48px)}
+h1{font-size:clamp(40px,5vw,72px)}.lead{color:#c9c9d0;font-size:clamp(17px,1.4vw,20px);margin-top:18px}
+.sure{margin-top:26px}.sure li{padding:13px 0;border-top:1px solid var(--line);color:#c9c9d0}.sure b{color:#fff}
+form .btn{margin-top:20px;min-height:58px;font-size:17px}
+.tiny{font-size:14px;color:var(--dim);margin-top:14px}
+.wait{max-width:640px;margin:8vh auto 0;text-align:center}.wait p{color:#c9c9d0;margin-top:16px;font-size:18px}
+.dots{display:flex;justify-content:center;gap:10px;margin-bottom:30px}.dots i{width:52px;height:42px;border-radius:14px;background:var(--ac);box-shadow:0 7px 0 -1px color-mix(in srgb,var(--ac) 50%,#000);animation:hop 1.5s infinite cubic-bezier(.3,0,.3,1)}.dots i:nth-child(2){animation-delay:.16s}.dots i:nth-child(3){animation-delay:.32s}
+@keyframes hop{0%,55%,100%{transform:none}25%{transform:translateY(-20px)}}
+#pic{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;background:var(--s2)}
+#capT{white-space:pre-line;margin-top:14px;color:#e4e4e8;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+@media(max-width:860px){.cut{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
+</style>
+<script src="app/config.js"></script>
+<script>if(YP_CONFIG.supabaseUrl)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
+<script src="app/core.js"></script>
+</head>
+<body>
+<header class="bar" id="bar"></header>
+<main id="main" hidden>
+ <div class="cut" id="ask" hidden>
+  <div><h1>One post, free.</h1><p class="lead">We make one finished post for your business, with the caption written. See if you like our work before you pay anything.</p>
+   <ul class="sure"><li><b>No card.</b> We don’t ask for payment details.</li><li><b>No Instagram login.</b> We use your handle only to give each business one free post.</li><li><b>Yours to use.</b> Post it yourself, whenever you like.</li></ul></div>
+  <form class="card" id="f" novalidate>
+   <label class="fld">Business name<input id="bn" maxlength="60" autocomplete="organization" placeholder="Name on the board outside"></label>
+   <label class="fld">Kind of business<select id="bt"></select></label>
+   <label class="fld">Instagram handle<input id="ig" maxlength="40" placeholder="@yourbusiness" autocapitalize="off" spellcheck="false"></label>
+   <label class="fld">Tell us about it<textarea id="about" maxlength="600" style="min-height:140px" placeholder="What you sell or do, what people come back for, anything funny that happens there."></textarea></label>
+   <button class="btn wide" id="go" type="submit">Make my free post</button>
+   <p class="err" id="err" role="alert"></p>
+   <p class="tiny">Once per business. By sending this, you agree to our <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</p>
+  </form>
+ </div>
+ <section class="wait" id="wait" hidden aria-live="polite"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><h1 id="wH">We’re making it.</h1><p id="wP"></p><div class="btns" style="justify-content:center"><a class="btn line" href="index.html#work">See our samples</a><a class="btn line" id="wa" hidden target="_blank" rel="noopener">Ask us on WhatsApp</a></div></section>
+ <div class="cut" id="done" hidden>
+  <img id="pic" alt="">
+  <div><h1 id="oT"></h1><p id="capT"></p>
+   <div class="btns"><button class="btn line" type="button" id="save">Save the picture</button><button class="btn line" type="button" id="copy">Copy the caption</button></div>
+   <div class="card" style="margin-top:34px"><h2 style="font-size:28px">Want one every day?</h2><p style="margin-top:12px;color:#c9c9d0">A reel and a post every day for <span id="pr"></span> a month. You pay for one month at a time, and nothing goes out without your yes.</p><div class="btns"><a class="btn" href="checkout.html">Choose a plan</a></div></div></div>
+ </div>
+</main>
+<script>
+const $=q=>document.querySelector(q);let timer,got;
+const show=id=>{for(const x of['ask','wait','done'])$('#'+x).hidden=x!==id};
+function draw(s){
+ got=s;clearTimeout(timer);
+ if(s.state==='none'){show('ask');return}
+ if(s.state==='ready'){show('done');$('#pic').src=s.media;$('#pic').alt='Your free post: '+s.title;$('#oT').textContent=s.title;$('#capT').textContent=s.caption;return}
+ show('wait');const late=s.state==='stuck'||Date.now()-Date.parse(s.asked_at)>6*36e5;
+ $('#wH').textContent=late?'This one is taking too long.':'We’re making it.';
+ $('#wP').textContent=late?'Something is holding it up on our side. Message us and we’ll sort it out.':'It’s usually ready within an hour or two. You can close this page and come back later: your post will be here.';
+ $('.dots').hidden=late;
+ timer=setTimeout(look,60000)}
+async function look(){try{draw(await YP.sample.get())}catch{timer=setTimeout(look,60000)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&got&&(got.state==='making'||got.state==='stuck'))look()});
+(async()=>{
+ const u=await YP.bar($('#bar'));
+ if(!YP.sample.open){location.replace('index.html');return}
+ if(!u){location.replace('login.html?next=sample.html');return}
+ $('#bt').innerHTML='';const spare=document.createElement('textarea'),field=document.createElement('div');const kind=YP.kinds($('#bt'),spare,field);
+ let prof={};try{prof=await YP.profile()}catch{}
+ kind(prof.business_type);$('#bn').value=prof.business_name||'';$('#ig').value=prof.instagram?'@'+prof.instagram:'';$('#about').value=prof.about||'';
+ $('#pr').textContent=YP.rs(YP.cost(1,1));
+ const wa=YP.whatsapp('Hi, I asked for a free post on YesPost and I have a question.');if(wa){$('#wa').hidden=false;$('#wa').href=wa}
+ try{draw(await YP.sample.get())}catch(x){show('ask');$('#err').textContent='Couldn’t load this page properly: '+x.message}
+ $('#main').hidden=false;
+ $('#f').addEventListener('input',()=>$('#err').textContent='');
+ $('#f').addEventListener('submit',async e=>{e.preventDefault();const b=$('#go'),no=(m,q)=>{$('#err').textContent=m;$(q).focus()};
+  if(!$('#bn').value.trim())return no('Please add your business name.','#bn');
+  if(!$('#bt').value)return no('Please choose your kind of business. If it isn’t in the list, choose Other.','#bt');
+  if(!/^@?[A-Za-z0-9._]{2,30}$/.test($('#ig').value.trim()))return no('Please check your Instagram handle. It looks like @yourbusiness.','#ig');
+  if($('#about').value.trim().length<15)return no('Please tell us a sentence or two, so the post is really about you.','#about');
+  b.disabled=true;b.textContent='Sending';
+  try{await YP.saveProfile({...prof,business_name:$('#bn').value.trim(),business_type:$('#bt').value,instagram:$('#ig').value.trim(),about:$('#about').value.trim()});await YP.sample.ask();draw(await YP.sample.get());scrollTo(0,0)}
+  catch(x){$('#err').textContent=x.message}
+  b.disabled=false;b.textContent='Make my free post'});
+ $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(got.caption);YP.toast('Caption copied')}catch{YP.toast('Copying was blocked. Select the caption and copy it.')}});
+ $('#save').addEventListener('click',async()=>{try{const r=await fetch(got.media);if(!r.ok)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download='my-free-post.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch{window.open(got.media,'_blank','noopener')}});
+})();
+</script>
+</body>
+</html>

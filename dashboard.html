@@ -402,10 +402,11 @@ setInterval(()=>{if(box&&!document.hidden)loadInbox()},30000);
  $('#main').hidden=false;
  if(!sub||sub.status!=='active'){
   $('#none').hidden=false;
-  if(asked&&asked.trial){$('#noneH').textContent='We’ve got your trial request';$('#noneP').textContent='We’ll contact you to add your payment method. Then your 2 free days start, with 1 reel and 1 post each day.';$('#noneGo').textContent='Choose a plan instead'}
+  if(asked&&asked.trial){$('#noneH').textContent='We’ve got your trial request';$('#noneP').textContent='We’ll switch it on, then your 2 free days start, with 1 reel and 1 post each day. No payment details needed.';$('#noneGo').textContent='Choose a plan instead'}
   else if(asked){$('#noneH').textContent='We’ve got your request';$('#noneP').textContent=`You asked for ${YP.planName(asked.r,asked.p)}: ${YP.perDay(asked.r,asked.p)} a day at ${YP.rs(asked.amount)} a month. We’ll contact you to set up payment, then your plan starts.`;$('#noneGo').textContent='Change my request';$('#noneGo').href=`checkout.html?r=${asked.r}&p=${asked.p}&often=${asked.often}`}
   else if(sub&&sub.trial){$('#noneH').textContent='Your free trial has ended';$('#noneP').textContent=`It ran until ${YP.lastDay(sub.ends)}, and nothing was charged. Choose a plan to keep posting.`}
   else if(sub){$('#noneH').textContent='Your plan has ended';$('#noneP').textContent=`It ran until ${YP.lastDay(sub.ends)}. Ask for another month to start posting again.`;$('#noneGo').textContent='Ask for another month';$('#noneGo').href=`checkout.html?r=${sub.r}&p=${sub.p}&often=${sub.often}`}
+  else if(YP.sample.open){$('#noneP').textContent='Choose how many reels and posts you want a day. Or see our work first: we’ll make one post for your business, free.';const a=document.createElement('a');a.className='btn line';a.href='sample.html';a.textContent='My free post';$('#noneGo').after(a)}
   $('#status').textContent='';if(asked){$('#none').after($('#igCard'));$('#igCard').after($('#ideas'));loadIdeas();await loadIg()}return}
  $('#have').hidden=false;drawPlan();loadIdeas();$('#talk').hidden=!YP.chat.open;await loadIg();loadInbox(true);
  $('#bills').innerHTML=pays.length?pays.map(x=>`<tr><td>${YP.fmtDate(x.at)}<small>${E(x.method)}</small></td><td>${YP.planName(x.r,x.p)}<small>${YP.perDay(x.r,x.p)} a day</small></td><td>${YP.rs(x.amount)}<small>${E(x.ref||'')}</small></td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--dim)">No payments yet.</td></tr>';

@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YesPost</title>
+<title>YesPost: you say yes, we post</title>
+<meta name="description" content="An AI social media manager for small businesses in India. A reel and a post every day, and nothing goes out without your yes.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="YesPost"><meta property="og:url" content="https://arihannn.github.io/yespost/">
+<meta property="og:title" content="You say yes. We post."><meta property="og:description" content="An AI social media manager for small businesses in India. A reel and a post every day, and nothing goes out without your yes.">
+<meta property="og:image" content="https://arihannn.github.io/yespost/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="YesPost. You say yes. We post.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/hero-tall.webp" media="(max-aspect-ratio:6/5)"><link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-aspect-ratio:6/5)">
 <meta name="claude:search" content="Website for YesPost, an AI social media manager for small businesses in India. A black 3D scroll story with a liquid cursor: posts orbit a glowing YES key, switch off, get made again, fly past day by day and fill a month. Includes a sample week of 7 reels and 7 posts for an invented cafe, Aunty Gravity, monthly pricing with an adjustable number of reels and posts a day, and a planner. Also: landing page, scrollytelling, portfolio, pricing calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@100..900&family=Bagel+Fat+One&display=swap">
@@ -32,7 +38,7 @@ img,video,canvas{max-width:100%;display:block}a{color:inherit}button,input{font:
 .chips input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
 
 nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:14px var(--g);font-weight:600;font-size:16px;transition:background .3s}
-nav.solid{background:linear-gradient(#000c 40%,#0000)}
+nav.solid{background:linear-gradient(#000 72%,#0000)}
 /* letters lift towards the cursor; a ring shows what the cursor has found */
 .w b{display:inline-block;font:inherit;transform-origin:50% 88%;will-change:transform}
 #eye{position:fixed;z-index:60;left:0;top:0;width:36px;height:28px;margin:-14px 0 0 -18px;pointer-events:none;opacity:0;transition:opacity .12s}.onkey #eye{opacity:1}.onkey,.onkey *{cursor:none!important}
@@ -44,11 +50,15 @@ nav .logo{margin-right:auto;gap:9px;font:800 23px/1 var(--d);font-stretch:118%;l
 .logo i{width:34px;height:27px;border-radius:9px;background:var(--ac);box-shadow:0 5px 0 -1px color-mix(in srgb,var(--ac) 55%,#000);transition:background .5s,transform .15s;margin-top:-4px}
 .logo:hover i{transform:translateY(3px)}
 nav .hide{transition:opacity .3s}nav.story .hide{opacity:0;pointer-events:none}
+nav .skip .sm{display:none}nav .logo i{flex:none}nav .skip{white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;gap:8px}nav.story .skip{opacity:1;visibility:visible}
 nav .cta{white-space:nowrap;padding:0 18px;border-radius:12px;background:#fff;color:#000}
 
 #film{position:relative;height:calc(21.7*100vh);height:calc(21.7*100svh)}
 #gl{position:fixed;z-index:0;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none;opacity:0;transition:opacity .9s}#gl.on{opacity:1}
 main,footer{position:relative;z-index:1}
+/* a still of the first scene, shown at once and taken away when the moving one has really been drawn */
+#still{position:absolute;z-index:0;inset:0 0 auto;height:100vh;height:100lvh;background:#000 url(assets/hero-wide.webp) 50% 50%/cover;transition:opacity .7s;pointer-events:none}#still.off{opacity:0}
+@media(max-aspect-ratio:6/5){#still{background-image:url(assets/hero-tall.webp)}}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y}
 #shout{position:absolute;z-index:2;inset:0;display:grid;place-items:center;color:#0b0b0c;font:900 min(24vw,62vh)/1 var(--d);letter-spacing:-.05em;opacity:0;pointer-events:none;white-space:nowrap}
 .sc{position:absolute;z-index:3;left:var(--g);right:var(--g);opacity:0;pointer-events:none}
@@ -60,6 +70,8 @@ main,footer{position:relative;z-index:1}
 #hero .row{display:grid;grid-template-columns:minmax(0,1.15fr) auto auto;gap:clamp(20px,3.4vw,60px);align-items:end;margin-top:clamp(12px,2.4vh,26px)}
 #hero p{margin:0;font-size:clamp(16px,1.25vw,20px);max-width:44ch}
 #hero .chips{max-width:430px}#hero .go{display:flex;gap:10px}
+.safe{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:15px;font-weight:600;color:#d3d3d9}.safe li{display:flex;align-items:center;gap:8px}.safe svg{flex:none;color:var(--ac);transition:color .5s}
+#hero .safe{margin-top:clamp(12px,2vh,22px)}
 #quiet{top:50%;text-align:center}#quiet h2{max-width:10.5ch;margin:auto;text-wrap:wrap}#quiet p{margin-inline:auto;max-width:30ch}
 #make,.side{top:50%;max-width:min(45vw,800px)}
 .sc p.src{font-size:15px;margin-top:1.1em;color:var(--dim)}.src a{pointer-events:auto;color:inherit;text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}.src a:hover{color:#fff}
@@ -87,6 +99,7 @@ section.band{position:relative;z-index:5;padding:clamp(80px,9.5vw,160px) var(--g
 .tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
 /* the sample week: a ring of posts you can drag */
 #work{padding-inline:0;overflow:hidden}#work .in{padding-inline:var(--g);max-width:calc(1300px + 2*var(--g))}
+#set{margin-top:28px}
 #ring{--H:clamp(300px,64vh,660px);position:relative;height:var(--H);margin-top:clamp(30px,4vw,56px);perspective:1500px;touch-action:pan-y;cursor:var(--cur);user-select:none;-webkit-user-select:none}#ring.drag{cursor:var(--hand)}#ring:focus-visible{outline-offset:-6px}
 .it{position:absolute;left:50%;top:50%;height:var(--H);aspect-ratio:9/16;margin:calc(var(--H)/-2) 0 0 calc(var(--H)*-.28125);border-radius:calc(var(--H)*.045);overflow:hidden;background:var(--s2);will-change:transform;backface-visibility:hidden;box-shadow:0 0 0 1px #ffffff1f,0 40px 90px -20px #000c}
 .it.post{height:calc(var(--H)*.82);aspect-ratio:4/5;margin:calc(var(--H)*-.41) 0 0 calc(var(--H)*-.328)}
@@ -135,30 +148,39 @@ details p{padding:0 0 22px;max-width:58ch;color:#c9c9d0}
 .send{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}#said{min-height:1.5em;font-weight:600;margin-top:10px}
 .week{display:grid;gap:9px}.week li{display:grid;grid-template-columns:52px 58px 44px minmax(0,1fr);gap:14px;align-items:center;background:var(--s1);border-radius:16px;padding:9px 16px}
 .week b{font-size:18px}.week canvas{height:73px;width:auto;border-radius:8px}.week span{font-size:16px;line-height:1.4;white-space:pre-line}
+.who{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}.who .sub+.sub{margin-top:14px}
+.who .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts li{padding:18px 0;border-top:1px solid var(--line);color:#c9c9d0;line-height:1.45}.facts li b{display:block;color:#fff;font-size:20px;line-height:1.25;margin-bottom:4px}
+.said{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:clamp(40px,5vw,64px)}.said figure{background:var(--s1);border-radius:22px;padding:26px}.said blockquote{margin:0;font-size:19px;line-height:1.45}.said figcaption{margin-top:16px;font-weight:700}.said small{display:block;font-size:15px;font-weight:400;color:var(--dim);margin-top:3px}.said a{display:inline-block;padding:10px 0}
+#chat{position:fixed;z-index:15;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;min-height:50px;padding:0 18px 0 15px;border-radius:14px;background:#fff;color:#000;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 10px 30px #000a;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s}#chat.on{opacity:1;visibility:visible;transform:none}
 footer{padding:clamp(40px,6vw,90px) var(--g) 34px;overflow:hidden}
 footer .big{display:flex;justify-content:space-between;font-size:18.4vw;line-height:.95;font-weight:900;color:var(--ac);letter-spacing:-.05em;transition:color .5s}footer .big span{display:block;transform-origin:50% 100%}
 footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(--dim)}footer .row p{margin-right:auto;max-width:46ch}footer .legal{margin-top:10px;font-size:15px}footer a{min-height:44px;display:inline-flex;align-items:center}
 
 @media(max-width:1180px){#hero .row{grid-template-columns:1fr auto}#hero p{grid-column:1/-1;max-width:70ch}}
 @media(max-width:760px){#ring{--H:min(62vh,116vw)}.days button{font-size:15px;padding:0}.days{gap:4px}}
-@media(max-width:940px){#cap{grid-template-columns:minmax(0,1fr) auto}#cap>p{grid-column:1/-1;min-height:4.4em}#cap .arrows{grid-row:1;grid-column:2}nav .hide{display:none}.two,.faq,.planner,.plans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:940px){#cap{grid-template-columns:minmax(0,1fr) auto}#cap>p{grid-column:1/-1;min-height:4.4em}#cap .arrows{grid-row:1;grid-column:2}nav .hide{display:none}.two,.faq,.planner,.plans,.who{grid-template-columns:minmax(0,1fr)}}
 @media(max-aspect-ratio:6/5){
  nav .hide{display:none}
  #hero h1{white-space:normal;font-size:clamp(36px,min(11.4vw,6.6vh),92px)}.sc h2{font-size:clamp(34px,min(9.8vw,5.8vh),76px)}
+ nav{gap:18px}nav .skip .sm{display:inline}nav .skip .lg{display:none}nav .skip{opacity:1;visibility:visible}nav.solid .skip{display:none}#hero .safe{font-size:13.5px;gap:3px 14px;margin-top:12px}.safe svg{width:14px;height:14px}
  #hero .row{display:block;margin-top:12px}#hero p{max-width:46ch}#hero .go{margin-top:14px}#hero .go .btn{flex:1;min-height:52px;padding:0 14px}
  #hero .chips{max-width:none;margin:14px calc(var(--g)*-1) 0;flex-wrap:nowrap;overflow-x:auto;padding:3px var(--g);scrollbar-width:none}#hero .chips legend{display:none}
  #make,.side{top:auto;bottom:max(6vh,32px);max-width:none}.side h2{font-size:clamp(32px,min(9vw,5.2vh),68px)}.sc p.src{margin-top:.6em}#walk{display:block}#walk .day{position:absolute;opacity:0}#walk dl{justify-content:start}#check{grid-template-columns:1fr;gap:10px}#check p{margin:0}
 }
 @media(max-aspect-ratio:6/5) and (min-width:700px){#hero .go .btn{flex:none;padding:0 26px}}
 @media(min-aspect-ratio:6/5) and (max-height:600px){
- #hero h1{font-size:min(6.2vw,15vh)}#hero p{display:none}#hero .row{grid-template-columns:1fr auto;margin-top:10px}#hero .chips{max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px}#hero .chips legend{display:none}#hero .go .btn{min-height:46px;padding:0 16px;font-size:16px}#hero .go .line{display:none}
+ #hero h1{font-size:min(6.2vw,15vh)}#hero p,#hero .safe{display:none}#hero .row{grid-template-columns:1fr auto;margin-top:10px}#hero .chips{max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px}#hero .chips legend{display:none}#hero .go .btn{min-height:46px;padding:0 16px;font-size:16px}#hero .go .line{display:none}
  .sc p{font-size:15px;margin-top:.5em}#check,#press,#posted{top:62px}#press p,#posted p{display:none}#walk{bottom:10px}#walk dl{font-size:15px}}
 @media(max-width:480px){.week li{grid-template-columns:42px 50px 38px minmax(0,1fr);gap:10px;padding:10px 12px}.week canvas{height:63px}.week span{font-size:15px}.sc p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.js .rv{opacity:1;transform:none}}
 .flat #film,.flat #stage{height:auto;position:static}
 .flat .sc{position:static;display:block;opacity:1!important;transform:none!important;max-width:1000px!important;padding:44px var(--g)!important;text-align:left!important;pointer-events:auto}.flat #hero{padding-top:120px!important;max-width:none!important}.flat .sc h2,.flat .sc p{margin-inline:0!important}.flat .w{transform:none!important}
-.flat #eye,.flat #gl,.flat #shout,.flat #ask,.flat .lab,.flat #walk,.flat #say,.flat #press p{display:none!important}
+.flat #still,.flat #eye,.flat #gl,.flat #shout,.flat #ask,.flat .lab,.flat #walk,.flat #say,.flat #press p{display:none!important}
 .strip{display:flex;gap:16px;overflow-x:auto;padding:10px var(--g) 30px}.strip canvas{height:300px;border-radius:18px;flex:none}
+.flat nav{background:linear-gradient(#000 72%,#0000)}
+#chat.away{opacity:0!important;visibility:hidden}
+@media(max-width:760px){#chat{padding:0;width:52px;justify-content:center}#chat span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style>
 </head>
 <body>
@@ -167,18 +189,21 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
   <a class="logo" href="#top"><i></i>YesPost</a>
   <a class="hide" href="#work">A sample week</a><a class="hide" href="#pricing">Pricing</a><a class="hide" href="#control">Who does what</a><a class="hide" href="#questions">Questions</a>
   <a class="hide" href="login.html?mode=login">Log in</a>
+  <a class="skip" href="#work"><span class="lg">Skip to the samples</span><span class="sm">Samples</span></a>
   <a class="cta" href="login.html">Sign up</a>
 </nav>
 <main id="top">
 <div id="film"><div id="stage">
+  <div id="still" aria-hidden="true"></div>
   <div id="shout" aria-hidden="true">YES!</div>
   <div class="sc" id="hero">
    <h1>You say yes. We post.</h1>
    <div class="row">
     <p>YesPost is an AI social media manager for small businesses in India. It plans, designs, writes and schedules your Instagram. You just approve it.</p>
     <fieldset class="chips" id="pick1"><legend>Show it for a</legend></fieldset>
-    <div class="go"><a class="btn" href="#pricing">See pricing</a><a class="btn line" href="#work">See a week</a></div>
+    <div class="go"><a class="btn" id="go1" href="#pricing">See pricing</a><a class="btn line" id="go2" href="#work">See a week</a></div>
    </div>
+   <ul class="safe"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Nothing goes out without your yes</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>We never ask for your password</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>No auto-renewal</li></ul>
   </div>
   <div class="sc" id="quiet"><h2>Then your page goes quiet.</h2><p>You’re busy running the business. Nobody has time to post.</p></div>
   <div class="sc" id="make"><h2>We switch it back on.</h2><p>Reels, posts and stories, designed and written around what you sell.</p></div>
@@ -197,9 +222,10 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
 <div class="mq" id="mq" aria-hidden="true"><div></div><div></div></div>
 
 <section class="band" id="work">
- <div class="in"><h2 class="rv">Meet Aunty Gravity</h2>
-  <p class="sub rv">There is no such café. We made it up to show you one full week: a reel and a post every day, captions included. Drag through it, and tap a reel for sound.</p></div>
- <div id="ring" tabindex="0" role="group" aria-roledescription="carousel" aria-label="One week of posts for Aunty Gravity, a made-up café" data-cur="Drag"></div>
+ <div class="in"><h2 class="rv">See what you’d get</h2>
+  <p class="sub rv" id="setNote" aria-live="polite"></p>
+  <fieldset class="chips rv" id="set"><legend>Show me a</legend></fieldset></div>
+ <div id="ring" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Sample posts" data-cur="Drag"></div>
  <div class="in"><div id="cap" aria-live="polite"><div class="t"></div><p></p>
   <div class="arrows"><button type="button" id="prev" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   <div class="days" id="days"></div></div>
@@ -210,7 +236,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
   <p class="sub rv">One monthly price. Choose a plan, or set your own number of reels and posts a day.</p>
   <div class="often rv"><fieldset class="chips" id="often1"><legend>I want to approve</legend></fieldset><p id="oftenNote"></p></div>
   <div class="plans" id="plans"></div>
-  <p class="note rv" id="tryLine" hidden>New here? Try it free for 2 days, with 1 reel and 1 post each day. Once per business, and you need to add a payment method. <a href="checkout.html?plan=trial">Start a free trial</a></p>
+  <p class="note rv" id="tryLine" hidden>New here? Try it free for 2 days, with 1 reel and 1 post each day. Once per business, no payment details needed. <a href="checkout.html?plan=trial">Start a free trial</a></p>
   <p class="note rv">Your first posts are on your dashboard within 1 hour of your plan starting. A month is 30 days. Plans aren’t refunded once paid. Money you spend on Instagram ads is separate.</p>
 </div></section>
 
@@ -229,10 +255,23 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
   </div>
 </div></section>
 
+<section class="band" id="who"><div class="in"><div class="who">
+  <div class="rv"><h2>Who’s behind this</h2>
+   <p class="sub">YesPost is run by Arihan, in Dehradun. AI makes the posts. Arihan built the system, looks after it, and reads your messages.</p>
+   <p class="sub">We’re new, so we have no customer reviews to show you yet. When we do, they’ll be here with the business’s name on them. Until then, judge us by the work.</p>
+   <div class="btns"><a class="btn" data-free hidden href="sample.html">Get one post free</a><a class="btn line" data-wa hidden target="_blank" rel="noopener">Ask Arihan on WhatsApp</a></div></div>
+  <ul class="facts rv">
+   <li><b>You log in on Instagram’s own page</b>We never see your password, and you can cut our access whenever you like.</li>
+   <li><b>You pay for one month at a time</b>Nothing renews by itself. If you don’t pay for the next month, it stops.</li>
+   <li><b>You see it before anyone else does</b>Every reel and post waits on your dashboard until you say yes.</li>
+   <li><b>We don’t make things up about you</b>No invented prices, offers, reviews or results.</li></ul>
+ </div><div class="said" id="said2" hidden></div></div></section>
+
 <section class="band" id="questions"><div class="in faq">
   <h2 class="rv">Fair questions</h2>
   <div class="rv">
    <details open><summary>Is it really AI doing this?</summary><p>Yes. AI plans, designs and writes your posts. A person, you, decides whether they go out.</p></details>
+   <details data-free hidden><summary>What is the free post?</summary><p>One finished post for your business, with its caption, before you pay anything. You need an account, but no card and no Instagram connection. It’s once per business, and yours to use.</p></details>
    <details><summary>Weekly or monthly approval: which is better?</summary><p>Weekly suits you if offers and prices change often. Monthly suits you if you’d rather do it once and forget about it. You can switch between them.</p></details>
    <details><summary>Can I change how many reels and posts I get?</summary><p>Yes. Set a new number and it applies from your next month.</p></details>
    <details><summary>What if I forget to approve?</summary><p>Then nothing new is scheduled. Posts you already approved still go out on time.</p></details>
@@ -260,16 +299,24 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(-
 </div></section>
 </main>
 <footer><div class="big" id="foot" aria-hidden="true"></div>
- <div class="row"><p>YesPost makes and schedules social media posts for small businesses. You approve every one.</p><a href="#pricing">Pricing</a><a href="#work">A sample week</a><a href="#plan">Plan my posts</a><a href="login.html?mode=login">Log in</a></div>
+ <div class="row"><p>YesPost makes and schedules social media posts for small businesses. You approve every one.</p><a href="#pricing">Pricing</a><a href="#work">A sample week</a><a href="#plan">Plan my posts</a><a href="#who">Who runs it</a><a href="login.html?mode=login">Log in</a><a data-wa hidden target="_blank" rel="noopener">WhatsApp</a></div>
  <div class="row legal"><a href="about.html">About us</a><a href="contact.html">Contact us</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></div></footer>
 
+<a id="chat" data-wa hidden target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 20.500l1.300-4.300A8.500 8.500 0 1 1 8 19.300z"/><path d="M8.500 12h7M8.500 9h4.500"/></svg><span>WhatsApp</span></a>
 <script src="app/config.js"></script>
 <script>
 if(window.YP_CONFIG?.trial?.open||new URLSearchParams(location.search).has('try-trial'))document.getElementById('tryLine').hidden=false;
 /* ------------------------------------------------------------------
    Things to edit before launch
 ------------------------------------------------------------------ */
-const CONTACT={whatsapp:''};            // your number with country code, digits only, e.g. '919812345678'
+const CONTACT={whatsapp:window.YP_CONFIG?.whatsapp||''};            // set the number in app/config.js
+/* Real reviews only, with the customer's permission. The section stays hidden while this is empty.
+   {text:'their words', name:'Person', business:'Shop, City', link:'https://instagram.com/their-page', note:'Had a free week'}   say so in note if they got anything free */
+const REVIEWS=[];
+document.querySelectorAll('[data-wa]').forEach(a=>{if(!CONTACT.whatsapp)return;a.hidden=false;a.href='https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent('Hi, I have a question about YesPost.')});
+if(window.YP_CONFIG?.sample?.open){document.querySelectorAll('[data-free]').forEach(e=>e.hidden=false);Object.assign(document.getElementById('go1'),{textContent:'Get one post free',href:'sample.html'});Object.assign(document.getElementById('go2'),{textContent:'See pricing',href:'#pricing'})}
+if(CONTACT.whatsapp){const b=document.getElementById('chat'),f=document.getElementById('film'),go=()=>b.classList.toggle('on',f.getBoundingClientRect().bottom<innerHeight*.4);addEventListener('scroll',go,{passive:true});go()}
+if(REVIEWS.length){const b=document.getElementById('said2');b.hidden=false;for(const r of REVIEWS){const f=document.createElement('figure'),q=document.createElement('blockquote'),c=document.createElement('figcaption'),s=document.createElement('small');q.textContent=r.text;c.textContent=r.name;s.textContent=[r.business,r.note].filter(Boolean).join('. ');c.append(s);if(r.link){const a=document.createElement('a');a.href=r.link;a.target='_blank';a.rel='noopener';a.textContent='See their page';c.append(a)}f.append(q,c);b.append(f)}}
 /* Monthly price in rupees = base + (reels a day x reel) + (posts a day x post). Change these three numbers and every plan updates. */
 const PRICE={base:2000,reel:2000,post:1000,max:5};
 const PLANS=[{id:'daily',name:'Daily',r:1,p:1},{id:'double',name:'Double',r:2,p:2}];   // the third plan is the adjustable one
@@ -299,12 +346,23 @@ const WEEK=[
  ['fri-post','Filter coffee, now with a ring','Saturn is jealous. Sweet or strong, say it at the counter.','#filterkaapi #fridayfeeling'],['fri-reel','The masala system','Four planets, one sun, no shortcuts.','#masalachai #spices'],
  ['sat-post','Bring a friend. Or three.','Four chais, one table, no hurry.','#weekendplans #adda'],['sat-reel','Cold coffee, the long way','One bean, eight biscuits, one flying ice cube. Watch till the sip.','#coldcoffee #saturday'],
  ['sun-post','One small sip','One giant leap for your Sunday.','#sundaychai #slowsunday'],['sun-reel','How many chais is too many?','We stopped at 1,024. Aunty didn’t.','#chailover #sundaymood']];
+/* two more invented businesses, three days each */
+const SALON={week:[
+ ['mon-post','One inch is this much','We keep a ruler next to the scissors. Bring your trust issues.','#haircut #trim'],['mon-reel','Just one inch','You said one inch. We heard one inch. Send this to someone who’s still growing out the last one.','#haircare #salonlife'],
+ ['tue-post','Put the kitchen scissors down','Step away from the mirror. We open at 9.','#fringe #haircut'],['tue-reel','How hard can it be?','Every fringe we rescue starts at 11:47 PM. Tag the friend with the scissors.','#bangs #hairfail'],
+ ['wed-post','We found your comb','Also a hair tie, two pins and somebody’s pen.','#frizzyhair #curls'],['wed-reel','It has a tenant','Good hair day, then five drops of rain. You know the rest.','#monsoonhair #frizz']],
+ look:{'mon-post':'gold','mon-reel':'tomato','tue-post':'teal','tue-reel':'teal','wed-post':'tomato','wed-reel':'night'}};
+const GYM={week:[
+ ['mon-post','Not broken. That’s our name.','Third person today to take the stairs. We said nothing.','#gymhumour #gymlife'],['mon-reel','The lift is broken','Five floors later. Send this to the friend who’d still wait for the lift.','#legday #warmup'],
+ ['tue-post','You said Monday. It’s Tuesday.','Your bag has been ready since last month.','#mondaymotivation #gymbag'],['tue-reel','Which Monday?','“Monday se pakka.” The bag has heard this one before.','#mondaysepakka #gymlife'],
+ ['wed-post','Two more.','He said it was the last one. It was not the last one.','#lastrep #coach'],['wed-reel','Rep ten','Reps one to nine take four seconds. Rep ten has seasons.','#benchpress #lastrep']],
+ look:{'mon-post':'gold','mon-reel':'gold','tue-post':'night','tue-reel':'night','wed-post':'tomato','wed-reel':'tomato'}};
 const INK={cream:'#f7e2c4',brown:'#2a120a'},GLOW={tomato:'#2b0902',teal:'#02241f',gold:'#271600',cream:'#160c07',night:'#04171a'};
 const LOOK={'mon-post':'cream','mon-reel':'tomato','tue-post':'night','tue-reel':'gold','wed-post':'tomato','wed-alt':'tomato','wed-reel':'gold','thu-post':'teal','thu-reel':'cream','fri-post':'gold','fri-reel':'night','sat-post':'cream','sat-reel':'teal','sun-post':'night','sun-reel':'tomato','wed-story':'teal','fri-story':'gold'};
 const inkOf=n=>LOOK[n]==='cream'||LOOK[n]==='gold'?INK.brown:INK.cream;
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const GOALS=['Walk-ins','Calls and messages','Orders','Followers'],LANGS=['English','Hinglish'],OFTEN=[['week','A week at a time'],['month','A month at a time']];
-const state={type:'cafe',name:'',goal:GOALS[0],lang:LANGS[0],often:'week',plan:'daily',r:3,p:1};
+const state={type:'cafe',name:'',goal:GOALS[0],lang:LANGS[0],often:'week',plan:'daily',r:3,p:1,set:'cafe'};
 const $=q=>document.querySelector(q),TAU=Math.PI*2;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,p)=>a+(b-a)*p,ease=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)},out=x=>1-Math.pow(1-clamp(x),3),spring=x=>{x=clamp(x);return x>=1?1:1-Math.pow(2,-9*x)*Math.cos(x*9)};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -410,19 +468,26 @@ function panel(){
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message());$('#said').textContent='Copied. Paste it into any chat.'}catch{$('#said').textContent='Copying was blocked. Select the message above and copy it.'}});
 let dayShown=-1,respin=()=>{},floodTo=()=>{};
 function changed(key){
+ if(key==='set'){showSet(state.set);return}
+ if(key==='type')showSet(state.type);
  document.querySelectorAll('.chips input').forEach(r=>r.checked=state[r.dataset.k]===r.value);
  if(key==='type'||key==='name'){document.documentElement.style.setProperty('--ac',ACCENT[state.type]);faces.forEach((f,i)=>face(f,i));respin(key)}
  pricing();panel()}
 
-/* the sample week ring */
-{const ring=$('#ring'),cap=$('#cap'),days=$('#days'),svg=`<svg viewBox="0 0 43 20" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="${SPECS}"/></svg>`,n=WEEK.length;
- const its=WEEK.map(([id,t],i)=>{const reel=id.endsWith('reel'),e=document.createElement('figure');e.className='it '+(reel?'reel':'post');e.style.color=inkOf(id);
-  e.innerHTML=(reel?`<video poster="assets/week/${id}.jpg?v=2" preload="none" playsinline muted loop aria-label="Reel: ${t}"></video>`:`<img src="assets/week/${id==='wed-post'?'wed-alt':id}.jpg?v=2" alt="Post: ${t}" loading="lazy" draggable="false">`)+`<div class="tg">${svg}Aunty Gravity</div><i></i>`+(reel?'<div class="snd"><svg width="26" height="26" viewBox="10 12 24 22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20v6h4l6 5V15l-6 5z" fill="#fff"/><path class="onn" d="M28 20l6 6m0-6l-6 6"/><path class="off" d="M28 19c2 2 2 6 0 8m4-11c4 4 4 10 0 14"/></svg></div>':'');
+/* The sample ring. Every business here is invented. look: which GLOW and ink each piece uses */
+const SETS={cafe:{dir:'week',label:'Café',brand:'Aunty Gravity',specs:true,week:WEEK,look:LOOK,note:'Aunty Gravity isn’t a real café. We made it up to show you one full week: a reel and a post every day, captions included. Drag through it, and tap a reel for sound.'},
+ salon:{dir:'salon',label:'Salon',brand:'Baal Baal Bache',week:SALON.week,look:SALON.look,note:'Baal Baal Bache isn’t a real salon. We made it up to show you three days: a reel and a post each day, captions included. Drag through them, and tap a reel for sound.'},
+ gym:{dir:'gym',label:'Gym',brand:'Lift Kharab Hai',week:GYM.week,look:GYM.look,note:'Lift Kharab Hai isn’t a real gym. We made it up to show you three days: a reel and a post each day, captions included. Drag through them, and tap a reel for sound.'}};
+let showSet=()=>{};
+{const ring=$('#ring'),cap=$('#cap'),days=$('#days'),svg=`<svg viewBox="0 0 43 20" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="${SPECS}"/></svg>`;
+ let S=SETS.cafe,n=0,its=[];const glow=()=>GLOW[S.look[S.week[cur][0]]],ink=id=>S.look[id]==='cream'||S.look[id]==='gold'?INK.brown:INK.cream;
+ const build=()=>{n=S.week.length;ring.replaceChildren();its=S.week.map(([id,t],i)=>{const reel=id.endsWith('reel'),e=document.createElement('figure');e.className='it '+(reel?'reel':'post');e.style.color=ink(id);
+  e.innerHTML=(reel?`<video poster="assets/${S.dir}/${id}.jpg?v=2" preload="none" playsinline muted loop aria-label="Reel: ${t}"></video>`:`<img src="assets/${S.dir}/${id==='wed-post'&&S.specs?'wed-alt':id}.jpg?v=2" alt="Post: ${t}" loading="lazy" draggable="false">`)+`<div class="tg">${S.specs?svg:''}${S.brand}</div><i></i>`+(reel?'<div class="snd"><svg width="26" height="26" viewBox="10 12 24 22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20v6h4l6 5V15l-6 5z" fill="#fff"/><path class="onn" d="M28 20l6 6m0-6l-6 6"/><path class="off" d="M28 19c2 2 2 6 0 8m4-11c4 4 4 10 0 14"/></svg></div>':'');
   ring.append(e);const v=e.querySelector('video');if(v){v.muted=true;v.addEventListener('error',()=>{if(v.dataset.again)return;v.dataset.again=1;v.src=v.src;v.play().catch(()=>{});setTimeout(()=>delete v.dataset.again,4000)})}return{e,v,reel,id,o:99}});
- DAYS.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d.slice(0,3);b.setAttribute('aria-label',d);b.onclick=()=>go(i*2);days.append(b)});
+ days.replaceChildren();DAYS.slice(0,n/2).forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d.slice(0,3);b.setAttribute('aria-label',d);b.onclick=()=>go(i*2);days.append(b)});days.hidden=n<6;$('#setNote').textContent=S.note};
  let to=0,at=-2.5,cur=-1,seen=false,loud=false,down=null,vx=0;const wrap=x=>((x+n/2)%n+n)%n-n/2,idx=()=>((Math.round(to)%n)+n)%n;
- const play=()=>its.forEach((q,i)=>{if(!q.v)return;const near=seen&&Math.abs(wrap(i-to))<1.6&&!calm.matches||seen&&loud&&i===cur;q.v.muted=!(loud&&i===cur);if(near){if(!q.v.src)q.v.src=`assets/week/${q.id}.mp4?v=2`;if(q.v.paused)q.v.play().catch(e=>{if(e.name==='NotAllowedError'){loud=false;q.v.muted=true;q.e.classList.remove('loud');q.v.play().catch(()=>{})}})}else if(!q.v.paused)q.v.pause()});
- function show(e){const i=idx();if(i===cur)return;cur=i;loud=false;const[id,t,c,h]=WEEK[i],q=its[i];its.forEach((x,k)=>{x.e.classList.toggle('now',k===i);x.e.classList.remove('loud')});cap.querySelector('.t').innerHTML=`<small>${DAYS[i>>1]}, ${q.reel?'6:30 PM reel':'11:00 AM post'}</small>${t}`;cap.querySelector('p').innerHTML=`${c} <span>${h}</span>`;[...days.children].forEach((b,k)=>b.setAttribute('aria-current',k===i>>1));play();if(seen)floodTo(GLOW[LOOK[id]],e||{x:.5,y:.55})}
+ const play=()=>its.forEach((q,i)=>{if(!q.v)return;const near=seen&&Math.abs(wrap(i-to))<1.6&&!calm.matches||seen&&loud&&i===cur;q.v.muted=!(loud&&i===cur);if(near){if(!q.v.src)q.v.src=`assets/${S.dir}/${q.id}.mp4?v=2`;if(q.v.paused)q.v.play().catch(e=>{if(e.name==='NotAllowedError'){loud=false;q.v.muted=true;q.e.classList.remove('loud');q.v.play().catch(()=>{})}})}else if(!q.v.paused)q.v.pause()});
+ function show(e){const i=idx();if(i===cur)return;cur=i;loud=false;const[id,t,c,h]=S.week[i],q=its[i];its.forEach((x,k)=>{x.e.classList.toggle('now',k===i);x.e.classList.remove('loud')});cap.querySelector('.t').innerHTML=`<small>${DAYS[i>>1]}, ${q.reel?'6:30 PM reel':'11:00 AM post'}</small>${t}`;cap.querySelector('p').innerHTML=`${c} <span>${h}</span>`;[...days.children].forEach((b,k)=>b.setAttribute('aria-current',k===i>>1));play();if(seen)floodTo(glow(),e||{x:.5,y:.55})}
  const go=(x,e)=>{to=Math.round(to)+wrap(x-Math.round(to));show(e)};$('#prev').onclick=()=>{to=Math.round(to)-1;show()};$('#next').onclick=()=>{to=Math.round(to)+1;show()};
  ring.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();to=Math.round(to)+d;show()}else if((e.key==='Enter'||e.key===' ')&&its[cur].v){e.preventDefault();sound()}});
  const sound=()=>{const q=its[cur];if(!q.v)return;loud=!loud;q.e.classList.toggle('loud',loud);if(loud&&q.v.readyState)q.v.currentTime=0;play()};
@@ -430,16 +495,18 @@ function changed(key){
  ring.addEventListener('pointerdown',e=>{if(e.button)return;down={x:e.clientX,to,id:e.pointerId,m:false,t:e.target.closest('.it'),lx:e.clientX,lt:performance.now()};vx=0});
  addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;const dx=e.clientX-down.x;if(!down.m&&Math.abs(dx)>7){down.m=true;ring.classList.add('drag');try{ring.setPointerCapture(down.id)}catch{}}if(down.m){const n_=performance.now();vx=mix(vx,(e.clientX-down.lx)/Math.max(8,n_-down.lt),.4);down.lx=e.clientX;down.lt=n_;to=down.to-dx/unit();show({x:e.clientX/innerWidth,y:1-e.clientY/innerHeight})}},{passive:true});
  const up=e=>{if(!down||e.pointerId!==down.id)return;const d=down;down=null;ring.classList.remove('drag');if(d.m){to=Math.round(to-clamp(vx*.35,-2,2));show()}else if(e.type==='pointerup'&&d.t){const i=its.findIndex(q=>q.e===d.t);if(i===cur)sound();else go(i,{x:e.clientX/innerWidth,y:1-e.clientY/innerHeight})}};addEventListener('pointerup',up);addEventListener('pointercancel',up);
- new IntersectionObserver(es=>{const s=es[0].isIntersecting;if(s!==seen){seen=s;play();if(s&&cur>=0)floodTo(GLOW[LOOK[WEEK[cur][0]]],{x:.5,y:.4})}},{threshold:.25}).observe(ring);
- const place=()=>{const H=ring.clientHeight,W=ring.clientWidth,g1=Math.min(H*.66,W*.62),g2=Math.min(H*.33,W*.3);its.forEach((q,i)=>{const o=wrap(i-at),a=Math.abs(o),s=Math.sign(o),k=Math.min(1,a),f=1-Math.pow(1-k,2);if(a>5.2){if(q.o!==9){q.e.style.visibility='hidden';q.o=9}return}q.o=o;const z=-H*(.34*f+.13*Math.max(0,a-1));q.e.style.cssText=`color:${inkOf(q.id)};visibility:visible;z-index:${100-Math.round(a*10)};opacity:${clamp(5.1-a)};filter:brightness(${1-.5*f});transform:translate3d(${(s*(g1*f+g2*Math.max(0,a-1))).toFixed(1)}px,${(Math.sin(performance.now()/900+i)*(1-k)*5).toFixed(1)}px,${z.toFixed(1)}px) rotateY(calc(${(-s*54*f).toFixed(1)}deg + var(--ty,0deg))) rotateX(var(--tx,0deg))`;if(k<1&&tilt){q.e.style.setProperty('--ty',tilt.x*14*(1-k)+'deg');q.e.style.setProperty('--tx',tilt.y*-10*(1-k)+'deg');q.e.style.setProperty('--lx',tilt.x*100+50+'%');q.e.style.setProperty('--ly',tilt.y*100+50+'%');q.e.style.setProperty('--lo',1-k)}})};
- let tilt=null;ring.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm.matches)return;const r=ring.getBoundingClientRect();tilt={x:clamp((e.clientX-r.left-r.width/2)/(r.height*.6),-.5,.5),y:(e.clientY-r.top)/r.height-.5};const o=e.target.closest('.it');if(o&&!down){const q=its.find(q=>q.e===o);if(q)floodTo(GLOW[LOOK[q.id]],{x:e.clientX/innerWidth,y:1-e.clientY/innerHeight})}},{passive:true});ring.addEventListener('pointerleave',()=>{tilt=null;if(seen&&cur>=0)floodTo(GLOW[LOOK[WEEK[cur][0]]])});
- show();const loop=()=>{requestAnimationFrame(loop);if(!seen&&Math.abs(at-to)<.001)return;const r=ring.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;at=calm.matches?to:mix(at,to,down&&down.m?.35:.11);place()};place();loop();
- window.__ring={get cur(){return cur},its,get loud(){return loud}}}
+ new IntersectionObserver(es=>{const s=es[0].isIntersecting;if(s!==seen){seen=s;play();if(s&&cur>=0)floodTo(glow(),{x:.5,y:.4})}},{threshold:.25}).observe(ring);
+ const place=()=>{const H=ring.clientHeight,W=ring.clientWidth,g1=Math.min(H*.66,W*.62),g2=Math.min(H*.33,W*.3);const lim=Math.min(5.1,n/2);its.forEach((q,i)=>{const o=wrap(i-at),a=Math.abs(o),s=Math.sign(o),k=Math.min(1,a),f=1-Math.pow(1-k,2);if(a>lim+.1){if(q.o!==9){q.e.style.visibility='hidden';q.o=9}return}q.o=o;const z=-H*(.34*f+.13*Math.max(0,a-1));q.e.style.cssText=`color:${ink(q.id)};visibility:visible;z-index:${100-Math.round(a*10)};opacity:${clamp((lim-a)*(n<10?1.6:1))};filter:brightness(${1-.5*f});transform:translate3d(${(s*(g1*f+g2*Math.max(0,a-1))).toFixed(1)}px,${(Math.sin(performance.now()/900+i)*(1-k)*5).toFixed(1)}px,${z.toFixed(1)}px) rotateY(calc(${(-s*54*f).toFixed(1)}deg + var(--ty,0deg))) rotateX(var(--tx,0deg))`;if(k<1&&tilt){q.e.style.setProperty('--ty',tilt.x*14*(1-k)+'deg');q.e.style.setProperty('--tx',tilt.y*-10*(1-k)+'deg');q.e.style.setProperty('--lx',tilt.x*100+50+'%');q.e.style.setProperty('--ly',tilt.y*100+50+'%');q.e.style.setProperty('--lo',1-k)}})};
+ let tilt=null;ring.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm.matches)return;const r=ring.getBoundingClientRect();tilt={x:clamp((e.clientX-r.left-r.width/2)/(r.height*.6),-.5,.5),y:(e.clientY-r.top)/r.height-.5};const o=e.target.closest('.it');if(o&&!down){const q=its.find(q=>q.e===o);if(q)floodTo(GLOW[S.look[q.id]],{x:e.clientX/innerWidth,y:1-e.clientY/innerHeight})}},{passive:true});ring.addEventListener('pointerleave',()=>{tilt=null;if(seen&&cur>=0)floodTo(glow())});
+ chips($('#set'),'set',Object.entries(SETS).map(([k,x])=>[k,x.label]),'set');
+ showSet=k=>{if(!SETS[k])return;state.set=k;document.querySelectorAll('#set input').forEach(r=>r.checked=r.value===k);if(SETS[k]===S&&n)return;S=SETS[k];to=0;at=-1.5;cur=-1;down=null;build();show()};
+ build();show();const loop=()=>{requestAnimationFrame(loop);if(!seen&&Math.abs(at-to)<.001)return;const r=ring.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;at=calm.matches?to:mix(at,to,down&&down.m?.35:.11);place()};place();loop();
+ window.__ring={get cur(){return cur},get its(){return its},get loud(){return loud}}}
 
 /* what the background does as sections arrive, and when the cursor finds something */
 {const deep=k=>{const c=ACCENT[state.type],n=parseInt(c.slice(1),16);return'#'+[n>>16,n>>8&255,n&255].map(x=>Math.round(x*k).toString(16).padStart(2,'0')).join('')},at=e=>({x:e.clientX/innerWidth,y:1-e.clientY/innerHeight});
- const home={pricing:()=>'#000000',control:()=>deep(.06),questions:()=>'#000000',plan:()=>deep(.045),film:()=>'#02241f'};let here='film';
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.target.id!==here){here=e.target.id;if(home[here])floodTo(home[here](),{x:.5,y:e.boundingClientRect.top>0?0:1})}}),{rootMargin:'-48% 0px -48% 0px'});['film','work','pricing','control','questions','plan'].forEach(i=>io.observe($('#'+i)));
+ const home={pricing:()=>'#000000',control:()=>deep(.06),who:()=>deep(.05),questions:()=>'#000000',plan:()=>deep(.045),film:()=>'#02241f'};let here='film';
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.target.id!==here){here=e.target.id;if(home[here])floodTo(home[here](),{x:.5,y:e.boundingClientRect.top>0?0:1})}}),{rootMargin:'-48% 0px -48% 0px'});['film','work','pricing','control','who','questions','plan'].forEach(i=>io.observe($('#'+i)));
  if(matchMedia('(hover:hover)').matches){let on=null;addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest?.('.plan,.two li,details,.week li');if(t===on)return;on=t;if(t)floodTo(t.classList.contains('plan')?[GLOW.teal,GLOW.gold,deep(.16)][[...document.querySelectorAll('.plan')].indexOf(t)]:deep(.07+.05*([...t.parentNode.children].indexOf(t)%3)),at(e));else if(home[here])floodTo(home[here](),at(e))},{passive:true})}}
 /* the cursor: a ring that grows over things you can use, letters that lift, buttons that lean in */
 if(!calm.matches&&matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -646,7 +713,7 @@ function ground(op,dt){const m=1-Math.exp(-dt/140),on=!calm.matches&&ptr.at>0&&!
    Layout, poses, camera
 ------------------------------------------------------------------ */
 const L={},tmp=V(0,0,0),tq=new T.Quaternion(),eu=new T.Euler(0,0,0,'YXZ'),pose={p:V(0,0,0),q:new T.Quaternion(),s:1},poseB={p:V(0,0,0),q:new T.Quaternion(),s:1};
-let slow=false,CZ=9;const poseB2=V(0,0,0);
+let drawn=0,slow=false,CZ=9;const poseB2=V(0,0,0);
 /* columns: s, camera, look at, picture offset right and up as a share of the screen */
 const WIDE=[[0,0,1.5,10.6,0,0,0,0,.19],[.35,0,1.5,10.6,0,0,0,0,.19],[1.3,0,.1,10,0,0,0,0,0],[2.1,0,-.1,9.2,0,0,0,0,0],[3.05,-3.4,1.5,8.6,0,0,0,.23,0],[4,3,-.9,7.8,0,.05,0,.23,0],[5,0,.35,4.9,0,.1,-6,0,.05],[8.75,0,.35,WZ+4.9,0,.1,WZ-6,0,.05],[9.05,0,.35,WZ+4.4,0,.1,WZ-6,0,.05],[10,-1.6,.2,FAR+9.2,0,0,FAR,0,-.13],[11.3,1.6,.2,FAR+8.9,0,0,FAR,0,-.13],[12.25,0,12,FAR+5.8,0,-1.35,FAR+.1,0,-.13],[13,0,10.6,FAR+4.6,0,-1.35,FAR+.1,0,-.13],[14.35,-2.2,.3,FAR+9.6,0,0,FAR,0,-.12],[15.15,1.5,.2,FAR+9,0,0,FAR,0,-.12],[16.2,0,0,FAR+9,0,0,FAR,0,0]];
 const NAR=[[0,0,1.3,8.2,0,0,0,0,.2],[.35,0,1.3,8.2,0,0,0,0,.2],[1.3,0,0,8.4,0,0,0,0,0],[2.1,0,0,7.8,0,0,0,0,0],[3.05,-1.6,.6,7.1,0,0,0,0,.1],[4,1.4,-.4,6.8,0,0,0,0,.1],[5,0,.5,4.9,0,.35,-6,0,.0],[8.75,0,.5,WZ+4.9,0,.35,WZ-6,0,0],[9.05,0,.5,WZ+4.4,0,.35,WZ-6,0,0],[10,-.7,0,FAR+7.6,0,0,FAR,0,-.07],[11.3,.7,0,FAR+7.4,0,0,FAR,0,-.07],[12.25,0,10,FAR+5.4,0,-1.35,FAR,0,-.06],[13,0,9,FAR+4.4,0,-1.35,FAR,0,-.06],[14.35,-.9,0,FAR+7.8,0,0,FAR,0,-.05],[15.15,.6,0,FAR+7.4,0,0,FAR,0,-.05],[16.2,0,0,FAR+7.4,0,0,FAR,0,0]];
@@ -697,9 +764,9 @@ let filmOn=true,tickN=0,goal=0,s=0,last=0,visible=true,mx=0,my=0,px=0,py=0,vel=0
 const project=v=>{tmp.copy(v).project(cam);return[(tmp.x*.5+.5)*L.W,(-tmp.y*.5+.5)*L.H]};
 function frameLoop(now){requestAnimationFrame(frameLoop);const raw=now-last||16,dt=Math.min(60,raw);last=now;
  const r=film.getBoundingClientRect();goal=clamp(-r.top/L.S,0,END+HOLD);visible=r.bottom>0;nav.classList.toggle('solid',!visible);nav.classList.toggle('story',visible&&s>.5);if(!calm.matches)clock+=0;
- liquid(raw>200?16:raw,now,visible);if(!visible){if(!calm.matches)clock+=dt/1000;if(filmOn){filmOn=false;choose([])}ground(1,dt);return}filmOn=true;
+ liquid(raw>200?16:raw,now,visible);if(!visible){if(!calm.matches)clock+=dt/1000;if(filmOn){filmOn=false;choose([])}ground(1,dt);if(!drawn){drawn=4;gl.classList.add('on');$('#still').classList.add('off')}return}filmOn=true;
  const still=calm.matches,s0=rw;let n=still?goal:rw+(goal-rw)*(1-Math.exp(-dt/135));if(Math.abs(goal-n)<.0004)n=goal;setAt(n);vel=still?0:mix(vel,(rw-s0)/dt*1000,1-Math.exp(-dt/110));if(Math.abs(vel)<.001)vel=0;
- if(!still)clock+=dt/1000;if(!slow&&raw<200){sum+=raw;if(++cnt===90){if(sum/90>25){slow=true;layout()}sum=cnt=0}}draw(s,clock)}
+ if(!still)clock+=dt/1000;if(!slow&&raw<200){sum+=raw;if(++cnt===90){if(sum/90>25){slow=true;layout()}sum=cnt=0}}draw(s,clock);if(drawn<4&&++drawn===4){gl.classList.add('on');$('#still').classList.add('off')}}
 
 function draw(s,t){
  let v=s;if(calm.matches){const rest=[0,1.7,3.7,5,5.6,6.25,6.875,7.5,8.12,8.75,10.2,11.1,12.6,15.2],at=[-1,.8,2.6,4.5,5.3,5.95,6.55,7.2,7.8,8.45,9.4,10.8,11.7,13.3];let i=0;while(i<at.length-1&&s>=at[i+1])i++;v=rest[i]}
@@ -795,10 +862,12 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim(e.clientX,e.cl
 addEventListener('touchmove',e=>{const q=e.touches[0];if(q)aim(q.clientX,q.clientY,performance.now()/1000)},{passive:true});
 addEventListener('pointerdown',e=>{aim(e.clientX,e.clientY,performance.now()/1000);burst(ptr.x,ptr.y,8,1.6,.4)},{passive:true});
 new ResizeObserver(()=>{layout();if(visible)draw(s,clock)}).observe(gl);
-gl.classList.add('on');layout();setAt(goal=clamp(-film.getBoundingClientRect().top/L.S,0,END+HOLD));requestAnimationFrame(frameLoop);
+layout();clock=4;born=0;setAt(goal=clamp(-film.getBoundingClientRect().top/L.S,0,END+HOLD));requestAnimationFrame(frameLoop);
 window.__story={ptr,VID,aim,go(v){setAt(goal=v);vel=0;if(clock<4){clock=4;born=0}draw(v,clock)},get s(){return s},info:()=>R.info.render,get slow(){return slow}};
 }
 }
+// The WhatsApp button steps aside while the sample arrows are on screen
+new IntersectionObserver(e=>document.getElementById('chat').classList.toggle('away',e[0].isIntersecting)).observe(document.getElementById('next'));
 </script>
 </body>
 </html>

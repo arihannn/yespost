@@ -120,7 +120,7 @@ function draw(){
  $('#mixbox').hidden=st.plan!=='custom';$('#nr').textContent=st.r;$('#np').textContent=st.p;
  document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k,d=+b.dataset.d;b.disabled=d>0?st[k]>=YP.PRICE.max:st[k]<=0||st.r+st.p<=1});
  $('#dl').innerHTML=`<dt>Plan</dt><dd>${YP.planName(st.r,st.p)}</dd><dt>Every day</dt><dd>${YP.perDay(st.r,st.p)}</dd><dt>In a month</dt><dd>${YP.plural(st.r*30,'reel')}, ${YP.plural(st.p*30,'post')}</dd><dt>Also</dt><dd>2 stories a week</dd><dt>You approve</dt><dd>Once a ${st.often}</dd><dt>Length</dt><dd>30 days, no lock-in</dd>`;
- if(tr)$('#dl').innerHTML=`<dt>Plan</dt><dd>Free trial</dd><dt>Every day</dt><dd>${YP.perDay(1,1)}</dd><dt>Length</dt><dd>2 full days, starting the day after it’s switched on</dd><dt>Payment method</dt><dd>Needed to start. We may check it with a ₹1 payment. Nothing is charged when the trial ends.</dd><dt>After that</dt><dd>It stops by itself</dd>`;
+ if(tr)$('#dl').innerHTML=`<dt>Plan</dt><dd>Free trial</dd><dt>Every day</dt><dd>${YP.perDay(1,1)}</dd><dt>Length</dt><dd>2 full days, starting the day after it’s switched on</dd><dt>Payment details</dt><dd>Not needed</dd><dt>After that</dt><dd>It stops by itself</dd>`;
  $('#often').hidden=$('#okL').hidden=tr;$('#totL').textContent=tr?'Total for 2 days':'Total for 1 month';
  $('#tot').textContent=tr?'Free':YP.rs(amt);$('#pay').innerHTML=`<span>${tr?'Ask for my free trial':'Request this plan'}</span>`;
  const n=tryNote?tryNote:asked&&asked.trial?(tr?'You already asked for the free trial. Sending this again changes nothing.':'You asked for the free trial. Sending this replaces it.'):tr&&asked?'You already asked for a plan. Sending this replaces it.':asked?`You already asked for ${YP.planName(asked.r,asked.p)} (${YP.perDay(asked.r,asked.p)} a day). Sending this replaces it.`:cur&&cur.status==='active'?`${cur.trial?'Your free trial runs':'You’re paid'} until ${YP.lastDay(cur.ends)}. This plan starts after that.`:'';$('#ext').hidden=!n;$('#ext').textContent=n;
@@ -147,7 +147,7 @@ $('#pay').addEventListener('click',async()=>{
   await YP.saveProfile({...prof,business_name:bn,business_type:$('#bt').value,about:$('#about').value,instagram:$('#ig').value.trim(),phone:ph});
   await(st.plan===FREE?YP.requestTrial():YP.requestPlan(st));
   $('#buy').hidden=true;$('#done').hidden=false;
-  $('#doneP').textContent=st.plan===FREE?`You asked for the free trial. We’ll contact you on ${ph} to add your payment method, then your 2 days start.`:`You asked for ${YP.planName(st.r,st.p)} at ${YP.rs(YP.cost(st.r,st.p))} a month. We’ll contact you on ${ph} to set up payment, then switch your plan on. Your first posts are on your dashboard within 1 hour of that.`;
+  $('#doneP').textContent=st.plan===FREE?`You asked for the free trial. We’ll switch it on, and your first posts are on your dashboard within 1 hour of that.`:`You asked for ${YP.planName(st.r,st.p)} at ${YP.rs(YP.cost(st.r,st.p))} a month. We’ll contact you on ${ph} to set up payment, then switch your plan on. Your first posts are on your dashboard within 1 hour of that.`;
   if(YP.ig.open){$('#nextP').hidden=false;$('#nextGo').textContent='Connect my Instagram';$('#nextGo').href='dashboard.html'+(qs.has('try-instagram')?'?try-instagram':'')+'#igCard'}
   $('#done').focus();scrollTo(0,0)
  }catch(x){err.textContent='Couldn’t send that: '+x.message}
