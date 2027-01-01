@@ -12,7 +12,10 @@ window.YP_CONFIG = {
   inbox: { open: false },
   // The chat assistant on the dashboard. Turn open on after SETUP.md 1f is done, then run: node tools/policies.mjs
   chat: { open: false },
-  // The free 2-day trial. Turn open on once customers can add a payment method, then run: node tools/policies.mjs
+  // The free 2-day trial. No payment details needed. Turn open on when you want it, then run: node tools/policies.mjs
   trial: { open: false },
+  // One free sample post before paying, once per business. Needs supabase/sample.sql
+  sample: { open: true },
+  whatsapp: '918802834113', // the number behind every WhatsApp button, with country code and digits only. Empty hides them
   emails: true              // true once Supabase has its own email sender (custom SMTP), for password resets
 };

@@ -134,6 +134,9 @@ const YP = {
   /* The free 2 days, once per business. canTrial() is '' when it's available, or the reason it isn't. */
   canTrial: () => rpc('trial_check'),
   requestTrial: () => rpc('request_trial'),
+  // One free post before paying
+  sample: { open: !!C.sample?.open, get: () => rpc('sample_get'), ask: () => rpc('sample_ask') },
+  whatsapp: text => C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text || 'Hi, I have a question about YesPost.')}` : '',
 
   async payments() {
     return ok(await sb.from('payments').select('*').eq('status', 'paid').order('paid_at', { ascending: false }))
@@ -143,7 +146,7 @@ const YP = {
   async profile() { return ok(await sb.from('customers').select('*').maybeSingle()) || {}; },
   async saveProfile(p) {
     const u = await YP.user(), s = (k, n) => String(p[k] || '').trim().slice(0, n);
-    ok(await sb.from('customers').upsert({ id: u.id, business_name: s('business_name', 60), business_type: s('business_type', 40), about: p.business_type === 'Other' ? s('about', 600) : '', instagram: s('instagram', 41).replace(/^@/, '').slice(0, 40),
+    ok(await sb.from('customers').upsert({ id: u.id, business_name: s('business_name', 60), business_type: s('business_type', 40), about: s('about', 600), instagram: s('instagram', 41).replace(/^@/, '').slice(0, 40),
       language: s('language', 20) || 'English', goal: s('goal', 40), phone: s('phone', 20), notes: s('notes', 1000) }));
   },
 
@@ -214,7 +217,7 @@ const YP = {
     customers: () => rpc('owner_customers_list'),
     accept: (user, method, ref) => rpc('owner_accept', { p_user: user, p_method: method, p_ref: ref }),
     decline: user => rpc('owner_decline', { p_user: user }),
-    startTrial: (user, upi) => rpc('owner_start_trial', { p_user: user, p_pay: upi }),
+    startTrial: user => rpc('owner_start_trial', { p_user: user }),
     posts: user => rpc('owner_posts', { p_user: user }),
     savePost: x => rpc('owner_save_post', { p_id: x.id || null, p_user: x.user, p_day: x.day, p_time: x.time, p_slot: x.slot, p_title: x.title, p_caption: x.caption, p_media: x.media, p_video: x.video || null }),
     markPosted: id => rpc('owner_mark_posted', { p_id: id }),
@@ -246,6 +249,8 @@ const YP = {
     el.innerHTML = `<a class="logo" href="index.html"><i></i>YesPost</a>` + (u
       ? `<span class="who"><span class="av" aria-hidden="true">${esc((u.name || '?')[0].toUpperCase())}</span><span class="nm">${esc(u.name)}</span></span><button class="btn line sm" type="button" id="out">Log out</button>`
       : `<a href="index.html#pricing">Pricing</a>`);
+    // A way to reach a person, at the bottom of every page that has the bar
+    if (C.whatsapp && !document.getElementById('help')) document.querySelector('main')?.insertAdjacentHTML('afterend', `<p id="help">Stuck, or have a question? <a href="${YP.whatsapp()}" target="_blank" rel="noopener">Message Arihan on WhatsApp</a></p>`);
     el.querySelector('#out')?.addEventListener('click', async () => { await YP.logOut(); location.href = 'index.html'; });
     return u;
   }
